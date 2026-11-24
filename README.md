@@ -23,8 +23,8 @@ One file per domain. Each team owns its file.
 |------|--------|
 | `modeling.yaml` | modeling platform: chap-core, chapkit, SDKs, model examples |
 | `modeling-app.yaml` | people using the Modeling App in a country: setting up evaluations, judging them |
-| `climate-data.yaml` | climate data: open-climate-service, climate-tools, Climate app (only open-climate-service so far) |
-| `cross-domain.yaml` | stories that span domains, for example setting up open-climate-service and chap-core together; owned by both teams |
+| `climate-data.yaml` | climate data: open-geo-service, climate-tools, Climate app (only open-geo-service so far) |
+| `cross-domain.yaml` | stories that span domains, for example setting up open-geo-service and chap-core together; owned by both teams |
 
 Add a file when a new domain does not fit any of these.
 
@@ -214,7 +214,7 @@ files as `proposed` until they are discussed.
 
 ## Status
 
-The climate stories are copied from the user stories in open-climate-service
+The climate stories are copied from the user stories in open-geo-service
 `docs/project_description.md`. The modeling stories were drafted from the
 structure of the docs and have not been agreed by the team. The Modeling App
 and cross-domain stories were added on 2026-11-06 from the capacity-building

@@ -58,7 +58,7 @@
   description: >-
     Gets climate and population data into DHIS2 through OCS, on a schedule and
     with the processing the country needs.
-  evidence: [open-climate-service docs/project_description.md]
+  evidence: [open-geo-service docs/project_description.md]
   replaces:
     - data manager
 

@@ -1,6 +1,6 @@
 # User stories for climate data. Format: see README.md.
 #
-# US-A to US-E are copied from section 4 of open-climate-service
+# US-A to US-E are copied from section 4 of open-geo-service
 # docs/project_description.md, so they exist in both places for now. The
 # starting pages were picked from the OCS docs and have not been checked by
 # the climate team.
@@ -12,9 +12,9 @@
     scheduled interval (e.g. nightly), automatically aggregated to org units
   status: current
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/importing_to_dhis2.md
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/scheduled_sync.md
 
 - id: ocs-population-import  # US-B
@@ -24,9 +24,9 @@
     units
   status: current
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/built_in_datasets.md
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/importing_to_dhis2.md
 
 - id: ocs-population-on-maps  # US-C
@@ -36,7 +36,7 @@
     to the population density of the country
   status: planned
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/index.md
 
 - id: ocs-preview-before-import  # US-D
@@ -46,7 +46,7 @@
     DHIS2
   status: current
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/web_interface.md
 
 - id: ocs-custom-processing-step  # US-E
@@ -56,5 +56,5 @@
     days) before importing the result to DHIS2
   status: current
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/workflows.md

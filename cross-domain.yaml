@@ -1,5 +1,5 @@
 # User stories that span several domains, for example someone setting up
-# open-climate-service and chap-core together. Format: see README.md.
+# open-geo-service and chap-core together. Format: see README.md.
 
 - id: install-full-stack
   reader: implementer
@@ -49,7 +49,7 @@
     a covariate in the Modeling App
   status: current
   starts_at:
-    - repo: dhis2/open-climate-service
+    - repo: dhis2/open-geo-service
       path: docs/importing_to_dhis2.md
   done_when:
     - the variable is a data element in DHIS2 with values for my org units
