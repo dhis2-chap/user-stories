@@ -392,13 +392,14 @@
   group: Evaluation
   status: proposed
   definition: >-
-    How well a model's stated uncertainty matches reality. A well-calibrated
-    model's 90% prediction interval covers the true outcome 90% of the time.
+    How well a model's stated uncertainty matches reality. For a
+    well-calibrated model, the 80% band holds the reported value about 80% of
+    the time.
   details: >-
     A poorly calibrated model is systematically overconfident (intervals too
     narrow) or underconfident (too wide). Chap's evaluation framework measures
     calibration explicitly.
-  see_also: [probabilistic-forecast, evaluation]
+  see_also: [probabilistic-forecast, 80-band, evaluation]
 
 - id: overfitting
   term: Overfitting
