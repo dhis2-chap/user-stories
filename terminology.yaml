@@ -310,9 +310,9 @@
   details: >-
     The broad term, used for any assessment of model performance, also when
     several models are compared side by side. We say "evaluation", not
-    "benchmark" or "benchmarking".
-  avoid: [benchmark, benchmarking]
-  see_also: [backtest, baseline-model, comparison-model]
+    "benchmarking". "Benchmark" has its own entry and is under discussion.
+  avoid: [benchmarking]
+  see_also: [backtest, benchmark, baseline-model, comparison-model]
 
 - id: backtest
   term: Backtest
@@ -427,7 +427,24 @@
     "evaluation setup": it shows each backtest specification as a "benchmark",
     with the model runs under it.
   aliases: [EvaluationSetup, backtest specification, BacktestSpecification]
-  see_also: [backtest, evaluation, backtest-parameters, decision-support-setup]
+  see_also: [backtest, evaluation, backtest-parameters, benchmark, decision-support-setup]
+
+- id: benchmark
+  term: Benchmark
+  group: Evaluation
+  status: proposed
+  definition: >-
+    Several models evaluated on the same data with the same backtest
+    parameters, so that their results can be compared.
+  note: >-
+    Under discussion. We mainly say "evaluation", and whether "benchmark"
+    stays as a word of its own is not decided.
+  details: >-
+    In the Modeling App, the Benchmarks page lists one benchmark for each
+    evaluation setup, with the model runs under it. In chap-core, a backtest
+    specification with several backtests under it is a benchmark. For the
+    activity we say "evaluation", not "benchmarking".
+  see_also: [evaluation, evaluation-setup, backtest-parameters]
 
 - id: decision-support-setup
   term: Decision support setup
