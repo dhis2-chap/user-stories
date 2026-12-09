@@ -235,7 +235,9 @@ fields, kebab-case unique ids, one-sentence goals, valid values for `status`,
 with `need: observed`, and the shapes of `starts_at`, `done_when` and `jira`.
 It also lists the primary stories, with a note when there are more than ten.
 
-Both run in CI on every push and pull request (`.github/workflows/check.yml`).
+Both run in CI on every push and pull request (`.github/workflows/check.yml`),
+together with `editor.py --selftest`, which checks that the editor can read
+and rewrite every story file.
 To run them locally:
 
 ```sh
@@ -247,6 +249,22 @@ pip install pyyaml && python3 check_stories.py && python3 check_terminology.py
 Anyone on the team can add a story or change one, without asking first: edit
 the file for its domain and push to `main`, or open a pull request. Nobody has
 to approve it. Run `check_stories.py` before you push.
+
+You do not have to write the YAML by hand. `editor.py` is a small editor that
+runs on your own machine:
+
+```sh
+uv run editor.py
+```
+
+It opens a page that lists every story, with search, filters and sorting.
+Change `status`, `need` and `importance` in the list, or click a story to
+edit all of it; add, delete or move a story between files. It writes to the
+YAML files and rewrites only the story you saved. A save is refused, with the
+reason shown, when `check_stories.py` would report an error or when the `id`
+has been used before. `reader` suggests the names in `readers.yaml` and the
+ones stories use today, and takes any other text too. Commit and push in the
+terminal as usual. Without uv: `pip install pyyaml && python3 editor.py`.
 
 - **Not sure about a story?** Give it `status: proposed` and say in `notes`
   what you are unsure about, or open a pull request and ask someone to look.

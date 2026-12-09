@@ -16,3 +16,4 @@ jobs:
       - run: pip install pyyaml
       - run: python3 check_stories.py
       - run: python3 check_terminology.py
+      - run: python3 editor.py --selftest

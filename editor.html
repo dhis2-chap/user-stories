@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User stories</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5f2; --panel: #ffffff; --text: #1d1f23; --muted: #646a73; --line: #dcdad4;
+    --accent: #1f5fa8; --accent-text: #ffffff; --bad: #b3261e; --bad-bg: #fbeceb;
+    --current: #1d6b3a; --planned: #7a5a00; --proposed: #6b4a9c; --hover: #efede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17191c; --panel: #202327; --text: #e6e7e9; --muted: #9aa1ab; --line: #363a40;
+      --accent: #7db1ee; --accent-text: #10141a; --bad: #f2928c; --bad-bg: #3a2220;
+      --current: #7ccf98; --planned: #e0bd5c; --proposed: #b9a0e6; --hover: #292d32;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+  header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; }
+  .summary { color: var(--muted); }
+  .spacer { flex: 1; }
+  button, select, input, textarea {
+    font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 9px;
+  }
+  button { cursor: pointer; }
+  button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button.danger { color: var(--bad); }
+  button.small { padding: 2px 8px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .filters { padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .filters input[type=search] { min-width: 240px; flex: 1; max-width: 380px; }
+  .filters select { max-width: 260px; }
+  .filters label { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .changed { margin: 0 24px 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .changed code { user-select: all; }
+  .wrap { padding: 0 24px 40px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); white-space: nowrap; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
+  th:hover { color: var(--text); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.id { font-family: ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+  td.goal { min-width: 280px; }
+  td.file { color: var(--muted); white-space: nowrap; }
+  td select { padding: 3px 6px; }
+  select.current { color: var(--current); } select.planned { color: var(--planned); }
+  select.proposed { color: var(--proposed); }
+  select.primary, select.observed { font-weight: 600; }
+  .problem { color: var(--bad); font-size: 13px; }
+  .empty { padding: 24px; color: var(--muted); text-align: center; }
+  dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); padding: 0; width: min(780px, 94vw); max-height: 92vh; }
+  dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  form { padding: 20px 24px; display: grid; gap: 14px; }
+  form h2 { margin: 0; font-size: 17px; }
+  .row { display: grid; gap: 12px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .field { display: grid; gap: 4px; }
+  .field > span { font-weight: 600; }
+  .field small, .hint { color: var(--muted); font-size: 12.5px; }
+  .field input, .field textarea, .field select { width: 100%; }
+  textarea { resize: vertical; min-height: 2.6em; }
+  .list { display: grid; gap: 6px; }
+  .item { display: flex; gap: 6px; align-items: start; }
+  .item input, .item textarea { flex: 1; }
+  .errors { background: var(--bad-bg); color: var(--bad); border-radius: 6px; padding: 8px 12px; }
+  .errors ul { margin: 0; padding-left: 18px; }
+  .buttons { display: flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>User stories</h1>
+  <span class="summary" id="summary"></span>
+  <span class="spacer"></span>
+  <button class="primary" id="new">New story</button>
+</header>
+<div class="filters">
+  <input type="search" id="q" placeholder="Search id, reader, goal, notes" aria-label="Search">
+  <select id="f-file" aria-label="File"></select>
+  <select id="f-reader" aria-label="Reader"></select>
+  <select id="f-status" aria-label="Status"></select>
+  <select id="f-need" aria-label="Need"></select>
+  <select id="f-importance" aria-label="Importance"></select>
+  <label><input type="checkbox" id="f-problems"> with problems</label>
+  <button id="clear">Clear</button>
+</div>
+<div class="changed" id="changed" hidden></div>
+<div class="wrap">
+  <table>
+    <thead><tr id="head"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>No stories match the filters.</div>
+</div>
+<dialog id="dialog"></dialog>
+<datalist id="reader-list"></datalist>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// h('td', {class: 'id'}, 'text', node, ...): build an element without innerHTML.
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
+    else if (value === true) el.setAttribute(key, '');
+    else if (value !== false && value != null) el.setAttribute(key, value);
+  }
+  for (const child of children.flat()) {
+    if (child != null && child !== false) el.append(child);
+  }
+  return el;
+}
+
+const DEFAULTS = {need: 'plausible', importance: 'secondary'};
+const COLUMNS = [
+  ['id', 'Id'], ['reader', 'Reader'], ['goal', 'Goal'], ['file', 'File'],
+  ['status', 'Status'], ['need', 'Need'], ['importance', 'Importance'],
+];
+let data = null;
+let sort = JSON.parse(localStorage.getItem('stories-sort') || '{"key":"file","dir":1}');
+
+const value = (entry, key) =>
+  key === 'file' ? entry.file : (entry.story[key] ?? DEFAULTS[key] ?? '');
+
+async function call(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+  });
+  const result = await response.json();
+  if (!response.ok) throw result.errors || ['The server said no, without saying why.'];
+  return result;
+}
+
+async function load() {
+  data = await call('/api/state');
+  render();
+}
+
+function option(select, val, label) {
+  select.append(h('option', {value: val}, label ?? val));
+}
+
+function fillFilters() {
+  const fill = (id, label, values) => {
+    const select = $(id);
+    const chosen = select.value;
+    select.replaceChildren();
+    option(select, '', label);
+    values.forEach((v) => option(select, v));
+    select.value = values.includes(chosen) ? chosen : '';
+  };
+  fill('f-file', 'All files', data.files);
+  fill('f-reader', 'All readers', [...new Set(data.stories.map((e) => e.story.reader || ''))].filter(Boolean).sort());
+  fill('f-status', 'Any status', data.choices.status);
+  fill('f-need', 'Any need', data.choices.need);
+  fill('f-importance', 'Any importance', data.choices.importance);
+
+  const list = $('reader-list');
+  list.replaceChildren();
+  const inUse = new Set(data.stories.map((e) => e.story.reader).filter(Boolean));
+  for (const reader of data.readers) {
+    list.append(h('option', {value: reader.key}, `${reader.name} (readers.yaml)`));
+    inUse.delete(reader.key);
+  }
+  [...inUse].sort().forEach((name) => list.append(h('option', {value: name}, 'used in a story today')));
+}
+
+function visible() {
+  const q = $('q').value.trim().toLowerCase();
+  const wanted = {file: $('f-file').value, reader: $('f-reader').value, status: $('f-status').value,
+    need: $('f-need').value, importance: $('f-importance').value};
+  const rows = data.stories.filter((entry) => {
+    for (const [key, want] of Object.entries(wanted)) {
+      if (want && value(entry, key) !== want) return false;
+    }
+    if ($('f-problems').checked && !entry.errors.length) return false;
+    return !q || JSON.stringify(entry.story).toLowerCase().includes(q);
+  });
+  const order = new Map(data.stories.map((entry, i) => [entry, i]));
+  rows.sort((a, b) =>
+    sort.dir * String(value(a, sort.key)).localeCompare(String(value(b, sort.key))) || order.get(a) - order.get(b));
+  return rows;
+}
+
+function render() {
+  fillFilters();
+  const primary = data.primary.length;
+  $('summary').textContent = `${data.stories.length} stories · ${primary} primary of at most ${data.max_primary}`
+    + (primary > data.max_primary ? ' (too many)' : '');
+
+  const changed = $('changed');
+  changed.hidden = !data.changed.length;
+  changed.replaceChildren(
+    h('strong', null, 'Not committed: '), data.changed.join(', '), h('br'),
+    h('span', {class: 'hint'}, 'In the terminal: '),
+    h('code', null, 'python3 check_stories.py && git commit -am "docs: update user stories" && git push'));
+
+  $('head').replaceChildren(...COLUMNS.map(([key, label]) =>
+    h('th', {onclick: () => sortBy(key), 'aria-sort': sort.key === key ? (sort.dir > 0 ? 'ascending' : 'descending') : null},
+      label + (sort.key === key ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''))));
+
+  const rows = visible();
+  $('empty').hidden = rows.length > 0;
+  $('rows').replaceChildren(...rows.map((entry) => {
+    const story = entry.story;
+    const quick = (key) => {
+      const select = h('select', {class: value(entry, key), 'aria-label': key,
+        onclick: (e) => e.stopPropagation(), onchange: () => quickChange(entry, key, select.value)});
+      data.choices[key].forEach((v) => option(select, v));
+      select.value = value(entry, key);
+      return h('td', null, select);
+    };
+    return h('tr', {onclick: () => openEditor(entry)},
+      h('td', {class: 'id'}, story.id || '(no id)'),
+      h('td', null, story.reader || ''),
+      h('td', {class: 'goal'}, story.goal || '',
+        entry.errors.map((error) => h('div', {class: 'problem'}, error))),
+      h('td', {class: 'file'}, entry.file.replace('.yaml', '')),
+      quick('status'), quick('need'), quick('importance'));
+  }));
+}
+
+function sortBy(key) {
+  sort = {key, dir: sort.key === key ? -sort.dir : 1};
+  localStorage.setItem('stories-sort', JSON.stringify(sort));
+  render();
+}
+
+// A change made in the table. If the check refuses it, open the story with the
+// change filled in, so what is missing can be added there.
+async function quickChange(entry, key, newValue) {
+  const story = {...entry.story, [key]: newValue};
+  try {
+    data = await call('/api/story', {file: entry.file, original_id: entry.story.id, story});
+    render();
+  } catch (errors) {
+    render();
+    openEditor({file: entry.file, story: entry.story}, story, errors);
+  }
+}
+
+function readerHint(name) {
+  const reader = data.readers.find((r) => r.key === name || (r.replaces || []).includes(name));
+  if (!reader) return name ? 'Not in readers.yaml. That is fine while the list is a draft.' : '';
+  return reader.key === name ? `${reader.name}: ${reader.description}`
+    : `readers.yaml would call this reader "${reader.key}".`;
+}
+
+// entry: the story as it is in the files (null for a new one). draft: values to
+// show in the form when they differ from the files.
+function openEditor(entry, draft, errors) {
+  const dialog = $('dialog');
+  const original = entry ? entry.story : null;
+  const story = draft || original || {status: 'planned'};
+  const errorBox = h('div', {class: 'errors', hidden: true});
+  const showErrors = (list) => {
+    errorBox.hidden = !list.length;
+    errorBox.replaceChildren(h('ul', null, list.map((e) => h('li', null, String(e)))));
+    if (list.length) errorBox.scrollIntoView({block: 'nearest'});
+  };
+
+  const text = (key, rows, attrs) => rows
+    ? h('textarea', {name: key, rows, ...attrs}, story[key] || '')
+    : h('input', {name: key, value: story[key] || '', ...attrs});
+  const choice = (key) => {
+    const select = h('select', {name: key});
+    data.choices[key].forEach((v) => option(select, v));
+    select.value = story[key] ?? DEFAULTS[key] ?? data.choices[key][0];
+    return select;
+  };
+  const field = (label, control, hint) =>
+    h('label', {class: 'field'}, h('span', null, label), control, hint && h('small', null, hint));
+
+  const fileSelect = h('select', {name: 'file'});
+  data.files.forEach((f) => option(fileSelect, f));
+  fileSelect.value = entry ? entry.file : ($('f-file').value || data.files[0]);
+
+  const readerInput = text('reader', 0, {list: 'reader-list', required: true, autocomplete: 'off'});
+  const readerNote = h('small', null, readerHint(story.reader || ''));
+  readerInput.addEventListener('input', () => { readerNote.textContent = readerHint(readerInput.value.trim()); });
+
+  // Lists: starts_at is rows of repo and path, done_when is rows of text.
+  const startRows = h('div', {class: 'list'});
+  const addStart = (start = {}) => {
+    const row = h('div', {class: 'item'},
+      h('input', {'data-repo': true, placeholder: 'dhis2-chap/chap-core', value: start.repo || '', 'aria-label': 'Repository'}),
+      h('input', {'data-path': true, placeholder: 'docs/page.md', value: start.path || '', 'aria-label': 'Path'}),
+      h('button', {type: 'button', class: 'small', title: 'Remove', onclick: () => row.remove()}, '×'));
+    startRows.append(row);
+  };
+  (story.starts_at || []).forEach(addStart);
+  const doneRows = h('div', {class: 'list'});
+  const addDone = (item = '') => {
+    const row = h('div', {class: 'item'},
+      h('textarea', {rows: 2, 'aria-label': 'Outcome'}, item),
+      h('button', {type: 'button', class: 'small', title: 'Remove', onclick: () => row.remove()}, '×'));
+    doneRows.append(row);
+  };
+  (story.done_when || []).forEach(addDone);
+
+  const collect = (form) => {
+    const get = (key) => form.elements[key].value;
+    const result = {...(original || {})};  // keeps fields this form does not show
+    for (const key of ['id', 'reader', 'goal', 'why', 'context', 'status', 'need', 'importance', 'notes']) {
+      result[key] = get(key);
+    }
+    result.starts_at = [...startRows.children].map((row) => ({
+      repo: row.querySelector('[data-repo]').value, path: row.querySelector('[data-path]').value}));
+    result.done_when = [...doneRows.children].map((row) => row.querySelector('textarea').value);
+    result.jira = get('jira').split(/[\s,]+/).filter(Boolean);
+    return result;
+  };
+
+  const form = h('form', {method: 'dialog', onsubmit: async (event) => {
+    event.preventDefault();
+    try {
+      data = await call('/api/story',
+        {file: form.elements.file.value, original_id: original ? original.id : null, story: collect(form)});
+      dialog.close();
+      render();
+    } catch (list) { showErrors(Array.isArray(list) ? list : [list]); }
+  }},
+    h('h2', null, original ? original.id : 'New story'),
+    errorBox,
+    h('div', {class: 'row'},
+      field('Id', text('id', 0, {required: true, pattern: '[a-z0-9]+(-[a-z0-9]+)*', autocomplete: 'off'}),
+        original ? 'Tools refer to a story by its id. Do not rename; add a new story instead.' : 'kebab-case, never used before'),
+      field('File', fileSelect)),
+    h('label', {class: 'field'}, h('span', null, 'Reader'), readerInput, readerNote),
+    field('Goal', text('goal', 2, {required: true}), 'One sentence, in the reader’s words: "As this reader, I want to ..."'),
+    h('div', {class: 'row'},
+      field('Status', choice('status'), 'current: supported today. planned: we think we will. proposed: unsure, please look.'),
+      field('Need', choice('need'), 'observed needs a note on what was seen.'),
+      field('Importance', choice('importance'), `primary: at most ${data.max_primary}, decided by the team together.`)),
+    h('div', {class: 'field'}, h('span', null, 'Starts at'),
+      h('small', null, 'Where the reader starts, in order. Required when the story is primary and current.'),
+      startRows, h('div', null, h('button', {type: 'button', class: 'small', onclick: () => addStart()}, 'Add a starting page'))),
+    h('div', {class: 'field'}, h('span', null, 'Done when'),
+      h('small', null, 'Outcomes someone can check, not steps. Required when the story is primary and current.'),
+      doneRows, h('div', null, h('button', {type: 'button', class: 'small', onclick: () => addDone()}, 'Add an outcome'))),
+    field('Notes', text('notes', 3), 'For the team: where the story came from, what is undecided. No names of people.'),
+    h('div', {class: 'row'},
+      field('Why', text('why', 2), 'Optional: what the reader gets from reaching the goal.'),
+      field('Context', text('context', 2), 'Optional: what the reader already has and knows.')),
+    field('Jira', h('input', {name: 'jira', value: (story.jira || []).join(', ')}), 'Issue keys, separated by commas.'),
+    h('div', {class: 'buttons'},
+      h('button', {class: 'primary'}, 'Save'),
+      h('button', {type: 'button', onclick: () => dialog.close()}, 'Cancel'),
+      h('span', {class: 'spacer'}),
+      original && h('button', {type: 'button', class: 'danger', onclick: async () => {
+        if (!confirm(`Delete ${original.id}? Its id cannot be used again.`)) return;
+        try { data = await call('/api/delete', {id: original.id}); dialog.close(); render(); }
+        catch (list) { showErrors(list); }
+      }}, 'Delete')));
+
+  dialog.replaceChildren(form);
+  showErrors(errors || []);
+  dialog.showModal();
+}
+
+for (const id of ['q', 'f-file', 'f-reader', 'f-status', 'f-need', 'f-importance', 'f-problems']) {
+  $(id).addEventListener('input', render);
+}
+$('clear').addEventListener('click', () => {
+  for (const id of ['q', 'f-file', 'f-reader', 'f-status', 'f-need', 'f-importance']) $(id).value = '';
+  $('f-problems').checked = false;
+  render();
+});
+$('new').addEventListener('click', () => openEditor(null));
+// editor.html#some-id opens that story.
+function openFromHash() {
+  const entry = data.stories.find((e) => e.story.id === location.hash.slice(1));
+  if (entry) openEditor(entry);
+}
+window.addEventListener('hashchange', openFromHash);
+window.addEventListener('focus', () => { if (!$('dialog').open) load(); });  // pick up edits made in an editor
+load().then(openFromHash);
+</script>
+</body>
+</html>
