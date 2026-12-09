@@ -1,8 +1,8 @@
 # User stories: lighter process and three fields
 
 Decided on 2026-12-09, after a review of this repo, Jira and the meeting notes.
-Not yet discussed with the whole team. Step 1 below is done; `README.md` holds
-the rules as they are now.
+Not yet discussed with the whole team. Steps 1, 3, 4 and 5 below were done the
+same day; steps 2 and 6 remain. `README.md` holds the rules as they are now.
 
 ## Why
 
@@ -105,14 +105,14 @@ something we built without knowing whether anyone needs it.
 
 ### 2. Pick the primary stories
 
-Until some stories are marked `primary`, docs-review would have nothing to check.
-So before step 3: pick the primary stories among the 23, mark them, and write the
+Until some stories are marked `primary`, docs-review has no journeys to check and
+says so in a warning. Pick the primary stories among the 23, mark them, and write the
 missing `done_when` on the ones that are also `current` (12 of 23 stories have
 `done_when` today; none of the climate stories do). Stories that rest on a Jira
 persona or a workshop (CLIM-373, CLIM-374, CLIM-430) are candidates for
 `need: observed`.
 
-### 3. dhis2-chap/claude-plugins, docs-review plugin
+### 3. dhis2-chap/claude-plugins, docs-review plugin (done 2026-12-09, version 0.1.4)
 
 - `scripts/pick.py`: a story is a journey when it is `current`, `primary` and has
   `starts_at` (today: `current` with `starts_at`). Update the docstring and the
@@ -122,7 +122,7 @@ persona or a workshop (CLIM-373, CLIM-374, CLIM-430) are candidates for
   stories reviewer should ask for `done_when` only on primary and current
   stories.
 
-### 4. dhis2-chap/learning-material, the user-stories guide
+### 4. dhis2-chap/learning-material, the user-stories guide (done 2026-12-09)
 
 `material/guides/user-stories` reads the YAML from GitHub when the page opens.
 
@@ -138,7 +138,7 @@ persona or a workshop (CLIM-373, CLIM-374, CLIM-430) are candidates for
 Other decks there mention stories (`modeling-app-flow`, `guided-setup`,
 `since-september-2026`); check that none describes the old process.
 
-### 5. chap-first-brain
+### 5. chap-first-brain (done 2026-12-09)
 
 - `AGENTS.md`, section "User stories": it says stories are permanent, that a story
   is never deleted and that the team decides at its team meeting. Rewrite it from
