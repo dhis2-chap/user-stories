@@ -40,7 +40,22 @@
   .filters label { color: var(--muted); display: flex; gap: 6px; align-items: center; }
   .changed { margin: 0 24px 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
   .changed code { user-select: all; }
-  .wrap { padding: 0 24px 40px; overflow-x: auto; }
+  .layout { display: flex; gap: 16px; align-items: flex-start; padding: 0 24px 40px; }
+  .wrap { flex: 1; min-width: 0; overflow-x: auto; }
+  #panel { flex: 0 0 46%; min-width: 0; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  body.editing .col-reader, body.editing .col-file, body.editing .col-need { display: none; }
+  body.editing td.id { white-space: normal; min-width: 150px; }
+  body.editing td.goal { min-width: 180px; }
+  tbody tr.selected, tbody tr.selected:hover { background: var(--hover); box-shadow: inset 3px 0 0 var(--accent); }
+  .title { display: flex; align-items: center; gap: 8px; }
+  .title h2 { flex: 1; overflow-wrap: anywhere; }
+  .saved { color: var(--current); }
+  @media (max-width: 1000px) {
+    .layout { flex-direction: column-reverse; }
+    #panel { position: static; flex: none; width: 100%; max-height: none; }
+    .wrap { width: 100%; }
+  }
   table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-weight: 600; color: var(--muted); white-space: nowrap; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
@@ -57,9 +72,7 @@
   select.primary, select.observed { font-weight: 600; }
   .problem { color: var(--bad); font-size: 13px; }
   .empty { padding: 24px; color: var(--muted); text-align: center; }
-  dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); padding: 0; width: min(780px, 94vw); max-height: 92vh; }
-  dialog::backdrop { background: rgba(0, 0, 0, .45); }
-  form { padding: 20px 24px; display: grid; gap: 14px; }
+  form { padding: 16px 20px 20px; display: grid; gap: 14px; }
   form h2 { margin: 0; font-size: 17px; }
   .row { display: grid; gap: 12px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .field { display: grid; gap: 4px; }
@@ -72,7 +85,7 @@
   .item input, .item textarea { flex: 1; }
   .errors { background: var(--bad-bg); color: var(--bad); border-radius: 6px; padding: 8px 12px; }
   .errors ul { margin: 0; padding-left: 18px; }
-  .buttons { display: flex; gap: 8px; align-items: center; }
+  .buttons { display: flex; gap: 8px; align-items: center; position: sticky; bottom: 0; background: var(--panel); padding: 10px 0; margin-bottom: -10px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -93,14 +106,16 @@
   <button id="clear">Clear</button>
 </div>
 <div class="changed" id="changed" hidden></div>
-<div class="wrap">
-  <table>
-    <thead><tr id="head"></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <div class="empty" id="empty" hidden>No stories match the filters.</div>
+<div class="layout">
+  <div class="wrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No stories match the filters.</div>
+  </div>
+  <aside id="panel" aria-label="Edit story" hidden></aside>
 </div>
-<dialog id="dialog"></dialog>
 <datalist id="reader-list"></datalist>
 
 <script>
@@ -126,6 +141,8 @@ const COLUMNS = [
   ['status', 'Status'], ['need', 'Need'], ['importance', 'Importance'],
 ];
 let data = null;
+let selectedId = null;       // the story open in the panel; '' for a new one, null when the panel is closed
+let isDirty = () => false;   // whether the panel has changes that are not saved
 let sort = JSON.parse(localStorage.getItem('stories-sort') || '{"key":"file","dir":1}');
 
 const value = (entry, key) =>
@@ -205,7 +222,7 @@ function render() {
     h('code', null, 'python3 check_stories.py && git commit -am "docs: update user stories" && git push'));
 
   $('head').replaceChildren(...COLUMNS.map(([key, label]) =>
-    h('th', {onclick: () => sortBy(key), 'aria-sort': sort.key === key ? (sort.dir > 0 ? 'ascending' : 'descending') : null},
+    h('th', {class: `col-${key}`, onclick: () => sortBy(key), 'aria-sort': sort.key === key ? (sort.dir > 0 ? 'ascending' : 'descending') : null},
       label + (sort.key === key ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''))));
 
   const rows = visible();
@@ -217,14 +234,14 @@ function render() {
         onclick: (e) => e.stopPropagation(), onchange: () => quickChange(entry, key, select.value)});
       data.choices[key].forEach((v) => option(select, v));
       select.value = value(entry, key);
-      return h('td', null, select);
+      return h('td', {class: `col-${key}`}, select);
     };
-    return h('tr', {onclick: () => openEditor(entry)},
+    return h('tr', {class: story.id === selectedId ? 'selected' : null, onclick: () => choose(entry)},
       h('td', {class: 'id'}, story.id || '(no id)'),
-      h('td', null, story.reader || ''),
+      h('td', {class: 'col-reader'}, story.reader || ''),
       h('td', {class: 'goal'}, story.goal || '',
         entry.errors.map((error) => h('div', {class: 'problem'}, error))),
-      h('td', {class: 'file'}, entry.file.replace('.yaml', '')),
+      h('td', {class: 'file col-file'}, entry.file.replace('.yaml', '')),
       quick('status'), quick('need'), quick('importance'));
   }));
 }
@@ -255,10 +272,28 @@ function readerHint(name) {
     : `readers.yaml would call this reader "${reader.key}".`;
 }
 
+// Leaving the story in the panel: ask first when it has changes that are not saved.
+const mayLeave = () => !isDirty() || confirm('Leave this story without saving the changes?');
+
+function choose(entry) {
+  if (entry && entry.story.id === selectedId) return;
+  if (mayLeave()) openEditor(entry);
+}
+
+function closeEditor() {
+  selectedId = null;
+  isDirty = () => false;
+  $('panel').hidden = true;
+  $('panel').replaceChildren();
+  document.body.classList.remove('editing');
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  render();
+}
+
 // entry: the story as it is in the files (null for a new one). draft: values to
-// show in the form when they differ from the files.
-function openEditor(entry, draft, errors) {
-  const dialog = $('dialog');
+// show in the form when they differ from the files. note: a line next to Save.
+function openEditor(entry, draft, errors, note) {
+  const panel = $('panel');
   const original = entry ? entry.story : null;
   const story = draft || original || {status: 'planned'};
   const errorBox = h('div', {class: 'errors', hidden: true});
@@ -320,16 +355,18 @@ function openEditor(entry, draft, errors) {
     return result;
   };
 
-  const form = h('form', {method: 'dialog', onsubmit: async (event) => {
+  const form = h('form', {onsubmit: async (event) => {
     event.preventDefault();
+    const id = form.elements.id.value.trim();
     try {
       data = await call('/api/story',
         {file: form.elements.file.value, original_id: original ? original.id : null, story: collect(form)});
-      dialog.close();
-      render();
-    } catch (list) { showErrors(Array.isArray(list) ? list : [list]); }
+      openEditor(data.stories.find((e) => e.story.id === id), null, null, 'Saved.');
+    } catch (list) { showErrors(Array.isArray(list) ? list : [String(list)]); }
   }},
-    h('h2', null, original ? original.id : 'New story'),
+    h('div', {class: 'title'},
+      h('h2', null, original ? original.id : 'New story'),
+      h('button', {type: 'button', class: 'small', title: 'Close (Esc)', onclick: () => mayLeave() && closeEditor()}, '×')),
     errorBox,
     h('div', {class: 'row'},
       field('Id', text('id', 0, {required: true, pattern: '[a-z0-9]+(-[a-z0-9]+)*', autocomplete: 'off'}),
@@ -354,17 +391,29 @@ function openEditor(entry, draft, errors) {
     field('Jira', h('input', {name: 'jira', value: (story.jira || []).join(', ')}), 'Issue keys, separated by commas.'),
     h('div', {class: 'buttons'},
       h('button', {class: 'primary'}, 'Save'),
-      h('button', {type: 'button', onclick: () => dialog.close()}, 'Cancel'),
+      h('button', {type: 'button', onclick: () => mayLeave() && closeEditor()}, 'Close'),
+      h('span', {class: 'saved', role: 'status'}, note || ''),
       h('span', {class: 'spacer'}),
       original && h('button', {type: 'button', class: 'danger', onclick: async () => {
         if (!confirm(`Delete ${original.id}? Its id cannot be used again.`)) return;
-        try { data = await call('/api/delete', {id: original.id}); dialog.close(); render(); }
+        try { data = await call('/api/delete', {id: original.id}); closeEditor(); }
         catch (list) { showErrors(list); }
       }}, 'Delete')));
 
-  dialog.replaceChildren(form);
+  const snapshot = () => JSON.stringify([form.elements.file.value, collect(form)]);
+  const opened = draft ? null : snapshot();  // a draft is a change that is not saved yet
+  isDirty = () => snapshot() !== opened;
+  form.addEventListener('input', () => { form.querySelector('.saved').textContent = ''; });
+
+  selectedId = original ? original.id : '';
+  panel.replaceChildren(form);
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  document.body.classList.add('editing');
   showErrors(errors || []);
-  dialog.showModal();
+  render();
+  const row = document.querySelector('tr.selected');
+  if (row) row.scrollIntoView({block: 'nearest'});
 }
 
 for (const id of ['q', 'f-file', 'f-reader', 'f-status', 'f-need', 'f-importance', 'f-problems']) {
@@ -375,14 +424,18 @@ $('clear').addEventListener('click', () => {
   $('f-problems').checked = false;
   render();
 });
-$('new').addEventListener('click', () => openEditor(null));
+$('new').addEventListener('click', () => mayLeave() && openEditor(null));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && selectedId !== null && mayLeave()) closeEditor();
+});
+window.addEventListener('beforeunload', (event) => { if (isDirty()) event.preventDefault(); });
 // editor.html#some-id opens that story.
 function openFromHash() {
   const entry = data.stories.find((e) => e.story.id === location.hash.slice(1));
-  if (entry) openEditor(entry);
+  if (entry) choose(entry);
 }
 window.addEventListener('hashchange', openFromHash);
-window.addEventListener('focus', () => { if (!$('dialog').open) load(); });  // pick up edits made in an editor
+window.addEventListener('focus', load);  // pick up edits made in an editor
 load().then(openFromHash);
 </script>
 </body>

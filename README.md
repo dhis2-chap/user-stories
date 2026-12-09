@@ -259,7 +259,8 @@ uv run editor.py
 
 It opens a page that lists every story, with search, filters and sorting.
 Change `status`, `need` and `importance` in the list, or click a story to
-edit all of it; add, delete or move a story between files. It writes to the
+edit all of it in a panel next to the list; add, delete or move a story
+between files. It writes to the
 YAML files and rewrites only the story you saved. A save is refused, with the
 reason shown, when `check_stories.py` would report an error or when the `id`
 has been used before. `reader` suggests the names in `readers.yaml` and the
