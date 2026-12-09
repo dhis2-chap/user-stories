@@ -8,8 +8,9 @@ release.
 The stories are read by tools, so they are YAML with a fixed format. The
 `docs-review` plugin in
 [dhis2-chap/claude-plugins](https://github.com/dhis2-chap/claude-plugins)
-walks each story through the docs as that reader and reports where they get
-stuck.
+walks the most important stories (those that are `primary` and `current`, see
+"Where a story stands") through the docs as that reader and reports where they
+get stuck.
 
 The repo also holds the team's terminology, `terminology.yaml`: the names we
 use for Chap and its parts and what we mean by the words we use about models
@@ -74,35 +75,65 @@ development, and anyone can rewrite or delete one.
   goal sentence is the only test. docs-review counts a story as reached only
   when every item holds. Required for stories that are `primary` and
   `current`.
-- `status` says whether we support the story. `current`: we mean to support
-  it today. `planned`: we think we will support it. `proposed`: the author is
-  unsure about the story and wants someone else to look at it; anyone who has
-  looked can change it to `current` or `planned`. `proposed` is never
-  required: a story can go in as `current` or `planned` at once. A story is
-  not closed when it works; it stays `current` for as long as we mean to
-  support it. Change a story to `current` when the work that makes it true is
-  done.
-- `need` says how sure we are that someone needs this. `plausible`: we believe
-  someone does. `observed`: we have seen someone who does, for example at a
-  workshop or in a request from a country, and `notes` says what was seen.
-  Left out, it is `plausible`. Anyone can set `observed` for now.
-- `importance` is `primary` for the few stories that matter most, and
-  `secondary` for a small group of users or a side path. Left out, it is
-  `secondary`. We aim for at most ten primary stories, and the team goes
-  through that list at its team meeting. Tools that check stories, such as
-  docs-review and tests, only use stories that are `primary` and `current`.
+- `status`, `need` and `importance` say where the story stands; see "Where a
+  story stands" below.
 - `starts_at` paths are on the default branch. Directories are allowed. It is
   required for stories that are `primary` and `current`. For other stories it
   may be empty or left out when nobody knows yet where the reader starts.
-- `jira` links to the persona or user story in Jira, where the background and
-  discussion live. This file holds what can be checked, plus the one-line
-  `why`; Jira holds the longer reasoning.
+- `jira` lists Jira issues with background for the story, such as the older
+  persona issues (now closed) or the epic that builds it. Optional. This file
+  holds what can be checked, plus the one-line `why`.
 - `notes` is free text for the team: where the story came from, what is
   still undecided, and anything a reader of the YAML should know. Tools ignore
   it. Keep it to a few sentences; longer discussion goes in Jira. It is
   required for `proposed` stories (say who asked for the story and what you
   are unsure about) and for `need: observed` (say what was seen). No names of
   people; this repo is public.
+
+## Where a story stands
+
+Three fields say where a story stands. They answer three different questions,
+and each can be set without the others.
+
+| Field | The question it answers | Values | Left out |
+|-------|-------------------------|--------|----------|
+| `status` | Do we support this? | `current`: we mean to support it today. `planned`: we think we will support it. `proposed`: the author is unsure about the story and wants someone else to look at it. | required |
+| `need` | Do we know that someone needs this? | `plausible`: we believe someone does. `observed`: we have seen someone who does. | `plausible` |
+| `importance` | How much does it matter? | `primary`: one of the few stories that matter most. `secondary`: a small group of users, or a side path. | `secondary` |
+
+`status` is about us and `need` is about the user, so every combination means
+something. A story that is `planned` and `observed` is a strong argument for
+the roadmap. One that is `current` and `plausible` is something we built
+without knowing that anyone needs it.
+
+- **`status`.** A story is not closed when it works; it stays `current` for as
+  long as we mean to support it. Change a story from `planned` to `current`
+  when the work that makes it true is done. `proposed` is never required: a
+  story can go in as `current` or `planned` at once, and anyone who has looked
+  at a `proposed` story can change it to one of those. A `proposed` story needs
+  `notes` saying who asked for it and what the author is unsure about.
+- **`need`.** Set `observed` when there is something to point to: a
+  participant at a workshop, a request from a country, a support question. Say
+  what was seen in `notes`, which is required then. Anyone can set `observed`
+  for now.
+- **`importance`.** We aim for at most ten `primary` stories, and which ones
+  they are is the one thing the team decides together, at its team meeting. A
+  story that is `primary` and `current` is one we hold ourselves to: it must
+  have `starts_at` and `done_when`, and tools that check stories, such as
+  docs-review and tests, use only these stories. Everything else is there to
+  describe who we think our users are, and costs nothing to keep.
+
+For example, a story that someone on the team believes in but has not seen:
+
+```yaml
+- id: analyst-export-harmonised-dataset
+  reader: analyst
+  goal: export the dataset the Modeling App would send to a model
+  status: planned
+```
+
+It is `plausible` and `secondary`, because neither field is set. If a country
+later asks for it, add `need: observed` and a `notes` line saying so.
 
 ## Readers
 
@@ -227,7 +258,7 @@ to approve it. Run `check_stories.py` before you push.
 - **Outside the team?** Open an issue or a pull request.
 
 The one thing the team decides together is which stories are `primary`; see
-`importance` above.
+"Where a story stands".
 
 ## Status
 
