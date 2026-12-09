@@ -6,9 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe the reader and what they need to do. The team goes through ideas at its
-        team meeting and writes the story if it accepts the idea. For a concrete proposal
-        with YAML, open a pull request instead (see "Proposing a change" in the README).
+        Describe the reader and what they need to do. Anyone on the team can write the
+        story from the idea and close the issue. If you are on the team and know the reader
+        and the goal, add the story to the YAML directly instead (see "Adding and changing
+        stories" in the README).
   - type: input
     id: reader
     attributes:

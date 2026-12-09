@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent
 STORY_FILES = ["modeling.yaml", "modeling-app.yaml", "climate-data.yaml", "cross-domain.yaml"]
 STATUSES = {"current", "planned", "proposed"}
 REQUIRED = {"id", "reader", "goal", "status"}
-OPTIONAL = {"starts_at", "done_when", "jira", "notes", "why", "context"}
+OPTIONAL = {"starts_at", "done_when", "jira", "notes", "why", "context", "need", "importance"}
+NEEDS = {"plausible", "observed"}  # left out: plausible
+IMPORTANCES = {"primary", "secondary"}  # left out: secondary
+MAX_PRIMARY = 10
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 JIRA_RE = re.compile(r"^[A-Z][A-Z0-9]+-\d+$")
@@ -52,6 +55,14 @@ def check_story(story, where: str, errors: list) -> None:
     if status not in STATUSES:
         errors.append(f"{where}: `status` must be one of {sorted(STATUSES)}, got {status!r}")
 
+    need = story.get("need", "plausible")
+    if need not in NEEDS:
+        errors.append(f"{where}: `need` must be one of {sorted(NEEDS)}, got {need!r}")
+    importance = story.get("importance", "secondary")
+    if importance not in IMPORTANCES:
+        errors.append(f"{where}: `importance` must be one of {sorted(IMPORTANCES)}, got {importance!r}")
+    checked = status == "current" and importance == "primary"
+
     starts_at = story.get("starts_at")
     if starts_at is not None:
         if not isinstance(starts_at, list):
@@ -65,13 +76,17 @@ def check_story(story, where: str, errors: list) -> None:
                     errors.append(f"{where}: `starts_at[{i}].repo` must be org/name on GitHub")
                 if not is_text(entry["path"]):
                     errors.append(f"{where}: `starts_at[{i}].path` must be non-empty text")
-    if status == "current" and not starts_at:
-        errors.append(f"{where}: a `current` story needs a non-empty `starts_at`")
+    if checked and not starts_at:
+        errors.append(f"{where}: a `primary` and `current` story needs a non-empty `starts_at`")
 
     if status == "proposed" and not is_text(story.get("notes")):
         errors.append(f"{where}: a `proposed` story needs `notes` saying who asked for it and why")
+    if need == "observed" and not is_text(story.get("notes")):
+        errors.append(f"{where}: `need: observed` needs `notes` saying what was observed")
 
     done_when = story.get("done_when")
+    if checked and done_when is None:
+        errors.append(f"{where}: a `primary` and `current` story needs `done_when`")
     if done_when is not None:
         if not isinstance(done_when, list) or not done_when or not all(is_text(x) for x in done_when):
             errors.append(f"{where}: `done_when` must be a non-empty list of text items")
@@ -111,7 +126,7 @@ def main() -> int:
     errors: list = []
     ids: dict = {}
     readers_used: dict = {}
-    current_without_done_when: list = []
+    primary: list = []
     for name in STORY_FILES:
         path = ROOT / name
         if not path.exists():
@@ -131,8 +146,8 @@ def main() -> int:
                 ids[story_id] = name
                 if is_text(story.get("reader")):
                     readers_used.setdefault(story["reader"], []).append(story_id)
-                if story.get("status") == "current" and "done_when" not in story:
-                    current_without_done_when.append(story_id)
+                if story.get("importance") == "primary":
+                    primary.append(story_id)
 
     reader_keys = check_readers(errors)
 
@@ -143,10 +158,9 @@ def main() -> int:
         print("note: reader names not in readers.yaml (not an error until the team agrees the list):")
         for reader in unknown:
             print(f"  - {reader!r}: {', '.join(readers_used[reader])}")
-    if current_without_done_when:
-        print("note: `current` stories without `done_when` (not an error yet; the goal is the only test):")
-        for story_id in current_without_done_when:
-            print(f"  - {story_id}")
+    print(f"note: {len(primary)} primary stories: {', '.join(primary) or 'none yet'}")
+    if len(primary) > MAX_PRIMARY:
+        print(f"note: more than {MAX_PRIMARY} primary stories; `primary` is meant for the few that matter most")
     print(f"{len(ids)} stories checked, {len(errors)} error(s)")
     return 1 if errors else 0
 

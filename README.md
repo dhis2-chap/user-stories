@@ -39,18 +39,25 @@ Each file is a list of stories:
   why: ...                           # optional: what the reader gets from reaching the goal
   context: ...                       # optional: what the reader already has and knows
   status: current                    # current, planned or proposed
+  need: observed                     # optional: plausible (default) or observed
+  importance: primary                # optional: secondary (default) or primary
   starts_at:                         # where the reader starts, in order
     - repo: dhis2-chap/chap-core     # org/name on GitHub
       path: docs/external_models/newcomer.md
-  done_when:                         # optional: checkable outcomes
+  done_when:                         # checkable outcomes
     - ...
   jira: [CLIM-374]                   # optional: the Jira issue describing this reader
   notes: >-                          # optional: context for the team, free text
     why this story is here, what is still open, how to read it
 ```
 
+A new story needs only `id`, `reader`, `goal` and `status`. A story that may be
+wrong or imprecise is better than no story: stories are always under
+development, and anyone can rewrite or delete one.
+
 - `id` is how tools and tests refer to a story. Do not rename one; add a new
-  story and delete the old one instead.
+  story and delete the old one instead. Never reuse the `id` of a deleted
+  story for another story.
 - `goal` is one sentence. If a story needs more than one goal, split it.
 - `why` is one clause on what the reader gets from reaching the goal, or what
   goes wrong today without it. Optional: leave it out when the goal says it
@@ -65,26 +72,37 @@ Each file is a list of stories:
   import: "values for yesterday are in DHIS2 for every org unit" and "the
   import runs again the next night without manual steps". Without it, the
   goal sentence is the only test. docs-review counts a story as reached only
-  when every item holds.
-- `status` is `current` when the story should work today, `planned` when it
-  is where we want to get to, and `proposed` when someone has suggested the
-  story and the team has not decided yet (see "Proposing a change"). Stories
-  are permanent: a story is not closed when it works, it stays and should keep
-  working. Tools that check stories, such as docs-review and tests, only use
-  `current` stories and skip `planned` and `proposed` ones. Change a story to
-  `current` when the work that makes it true is done. A `proposed` story
-  becomes `current` or `planned` when the team accepts it, and is deleted if
-  the team drops it; it is not kept with a rejected status.
+  when every item holds. Required for stories that are `primary` and
+  `current`.
+- `status` says whether we support the story. `current`: we mean to support
+  it today. `planned`: we think we will support it. `proposed`: the author is
+  unsure about the story and wants someone else to look at it; anyone who has
+  looked can change it to `current` or `planned`. `proposed` is never
+  required: a story can go in as `current` or `planned` at once. A story is
+  not closed when it works; it stays `current` for as long as we mean to
+  support it. Change a story to `current` when the work that makes it true is
+  done.
+- `need` says how sure we are that someone needs this. `plausible`: we believe
+  someone does. `observed`: we have seen someone who does, for example at a
+  workshop or in a request from a country, and `notes` says what was seen.
+  Left out, it is `plausible`. Anyone can set `observed` for now.
+- `importance` is `primary` for the few stories that matter most, and
+  `secondary` for a small group of users or a side path. Left out, it is
+  `secondary`. We aim for at most ten primary stories, and the team goes
+  through that list at its team meeting. Tools that check stories, such as
+  docs-review and tests, only use stories that are `primary` and `current`.
 - `starts_at` paths are on the default branch. Directories are allowed. It is
-  required for `current` stories. For `planned` and `proposed` stories it may
-  be empty or left out when nobody knows yet where the reader starts.
+  required for stories that are `primary` and `current`. For other stories it
+  may be empty or left out when nobody knows yet where the reader starts.
 - `jira` links to the persona or user story in Jira, where the background and
   discussion live. This file holds what can be checked, plus the one-line
   `why`; Jira holds the longer reasoning.
 - `notes` is free text for the team: where the story came from, what is
   still undecided, and anything a reader of the YAML should know. Tools ignore
-  it. Keep it to a few sentences; longer discussion goes in Jira. For
-  `proposed` stories it is required: say who asked for the story and why.
+  it. Keep it to a few sentences; longer discussion goes in Jira. It is
+  required for `proposed` stories (say who asked for the story and what you
+  are unsure about) and for `need: observed` (say what was seen). No names of
+  people; this repo is public.
 
 ## Readers
 
@@ -180,10 +198,11 @@ required fields, kebab-case unique ids, valid groups and statuses, that no name
 leads to two terms, and that every `see_also` names a term.
 
 `check_stories.py` checks the story files against the rules above: required
-fields, kebab-case unique ids, one-sentence goals, valid statuses, `starts_at`
-on every `current` story, `notes` on every `proposed` story, and the shapes of
-`starts_at`, `done_when` and `jira`. It also lists, as a note, the `current`
-stories that have no `done_when` yet.
+fields, kebab-case unique ids, one-sentence goals, valid values for `status`,
+`need` and `importance`, `starts_at` and `done_when` on every story that is
+`primary` and `current`, `notes` on every `proposed` story and every story
+with `need: observed`, and the shapes of `starts_at`, `done_when` and `jira`.
+It also lists the primary stories, with a note when there are more than ten.
 
 Both run in CI on every push and pull request (`.github/workflows/check.yml`).
 To run them locally:
@@ -192,44 +211,43 @@ To run them locally:
 pip install pyyaml && python3 check_stories.py && python3 check_terminology.py
 ```
 
-## Proposing a change
+## Adding and changing stories
 
-Anyone can propose a new story or a change to an existing one. Two ways:
+Anyone on the team can add a story or change one, without asking first: edit
+the file for its domain and push to `main`, or open a pull request. Nobody has
+to approve it. Run `check_stories.py` before you push.
 
-- **Pull request**, for a concrete proposal. Add the story to the file for its
-  domain with `status: proposed`, a new `id`, a `reader`, a one-sentence `goal`
-  and `notes` saying who asked for it and why. `starts_at`, `done_when` and
-  `jira` are welcome but not required. To change an existing story, edit it and
-  explain the change in the pull request. Keep one proposal per pull request so
-  each can be discussed on its own.
-- **Issue**, for an idea that is not ready to be a story yet, or a question
-  about an existing story. No YAML needed: the "Story idea" issue form asks for
-  the reader, what they need to do, why, and where the idea came from.
+- **Not sure about a story?** Give it `status: proposed` and say in `notes`
+  what you are unsure about, or open a pull request and ask someone to look.
+- **An idea that is not a story yet**, or a question about an existing story:
+  open an issue. No YAML needed: the "Story idea" issue form asks for the
+  reader, what they need to do, why, and where the idea came from. Anyone on
+  the team can write the story from an idea and close the issue, or close it
+  with a reason.
+- **Outside the team?** Open an issue or a pull request.
 
-The team goes through proposals at its team meeting. An accepted proposal is
-merged (or, if it was an issue, written up as a story) and gets `status:
-current` or `planned`. A proposal the team drops is closed with a reason, and
-a `proposed` story already in the files is deleted. Proposals may sit in the
-files as `proposed` until they are discussed.
+The one thing the team decides together is which stories are `primary`; see
+`importance` above.
 
 ## Status
 
-The climate stories are copied from the user stories in open-geo-service
-`docs/project_description.md`. The modeling stories were drafted from the
-structure of the docs and have not been agreed by the team. The Modeling App
-and cross-domain stories were added on 2026-11-06 from the capacity-building
-meeting notes (user roles in the Modeling App) and from the installation
-needs, for discussion at the team meeting the week after. Landing the final set of
-stories is tracked under CLIM-1780: CLIM-1844 (collect earlier work and
-sources), CLIM-1846 (brainstorm candidates), CLIM-1845 (climate team review)
-and then CLIM-1491 (final selection).
+The rules above are from 2026-12-09; `plan-process-change.md` says what changed
+and why. The climate stories are copied from the user stories in
+open-geo-service `docs/project_description.md`. The modeling stories were
+drafted from the structure of the docs. The Modeling App and cross-domain
+stories were added on 2026-11-06 from the capacity-building meeting notes (user
+roles in the Modeling App) and from the installation needs.
 
-Open for that discussion:
+Still open:
 
+- No story is marked `primary` yet. Picking the primary stories is the next
+  step (CLIM-1491).
+- The open "Story idea" issues, most of them from a sweep of team material on
+  2026-11-20, have not been gone through.
 - Reader names: `readers.yaml` is a draft list of seven readers merged from
   the names in the files. Agree on it, then switch `reader` to the keys.
-- `done_when` is missing on most `current` stories. The plan is to write it
-  for them and then make it required; see the review in chap-first-brain,
+- `done_when` is missing on many `current` stories. It is required once a
+  story is also `primary`; see the review in chap-first-brain,
   `Human-AI-collaboration/Reports/26-11-10_theUserStoriesFormatFollows.md`.
 - The install story starts on chap.dhis2.org and sends the reader on to the
   DHIS2 install docs. The entry page is a guess.
