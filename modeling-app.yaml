@@ -5,7 +5,7 @@
 - id: analyst-start-evaluation
   reader: analyst at the MOH or other place
   goal: >-
-    choose the disease to predict, the covariates available in my instance and
+    choose the disease to predict, relevant covariates for my case and
     the candidate models, and start an evaluation of them
   status: planned
   starts_at:
@@ -27,8 +27,8 @@
 - id: analyst-judge-evaluations
   reader: analyst/modeler at the MOH
   goal: >-
-    see whether any evaluated model is good enough for my decision, and promote
-    it to a prediction setup
+    see whether any of the evaluated models is good enough for my decision, and
+    promote it to a prediction setup if it is
   status: planned
   starts_at:
     - repo: dhis2-chap/chap-frontend

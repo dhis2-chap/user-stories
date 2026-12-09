@@ -249,8 +249,8 @@ Still open:
 - `done_when` is missing on many `current` stories. It is required once a
   story is also `primary`; see the review in chap-first-brain,
   `Human-AI-collaboration/Reports/26-11-10_theUserStoriesFormatFollows.md`.
-- The install story starts on chap.dhis2.org and sends the reader on to the
-  DHIS2 install docs. The entry page is a guess.
+- The three install stories in `cross-domain.yaml` start on chap.dhis2.org.
+  The entry page is a guess.
 - `operator-upgrade-stack` is `current` on the assumption that upgrading is
   documented; check.
 - `caps-pipeline` was set to `planned` on 2026-11-10 because it had no

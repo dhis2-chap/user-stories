@@ -1,11 +1,71 @@
 # User stories that span several domains, for example someone setting up
 # open-geo-service and chap-core together. Format: see README.md.
 
-- id: install-full-stack
-  reader: implementer
+- id: install-next-to-existing-hmis
+  reader: implementer at a ministry that already runs DHIS2 as its HMIS
   goal: >-
-    set up DHIS2, chap-core, the Modeling App and OCS, install a model, and have
-    the Modeling App ready for an analyst
+    add chap-core, the Modeling App and OCS next to the DHIS2 instance we
+    already run, install a model, and have the Modeling App ready for an
+    analyst
+  status: current
+  starts_at:
+    - repo: dhis2-chap/chap-site
+      path: docs/index.md
+    - repo: dhis2-chap/chap-core
+      path: docs/modeling-app/index.md
+  done_when:
+    - >-
+      one page in our docs is the entry point, and it says what to add to an
+      existing DHIS2 and which DHIS2 versions are supported
+    - >-
+      the Modeling App is installed in the existing DHIS2 and lists at least
+      one model installed from the Model Marketplace
+    - climate data from OCS is in DHIS2 as data elements
+    - the docs say which versions of DHIS2, chap-core and OCS work together
+    - nothing in the existing HMIS data or configuration had to change
+  jira: [CLIM-924, CLIM-807]
+  notes: >-
+    One of three setups split out of the old install-full-stack story on
+    2026-11-10. This is the production case: DHIS2 is already there and is the
+    country's HMIS, so the reader cannot reinstall it or experiment on it. The
+    chap-site front page is a guess for the entry point. CAPS is left out on
+    purpose: see caps-pipeline. See also install-local-stack and
+    install-staging-stack.
+
+- id: install-local-stack
+  reader: developer or implementer trying the whole stack on their own machine
+  goal: >-
+    run DHIS2, chap-core, the Modeling App and OCS together locally, install a
+    model, and see the Modeling App work end to end
+  status: current
+  starts_at:
+    - repo: dhis2-chap/chap-site
+      path: docs/index.md
+    - repo: dhis2-chap/chap-core
+      path: docs/modeling-app/index.md
+  done_when:
+    - >-
+      the whole stack, including a DHIS2 with demo data, runs on one machine
+      by following our docs
+    - >-
+      the Modeling App opens in the local DHIS2 and lists at least one model
+      installed from the Model Marketplace
+    - climate data from OCS is in the local DHIS2 as data elements
+    - the setup can be thrown away and rebuilt without touching anything else
+  jira: [CLIM-807]
+  notes: >-
+    One of three setups split out of the old install-full-stack story on
+    2026-11-10. The reader has no DHIS2 yet and needs one, but only for
+    testing, so a demo instance is fine. Overlaps with install-chap-with-dhis2
+    in modeling.yaml, which is Chap and DHIS2 only; this one includes OCS.
+    See also install-next-to-existing-hmis and install-staging-stack.
+
+- id: install-staging-stack
+  reader: implementer setting up a staging server
+  goal: >-
+    set up DHIS2, chap-core, the Modeling App and OCS on a real server as a
+    staging instance that is not the full HMIS, install a model, and have the
+    Modeling App ready for an analyst
   status: current
   starts_at:
     - repo: dhis2-chap/chap-site
@@ -17,17 +77,21 @@
       one page in our docs is the entry point, and it sends the reader to the
       DHIS2 installation guide and back
     - >-
+      the stack runs on a server, reachable by other people, not only on the
+      implementer's machine
+    - >-
       the Modeling App opens in DHIS2 and lists at least one model installed
       from the Model Marketplace
     - climate data from OCS is in DHIS2 as data elements
     - the docs say which versions of DHIS2, chap-core and OCS work together
-    - it works on a real server, not only locally
   jira: [CLIM-924, CLIM-807]
   notes: >-
-    The reader may not have DHIS2 yet. We still want the entry point in our
-    docs, and send them on to the DHIS2 install guide from there. The chap-site
-    front page is a guess for that entry point. CAPS is left out on purpose:
-    see caps-pipeline.
+    One of three setups split out of the old install-full-stack story on
+    2026-11-10. The staging DHIS2 is a separate instance, for example a copy
+    or an empty one with the country's org units, not the production HMIS. The
+    reader may not have DHIS2 yet; we still want the entry point in our docs
+    and send them on to the DHIS2 install guide from there. See also
+    install-next-to-existing-hmis and install-local-stack.
 
 - id: caps-pipeline
   reader: implementer
@@ -38,7 +102,8 @@
   starts_at: []
   jira: [CLIM-1134]
   notes: >-
-    Split out of install-full-stack because the CAPS link is not ready yet.
+    Split out of the install stories (install-next-to-existing-hmis and the
+    others) because the CAPS link is not ready yet.
     CAPS is built by HISP Tanzania, so part of this path runs through docs we
     do not own; our side has to point into them correctly.
 
