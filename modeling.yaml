@@ -3,7 +3,7 @@
 # README.md.
 
 - id: newcomer-first-eval
-  reader: newcomer model developer
+  reader: newcomer-model-developer
   goal: get a first model running and evaluated with `chap eval`
   need: observed
   importance: primary
@@ -31,7 +31,7 @@
   jira: [CLIM-374]
 
 - id: wrap-existing-model
-  reader: experienced modeller or someone with existing model
+  reader: experienced-modeller
   need: observed
   importance: primary
   notes: >-
@@ -62,7 +62,7 @@
   jira: [CLIM-373]
 
 - id: install-chap-with-dhis2
-  reader: DHIS2 implementer or devops person or other person
+  reader: implementer
   goal: install Chap next to DHIS2 and add models
   need: observed
   importance: primary
@@ -98,7 +98,7 @@
       for upgrades
 
 - id: chap-core-first-pr
-  reader: chap-core contributor
+  reader: contributor
   goal: set up a dev environment and open a first PR
   need: observed
   importance: primary
@@ -131,7 +131,7 @@
 # --- Stories for chap-devops (added 2026-11-11, accepted the same day) ---
 
 - id: try-chap-with-demo-dhis2
-  reader: newcomer to Chap
+  reader: prospective-user
   goal: >-
     run Chap with a demo DHIS2 on my own computer and make a first forecast in
     the Modeling App
@@ -157,10 +157,8 @@
     student, a workshop participant or a public health person (chap-devops
     docs/ai.md). Also covers a developer or implementer trying the stack on
     their own machine (was install-local-stack). OCS in the local stack is not
-    required: nobody outside the team has been seen running it there. The
-    reader is not in readers.yaml: it could be folded into
-    newcomer-model-developer or analyst, but this person neither builds models
-    nor works for a country yet. Observed: a community member could not
+    required: nobody outside the team has been seen running it there. This
+    person neither builds models nor works for a country yet. Observed: a community member could not
     connect the Modeling App to chap-core by hand on their own laptop, got
     stuck on the route and the app settings, and succeeded with a one-command
     Docker setup with a demo database (community forum, July to August 2026);
@@ -169,7 +167,7 @@
     chap-devops.
 
 - id: r-model-first-eval
-  reader: R model developer
+  reader: newcomer-model-developer
   goal: >-
     start a new forecasting model in R and have Chap train, predict with and
     evaluate it, without installing Python
@@ -185,8 +183,7 @@
       a backtest of the model has finished and is shown next to the built-in
       baselines
   notes: >-
-    Asked for by the maintainer of chap-devops. The README lists R
-    model developers as a missing reader; `chap-devops models new` has R
+    Asked for by the maintainer of chap-devops. `chap-devops models new` has R
     templates (shell-r, mlproject-r and variants with tidyverse or INLA).
     Planned rather than current: from chap-core v2.5.0 a backtest also runs the
     built-in baselines, but chap-core leaves their backtests out of its lists,
@@ -196,7 +193,7 @@
     has been seen using a route without Python.
 
 - id: evaluate-own-data-without-python
-  reader: experienced modeller
+  reader: experienced-modeller
   goal: >-
     evaluate and compare two models on my own dataset with `chap eval`, without
     installing Python or R
@@ -229,7 +226,7 @@
     backups yet; operator-upgrade-stack is the closest.
 
 - id: chap-core-change-against-models
-  reader: chap-core contributor
+  reader: contributor
   goal: >-
     run my chap-core checkout against real model services to test a change end
     to end
@@ -244,7 +241,8 @@
     chap-core-first-pr, which ends at a dev environment.
 
 - id: modeling-app-dev-with-chap
-  reader: Modeling App developer
+  reader: contributor
+  context: develops the Modeling App
   goal: >-
     connect the DHIS2 I develop against to a local chap-core with models, so the
     Modeling App reaches Chap
@@ -256,8 +254,7 @@
     - the `chap` route of my DHIS2 points at the local chap-core
     - the Modeling App in my DHIS2 lists the local models
   notes: >-
-    Asked for by the maintainer of chap-devops. The reader is not in
-    readers.yaml. Observed: a new contributor found the guide for running the
+    Asked for by the maintainer of chap-devops. Observed: a new contributor found the guide for running the
     Modeling App against a local DHIS2 and chap-core confusing and rewrote it
     (chap-core PR 538, August 2026), and a new team member had asked for the
     same setup a year earlier.
@@ -293,7 +290,7 @@
     issue #11.
 
 - id: developer-publish-to-marketplace
-  reader: experienced modeller or someone with existing model
+  reader: experienced-modeller
   goal: submit my working model to the Model Marketplace as an installable version
   status: current
   need: observed
@@ -324,7 +321,8 @@
     From issue #10.
 
 - id: researcher-benchmark-model
-  reader: researcher
+  reader: experienced-modeller
+  context: a researcher with a model of their own
   goal: >-
     run my model on shared benchmark datasets and see it next to the baselines
     and other models
@@ -340,7 +338,8 @@
     issue #32.
 
 - id: contributor-add-metric-or-plot
-  reader: metric or plot contributor
+  reader: contributor
+  context: wants to add a metric or a plot, not change the rest of chap-core
   goal: add an evaluation metric or plot and see it in evaluations
   status: current
   need: observed
@@ -366,7 +365,8 @@
     Climate & Health Academy 2026, as reported in the issue. From issue #33.
 
 - id: researcher-evaluate-on-simulated-data
-  reader: method researcher
+  reader: experienced-modeller
+  context: a method researcher
   goal: >-
     evaluate models on simulated data with known ground truth to see whether
     they recover what was planted
@@ -381,7 +381,8 @@
     down yet. From issue #34.
 
 - id: analyst-run-report-analysis
-  reader: analyst outside forecasting
+  reader: analyst
+  context: works outside forecasting
   goal: >-
     run a descriptive analysis (e.g. suitability) on DHIS2 data through Chap
     and get a report
@@ -394,7 +395,7 @@
     suitability analysis is described in the docs. From issue #43.
 
 - id: modeller-tune-model
-  reader: modeller
+  reader: experienced-modeller
   goal: >-
     have Chap tune my model's options against held-out data so that the final
     evaluation stays untouched
@@ -406,7 +407,8 @@
     not checked. Related to evaluate-own-data-without-python. From issue #16.
 
 - id: analyst-share-evaluation-without-data
-  reader: analyst in a country, with a model's developer
+  reader: analyst
+  context: "works in a country, together with the model's developer"
   goal: >-
     send the developer, or another country, the evaluation of a model on our
     data, complete enough to re-analyse (forecasts, truth, model version,
@@ -423,7 +425,8 @@
     From issue #47.
 
 - id: integrator-drive-chap-by-api
-  reader: integrator
+  reader: contributor
+  context: "has scripts or a pipeline of their own; calls Chap, does not change it"
   goal: >-
     start evaluations and predictions on a running Chap from my own scripts or
     pipeline

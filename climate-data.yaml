@@ -6,7 +6,7 @@
 # the climate team.
 
 - id: ocs-scheduled-climate-import  # US-A
-  reader: data manager
+  reader: data-manager
   goal: >-
     import daily temperature and precipitation data into DHIS2 at a user-defined
     scheduled interval (e.g. nightly), automatically aggregated to org units
@@ -30,7 +30,7 @@
     yet with OCS.
 
 - id: ocs-population-import  # US-B
-  reader: data manager
+  reader: data-manager
   goal: >-
     import population data for the current year, automatically aggregated to org
     units
@@ -57,7 +57,7 @@
     - url: https://open-geo-service.dhis2.org
 
 - id: ocs-custom-processing-step  # US-E
-  reader: data manager
+  reader: data-manager
   goal: >-
     add a custom pre- or post-processing step (e.g. calculate consecutive rainy
     days) before importing the result to DHIS2
@@ -66,7 +66,7 @@
     - url: https://open-geo-service.dhis2.org
 
 - id: data-manager-local-dataset
-  reader: data manager
+  reader: data-manager
   goal: >-
     bring a national or locally produced dataset into GeoService alongside the
     global ones and keep it current
@@ -87,7 +87,7 @@
     country's air quality data; not re-checked. From issue #27.
 
 - id: data-manager-try-geoservice-demo
-  reader: data manager
+  reader: data-manager
   goal: try GeoService on a public demo before installing anything
   status: planned
   starts_at:

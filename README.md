@@ -39,7 +39,7 @@ Each file is a list of stories:
 
 ```yaml
 - id: newcomer-first-eval            # unique across all files, kebab-case, never reused
-  reader: newcomer model developer   # who, in a few words
+  reader: newcomer-model-developer   # who: a key from readers.yaml
   goal: get a first model running and evaluated with `chap eval`
   why: ...                           # optional: what the reader gets from reaching the goal
   context: ...                       # optional: what the reader already has and knows
@@ -156,10 +156,11 @@ later asks for it, add `need: observed` and a `notes` line saying so.
 
 `readers.yaml` lists the readers the stories are written for: a key, a name,
 one line of description, and the evidence the description rests on (Jira
-persona issues, meeting notes). It is a draft from 2026-11-10 that merges the
-reader names used in the story files, for the team to agree on. Until then
-`reader` in a story is free text; once the list is agreed, `reader` should be
-one of the keys and the check below will require it.
+persona issues, meeting notes). There are ten readers, and `reader` in a story
+is one of the keys. What is special about the person in one story, for example
+"has no machine learning background", goes in that story's `context`. To add a
+reader, add it to `readers.yaml` in the same change as the story that needs
+it.
 
 ## Terminology
 
@@ -378,10 +379,6 @@ Still open:
 
 - No story is marked `primary` yet. Picking the primary stories is the next
   step (CLIM-1491).
-- The open "Story idea" issues, most of them from a sweep of team material on
-  2026-11-20, have not been gone through.
-- Reader names: `readers.yaml` is a draft list of seven readers merged from
-  the names in the files. Agree on it, then switch `reader` to the keys.
 - `done_when` is missing on many `current` stories. It is required once a
   story is also `primary`; see the review in chap-first-brain,
   `Human-AI-collaboration/Reports/26-11-10_theUserStoriesFormatFollows.md`.
@@ -396,5 +393,3 @@ Still open:
   `starts_at`; it goes back to `current` when the CAPS docs exist.
 - The Google Doc linked from CLIM-430 has more Modeling App stories that have
   not been read yet.
-- Still missing: R model developers, model developers publishing to the
-  marketplace.

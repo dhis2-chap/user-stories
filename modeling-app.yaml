@@ -3,7 +3,7 @@
 # platform are in modeling.yaml. Format: see README.md.
 
 - id: analyst-start-evaluation
-  reader: analyst at the MOH or other place
+  reader: analyst
   goal: >-
     choose the outcome to predict, relevant covariates for my case and the
     candidate models, and start an evaluation of them
@@ -33,7 +33,8 @@
     issue #44).
 
 - id: analyst-judge-evaluations
-  reader: analyst/modeler at the MOH
+  reader: analyst
+  context: "at the MOH; may be a modeller"
   goal: >-
     see whether any of the evaluated models is good enough for my decision, and
     promote it to a prediction setup if it is
@@ -69,7 +70,8 @@
     is predictable at all (issue #30).
 
 - id: analyst-diagnose-failed-job
-  reader: analyst or in-country maintainer
+  reader: analyst
+  context: may be the in-country maintainer and not the analyst
   goal: >-
     find out why an evaluation or prediction job failed and what to do about
     it, and send one debug file to support, knowing what is in it
@@ -102,7 +104,8 @@
     2026). From issue #6.
 
 - id: analyst-inspect-data-completeness
-  reader: analyst or data manager
+  reader: analyst
+  context: may be the data manager
   goal: >-
     see how complete a dataset is by period, location and variable before I
     evaluate on it, with a real zero told apart from a missing report
@@ -130,7 +133,8 @@
     data (February 2026). From issue #7.
 
 - id: analyst-monitor-live-model
-  reader: analyst or operator
+  reader: analyst
+  context: may be the person who operates the installation
   goal: >-
     see over time whether the model in production still performs as its
     evaluation promised
@@ -181,7 +185,8 @@
     question at the DHIS2 Climate & Health Academy 2026. From issue #25.
 
 - id: analyst-learn-to-read-evaluation
-  reader: analyst without ML background
+  reader: analyst
+  context: has no machine learning background
   goal: >-
     learn what a backtest, the metrics and the baselines tell me, from guidance
     in the place where I meet them
@@ -201,7 +206,8 @@
     issue #17.
 
 - id: programme-set-signal-thresholds
-  reader: analyst with the disease programme
+  reader: analyst
+  context: works with the disease programme
   goal: >-
     set the rule behind the outbreak threshold, the signal levels and how
     likely a forecast must be to cross the threshold before a signal is raised
@@ -221,7 +227,8 @@
     several alert levels (CLIM-1585), as reported in the issue. From issue #3.
 
 - id: analyst-export-model-input
-  reader: analyst or researcher
+  reader: analyst
+  context: may be a researcher
   goal: export the harmonised dataset the Modeling App would send to a model
   status: planned
   notes: >-
@@ -263,7 +270,7 @@
     issue #37.
 
 - id: data-manager-metadata-report
-  reader: data manager
+  reader: data-manager
   goal: >-
     share a report of which data we hold and how much, without sharing the
     data
