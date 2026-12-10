@@ -98,7 +98,7 @@
     - >-
       I have a clone of chap-core with the dependencies installed, by following
       the docs on my own operating system
-    - "`make lint` and `make test` pass on my machine before I change anything"
+    - '`make lint` and `make test` pass on my machine before I change anything'
     - I know where in the code my change belongs, from the code overview
     - >-
       I have opened a pull request that follows the template, and its checks
@@ -108,8 +108,11 @@
   notes: >-
     Someone who wants to change the platform code itself, not write a model.
     Could be a new member of the team, a developer at a partner or someone
-    independent. Marked observed, but what was seen is not written down here
-    yet.
+    independent. Observed: developers at two country HISP groups and several
+    master students have opened first pull requests (2025 to 2026). A student's
+    pull request from a fork got no CI and waited three months for review, and a
+    new team member found broken links and the wrong base branch in the
+    contributor guide (CLIM-616).
 
 # --- Stories for chap-devops (added 2026-11-11, accepted the same day) ---
 
@@ -125,6 +128,7 @@
     has a laptop with Docker that can give it 8 GB of memory; no Python, no
     DHIS2 of their own; may be helped by an AI assistant
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -137,7 +141,11 @@
     readers are a student, a workshop participant or a public health person
     (chap-devops docs/ai.md). The reader is not in readers.yaml: it could be
     folded into newcomer-model-developer or analyst, but this person neither
-    builds models nor works for a country yet.
+    builds models nor works for a country yet. Observed: a community member
+    could not connect the Modeling App to chap-core by hand on their own laptop,
+    and succeeded with a one-command Docker setup with a demo database
+    (community forum, July to August 2026). Seen with docker-dhis2-core, not
+    with chap-devops.
 
 - id: r-model-first-eval
   reader: R model developer
@@ -146,6 +154,7 @@
     evaluate it, without installing Python
   context: knows R; has Docker; does not know Python
   status: planned
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -160,7 +169,10 @@
     templates (shell-r, mlproject-r and variants with tidyverse or INLA).
     Planned rather than current: from chap-core v2.5.0 a backtest also runs the
     built-in baselines, but chap-core leaves their backtests out of its lists,
-    so the comparison with the baselines is not shown yet.
+    so the comparison with the baselines is not shown yet. Observed: a webinar
+    participant working in RStudio on Windows needed three weeks of help on the
+    community forum to get the R example model evaluated (January 2026). Nobody
+    has been seen using a route without Python.
 
 - id: evaluate-own-data-without-python
   reader: experienced modeller
@@ -234,6 +246,7 @@
     connect the DHIS2 I develop against to a local chap-core with models, so the
     Modeling App reaches Chap
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -241,4 +254,7 @@
     - the Modeling App in my DHIS2 lists the local models
   notes: >-
     Asked for by Morten Hansen, who maintains chap-devops. The reader is not in
-    readers.yaml.
+    readers.yaml. Observed: a new contributor found the guide for running the
+    Modeling App against a local DHIS2 and chap-core confusing and rewrote it
+    (chap-core PR 538, August 2026), and a new team member had asked for the
+    same setup a year earlier.

@@ -5,9 +5,10 @@
 - id: analyst-start-evaluation
   reader: analyst at the MOH or other place
   goal: >-
-    choose the disease to predict, relevant covariates for my case and
-    the candidate models, and start an evaluation of them
+    choose the disease to predict, relevant covariates for my case and the
+    candidate models, and start an evaluation of them
   status: planned
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -21,7 +22,11 @@
     thing this person does is pick what to predict, which covariates and which
     models. Written as an outcome, not as today's screens, so it stays true if
     the flow is simplified (CLIM-1752). How models get configured, by hand,
-    defaults or HPO, is open; the story must not assume either.
+    defaults or HPO, is open; the story must not assume either. Observed: on the
+    community forum an evaluation failed because the dataset had too little data
+    (February 2026), and in a user test in December 2026 two implementers were
+    unsure which periods, data elements, covariates and model configurations to
+    choose.
 
 - id: analyst-judge-evaluations
   reader: analyst/modeler at the MOH
@@ -29,6 +34,7 @@
     see whether any of the evaluated models is good enough for my decision, and
     promote it to a prediction setup if it is
   status: planned
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -38,8 +44,12 @@
     - I can tell which model, if any, to promote, and have done so
   jira: [CLIM-430]
   notes: >-
-    May be a different person from the one who started the evaluation. Judging
-    a model means comparing it with the baselines, and "good enough" depends on
+    May be a different person from the one who started the evaluation. Judging a
+    model means comparing it with the baselines, and "good enough" depends on
     the decision (team principles 6 to 8). This is about the model, from a
     backtest; judging one period's forecast is the decision maker's story in
-    cross-domain.yaml.
+    cross-domain.yaml. Observed: participants in two country trainings (November
+    2026) asked to see how well a model does in each org unit and could not read
+    the evaluation plot (CLIM-2010, CLIM-2011), and a country team earlier said
+    it was hard to know when an evaluation is good enough. Promoting a model to
+    a prediction setup has not been observed.

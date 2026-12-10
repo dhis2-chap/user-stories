@@ -34,12 +34,13 @@
     run DHIS2, chap-core, the Modeling App and OCS together locally, install a
     model, and see the Modeling App work end to end
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
     - >-
-      the whole stack, including a DHIS2 with demo data, runs on one machine
-      by following our docs
+      the whole stack, including a DHIS2 with demo data, runs on one machine by
+      following our docs
     - >-
       the Modeling App opens in the local DHIS2 and lists at least one model
       installed from the Model Marketplace
@@ -48,10 +49,16 @@
   jira: [CLIM-807]
   notes: >-
     One of three setups split out of the old install-full-stack story on
-    2026-11-10. The reader has no DHIS2 yet and needs one, but only for
-    testing, so a demo instance is fine. Overlaps with install-chap-with-dhis2
-    in modeling.yaml, which is Chap and DHIS2 only; this one includes OCS.
-    See also install-next-to-existing-hmis and install-staging-stack.
+    2026-11-10. The reader has no DHIS2 yet and needs one, but only for testing,
+    so a demo instance is fine. Overlaps with install-chap-with-dhis2 in
+    modeling.yaml, which is Chap and DHIS2 only; this one includes OCS. See also
+    install-next-to-existing-hmis and install-staging-stack. Observed: a
+    community member set up DHIS2, chap-core and the Modeling App locally with
+    Docker on Windows, got stuck on the route and the app settings, and shared
+    fixes on the community forum (July to August 2026); two implementers who
+    installed from the docs alone handed over lists of roadblocks (CLIM-1139 to
+    CLIM-1144). Nobody outside the team has been seen running OCS in the same
+    local stack.
 
 - id: install-staging-stack
   reader: implementer setting up a staging server
@@ -60,6 +67,7 @@
     staging instance that is not the full HMIS, install a model, and have the
     Modeling App ready for an analyst
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -77,11 +85,15 @@
   jira: [CLIM-924, CLIM-807]
   notes: >-
     One of three setups split out of the old install-full-stack story on
-    2026-11-10. The staging DHIS2 is a separate instance, for example a copy
-    or an empty one with the country's org units, not the production HMIS. The
-    reader may not have DHIS2 yet; we still want the entry point in our docs
-    and send them on to the DHIS2 install guide from there. See also
-    install-next-to-existing-hmis and install-local-stack.
+    2026-11-10. The staging DHIS2 is a separate instance, for example a copy or
+    an empty one with the country's org units, not the production HMIS. The
+    reader may not have DHIS2 yet; we still want the entry point in our docs and
+    send them on to the DHIS2 install guide from there. See also
+    install-next-to-existing-hmis and install-local-stack. Observed: most
+    countries that have started with Chap installed chap-core and the Modeling
+    App on a separate climate and health DHIS2 instance, not the HMIS, and one
+    country team named a staging instance as a requirement. OCS has not been
+    confirmed as part of these setups.
 
 - id: caps-pipeline
   reader: implementer
@@ -118,6 +130,7 @@
   goal: >-
     upgrade chap-core, the Modeling App and OCS without losing data or models
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -127,7 +140,11 @@
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
     modeling.yaml. Set to current on the assumption that upgrading is
-    documented; check.
+    documented; check. Observed: a country deployment crash-looped after an
+    upgrade from chap-core 2.1 to 2.3 and needed manual repair of the database
+    migrations (CLIM-1161, September 2026), and several country teams had
+    problems upgrading to 1.1.5 in February 2026. Seen for chap-core and the
+    Modeling App, not for OCS.
 
 - id: decision-maker-act-on-prediction
   reader: decision maker

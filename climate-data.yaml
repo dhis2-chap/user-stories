@@ -11,8 +11,15 @@
     import daily temperature and precipitation data into DHIS2 at a user-defined
     scheduled interval (e.g. nightly), automatically aggregated to org units
   status: current
+  need: observed
   starts_at:
     - url: https://open-geo-service.dhis2.org
+  notes: >-
+    Observed: a country team asked for scheduled import of climate data as a
+    step towards scheduled predictions (CLIM-646), and an implementer reported
+    that keeping climate data up to date by hand in the Climate App is slow and
+    hard to maintain (CLIM-93). Seen with the Climate App and climate-tools, not
+    yet with OCS.
 
 - id: ocs-population-import  # US-B
   reader: data manager
