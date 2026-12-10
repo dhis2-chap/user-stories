@@ -313,3 +313,48 @@
     (CLIM-1373). Observed: a docs review of the marketplace pages in November
     2026 found that the docs tell authors three things chap-core does not do.
     From issue #10.
+
+- id: researcher-benchmark-model
+  reader: researcher
+  goal: >-
+    run my model on shared benchmark datasets and see it next to the baselines
+    and other models
+  status: planned
+  importance: primary
+  jira: [CLIM-1348]
+  notes: >-
+    A researcher's first question is how their model compares. Shared datasets
+    and baselines make the answer comparable across groups. Showing a model
+    against baseline and comparison models in the Modeling App and the
+    marketplace is built (CLIM-1348); a path a researcher can follow with
+    their own model is not described yet. Continues wrap-existing-model. From
+    issue #32.
+
+- id: country-modeller-adapt-model
+  reader: modeller in a country
+  goal: >-
+    take a model built elsewhere, adapt it to local data, evaluate it on the
+    national instance and share the improvement back
+  status: planned
+  need: observed
+  notes: >-
+    Reuse across countries is what the platform is for, and an adapted model
+    that never flows back is a fork. Related to wrap-existing-model and
+    developer-publish-to-marketplace. Observed: at the DHIS2 Climate & Health
+    Academy 2026 a country team presented a model adapted from another
+    country's model, and the returned version did better in the first country;
+    not re-checked against the session material. From issue #12.
+
+- id: data-scientist-learn-disease-forecasting
+  reader: data scientist new to disease modeling
+  goal: >-
+    learn how disease forecasting works by developing and running my own
+    models in Chap, and understand what makes a disease model good
+  status: planned
+  notes: >-
+    A data scientist can build ML models, but disease forecasting differs from
+    the usual ML task: seasonality, lagged climate effects, probabilistic
+    forecasts and evaluation by backtesting against baselines. Today the
+    modeling docs start from the platform, not from the domain.
+    newcomer-first-eval gets a first model running; this story adds learning
+    the domain along the way. From issue #1.

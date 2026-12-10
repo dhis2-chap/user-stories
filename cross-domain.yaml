@@ -195,4 +195,45 @@
     try-chap-with-demo-dhis2, this reader does not want to try the workflow,
     only to look. Observed: a docs review of the front-page paths in November
     2026 found that the hosted demo opens on a login page with no
-    instructions. From issue #23.
+    instructions. A person who presents Chap to an outside audience needs the
+    same thing: a demo that opens without an explained login and shows
+    something convincing within a few minutes of a talk. From issues #23 and
+    #48.
+
+- id: implementer-explain-chap-to-ministry
+  reader: HISP implementer
+  goal: >-
+    explain to a ministry what Chap is for, where it is more and less useful,
+    and how to start
+  status: planned
+  need: observed
+  notes: >-
+    Adoption starts with an implementer explaining Chap to a ministry. Without
+    material that also says where Chap helps less, expectations are set wrong.
+    An implementation guide is being drafted. Observed: two respondents in the
+    user survey of September 2026, as reported in the issue; not re-checked
+    against the survey. From issue #20.
+
+- id: adopter-judge-fit
+  reader: prospective adopter (HISP lead, MoH IT)
+  goal: >-
+    judge whether Chap fits our country, disease and data before committing
+  status: planned
+  notes: >-
+    Committing staff time to a platform that does not fit the country's data or
+    disease is costly, and no page lets an adopter check before starting.
+    Close to implementer-explain-chap-to-ministry, but here the reader decides
+    for their own country. From issue #21.
+
+- id: trainer-run-workshop
+  reader: trainer
+  goal: >-
+    run a course where every participant has a working setup and data, from
+    maintained material
+  status: planned
+  jira: [CLIM-526, CLIM-1371]
+  notes: >-
+    Capacity building is delivered through courses, and trainers today put
+    together setups and material themselves from outside the docs. Workshop
+    material is not in the official docs yet (CLIM-526). Related to
+    newcomer-first-eval. From issue #19.

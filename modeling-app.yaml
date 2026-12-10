@@ -127,3 +127,50 @@
     with the metric on predictions over time is built (CLIM-667), but is not in
     the user docs as far as we know. Observed: what was seen is not written
     down yet. From issue #5.
+
+- id: analyst-judge-alert-performance
+  reader: analyst
+  goal: >-
+    judge a model by how its alerts would have performed (false alarms and
+    missed outbreaks), not only by a forecast score
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      I opened an evaluation in the Modeling App and saw metrics based on
+      alerts for each model
+    - >-
+      I can tell how many false alarms and how many missed outbreaks a model
+      would have given over the evaluated periods
+    - >-
+      the docs say how an outbreak and an alert are defined for these metrics,
+      and what threshold they use
+  jira: [CLIM-1041, CLIM-1137]
+  notes: >-
+    A disease programme asks how many false alarms and missed outbreaks a model
+    would have given, not what its forecast score is. Metrics based on alerts
+    are built (CLIM-1041) and shown in the frontend (CLIM-1137); that they are
+    in the Modeling App and in the docs is taken from Jira and not checked.
+    Sits next to analyst-judge-evaluations, which is about comparing with the
+    baselines. Observed: a malaria programme asked this question at the DHIS2
+    Climate & Health Academy 2026. From issue #25.
+
+- id: analyst-learn-to-read-evaluation
+  reader: analyst without ML background
+  goal: >-
+    learn what a backtest, the metrics and the baselines tell me, from guidance
+    in the place where I meet them
+  status: planned
+  need: observed
+  jira: [CLIM-1704]
+  notes: >-
+    Analysts are asked to choose a model from backtests, metrics and baselines
+    they were never taught to read. analyst-judge-evaluations assumes the
+    reader can read them; this story is about learning to. Observed: the need
+    came up in team meetings, in the webinar series (CLIM-1704) and in the
+    session on in-app guides at the DHIS2 Climate & Health Academy 2026; the
+    sources were collected with AI help and not re-checked one by one. From
+    issue #17.

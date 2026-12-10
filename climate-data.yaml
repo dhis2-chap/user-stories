@@ -64,3 +64,20 @@
   status: current
   starts_at:
     - url: https://open-geo-service.dhis2.org
+
+- id: data-manager-local-dataset
+  reader: data manager
+  goal: >-
+    bring a national or locally produced dataset into GeoService alongside the
+    global ones and keep it current
+  status: planned
+  need: observed
+  jira: [CLIM-812]
+  notes: >-
+    National meteorological services and programmes hold data that is better
+    locally than the global products. Without a way in, a country depends on
+    global sources only. Related to ocs-custom-processing-step and
+    ocs-scheduled-climate-import. How important this is has not been decided
+    by the climate data team. Observed: the issue ties the request for local
+    files as an ingestion source (CLIM-812) to one country's air quality data;
+    not re-checked. From issue #27.
