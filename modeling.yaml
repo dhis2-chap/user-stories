@@ -43,15 +43,14 @@
       the docs say what Chap needs from a model: the train and predict steps,
       the data format in and the predictions format out
     - >-
+      the docs say which changes to my own code may be needed, for example
+      splitting training and prediction into two steps
+    - >-
       my own model, in the language it is written in, trains and predicts
-      through the interface Chap expects, without the model code being
-      rewritten
+      through the interface Chap expects
     - >-
       `chap eval` has finished without errors for my model on an example
       dataset and written an evaluation file
-    - >-
-      the evaluation shows my model next to a baseline model, so I can see how
-      it compares
     - >-
       when something in my model does not fit, the error or the docs tell me
       what to change
