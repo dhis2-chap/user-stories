@@ -29,6 +29,7 @@
 - id: wrap-existing-model
   reader: experienced modeller or someone with existing model
   need: observed
+  importance: primary
   notes: >-
     This could be anyone that has developed their own model that is currently
     not compatible with Chap. This person might not have high tech competence.
@@ -37,6 +38,24 @@
   status: current
   starts_at:
     - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      the docs say what Chap needs from a model: the train and predict steps,
+      the data format in and the predictions format out
+    - >-
+      my own model, in the language it is written in, trains and predicts
+      through the interface Chap expects, without the model code being
+      rewritten
+    - >-
+      `chap eval` has finished without errors for my model on an example
+      dataset and written an evaluation file
+    - >-
+      the evaluation shows my model next to a baseline model, so I can see how
+      it compares
+    - >-
+      when something in my model does not fit, the error or the docs tell me
+      what to change
+    - all of this is possible by following the docs, without an AI agent
   jira: [CLIM-373]
 
 - id: install-chap-with-dhis2
