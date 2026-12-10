@@ -55,6 +55,8 @@
     the evaluation plot (CLIM-2010, CLIM-2011), and a country team earlier said
     it was hard to know when an evaluation is good enough. Promoting a model to
     a prediction setup has not been observed.
+    A programme team may also want to compare the candidate models together in
+    a session and agree which to use (issue #24).
 
 - id: analyst-diagnose-failed-job
   reader: analyst or in-country maintainer
@@ -233,3 +235,54 @@
     through the future-weather providers in chap-core (not checked); the
     reporting delay part is not. Related to analyst-judge-evaluations. From
     issue #46.
+
+- id: implementer-assign-roles
+  reader: implementer
+  goal: >-
+    decide who may create datasets, run evaluations, promote models and review
+    signals, through DHIS2 authorities
+  status: planned
+  need: observed
+  jira: [CLIM-1313]
+  notes: >-
+    Creating datasets, promoting a model and reviewing signals are different
+    responsibilities. A permissions model for Chap and the Modeling App is not
+    designed yet (CLIM-1313). Observed: countries ask for separate user
+    profiles, as reported in the issue from country requirement notes. From
+    issue #37.
+
+- id: analyst-forecast-other-outcome
+  reader: analyst
+  goal: >-
+    forecast another outcome (nutrition, facility consumption) with the same
+    workflow
+  status: planned
+  need: observed
+  notes: >-
+    The workflow is not specific to malaria and dengue. Related to
+    analyst-start-evaluation. Observed: a country asked about this at the
+    DHIS2 Climate & Health Academy 2026, as reported in the issue. From issue
+    #44.
+
+- id: analyst-answer-data-question
+  reader: analyst
+  goal: >-
+    use evaluations to answer a strategic question: does climate data help
+    here, and which target is predictable
+  status: planned
+  notes: >-
+    Before operating anything, a country wants to know whether climate data
+    helps for its disease and which target can be predicted at all. Uses the
+    same evaluations as analyst-judge-evaluations, for a different decision.
+    From issue #30.
+
+- id: data-manager-metadata-report
+  reader: data manager
+  goal: >-
+    share a report of which data we hold and how much, without sharing the
+    data
+  status: proposed
+  notes: >-
+    Partners and modellers need to know what data exists before there can be
+    any agreement to share it. Suggested from inside the team; no user has
+    asked for it as far as we know. From issue #40.

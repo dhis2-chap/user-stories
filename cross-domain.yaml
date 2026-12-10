@@ -243,3 +243,60 @@
     together setups and material themselves from outside the docs. Workshop
     material is not in the official docs yet (CLIM-526). Related to
     newcomer-first-eval. From issue #19.
+
+- id: reviewer-send-bulletin
+  reader: alert reviewer
+  goal: >-
+    send each organisation unit a bulletin with its own alerts and recommended
+    actions, after previewing it
+  status: planned
+  need: observed
+  jira: [CLIM-1406, CLIM-1407, CLIM-1408]
+  notes: >-
+    The weekly bulletin is how many programmes already communicate, and alerts
+    that stay inside an app do not reach the districts. Bulletins were worked
+    on for the Early Warning app (the Jira issues are closed, not done); where
+    this lives now is open. Follows reviewer-review-alerts. Observed: a
+    prediction section in the weekly bulletin was asked for on a country
+    visit, as reported in the issue. From issue #8.
+
+- id: recipient-notified-of-alert
+  reader: alert recipient
+  goal: >-
+    be told through a channel I already use when a threshold is crossed in my
+    area
+  status: planned
+  need: observed
+  notes: >-
+    A recipient who has to open an app to find out will often find out late.
+    Related to decision-maker-act-on-prediction and caps-pipeline. Observed:
+    country requirement notes (DHIS2 messaging first, email later) and
+    sessions at the DHIS2 Climate & Health Academy 2026, as reported in the
+    issue. From issue #9.
+
+- id: manager-record-response
+  reader: programme manager
+  goal: >-
+    record what was done after an alert, so an averted outbreak is not scored
+    as a false alarm
+  status: planned
+  jira: [CLIM-1891, CLIM-1892]
+  notes: >-
+    If a response prevents an outbreak, the alert looks like a false alarm
+    unless the response is on record. A response action can be set for each
+    level of a signal policy and is shown in signal review (CLIM-1891,
+    CLIM-1892); recording what was actually done is not built. Related to
+    analyst-judge-alert-performance. From issue #39.
+
+- id: data-manager-intervention-covariate
+  reader: data manager
+  goal: get intervention data (spraying, nets) into DHIS2 so a model can use it
+  status: planned
+  need: observed
+  jira: [CLIM-1595]
+  notes: >-
+    A model cannot account for a campaign it never sees. Interventions as a
+    concept in Chap are not designed yet (CLIM-1595). Related to
+    covariate-from-ocs-to-modeling-app. Observed: one country's models missed
+    a spraying campaign that was recorded only in a spreadsheet, as reported
+    in the issue. From issue #28.

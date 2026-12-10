@@ -373,3 +373,93 @@
     evaluate-own-data-without-python and trainer-run-workshop. Observed: the
     participant profile and learning aims in the notes from a workshop, as
     reported in the issue; not re-checked. From issue #18.
+
+- id: contributor-add-metric-or-plot
+  reader: metric or plot contributor
+  goal: add an evaluation metric or plot and see it in evaluations
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      the docs say where a new metric and a new evaluation plot go in
+      chap-core and how each is registered
+    - I added a metric by following the docs and saw its value in an evaluation
+    - I added a plot by following the docs and saw it for an evaluation
+    - >-
+      the docs say what it takes for the metric or plot to show up in the
+      Modeling App
+  notes: >-
+    What counts as a good forecast differs by decision, so metrics and plots
+    have to be addable without changing the core. chap-core has contributor
+    pages on custom metrics, metric plots and backtest plots, and the Modeling
+    App has a Learn page on adding a metric, plot or threshold strategy;
+    nobody has followed them from start to end for this story yet. Related to
+    chap-core-first-pr. Observed: tutorial feedback and a session at the DHIS2
+    Climate & Health Academy 2026, as reported in the issue. From issue #33.
+
+- id: researcher-evaluate-on-simulated-data
+  reader: method researcher
+  goal: >-
+    evaluate models on simulated data with known ground truth to see whether
+    they recover what was planted
+  status: planned
+  need: observed
+  notes: >-
+    On real data nobody knows the truth a model should find. Simulated data
+    with a planted effect shows whether a method can recover it. `chap
+    simulate` and its reference page exist; the path from simulated data to an
+    evaluation that answers the question is not described. Related to
+    evaluate-own-data-without-python. Observed: what was seen is not written
+    down yet. From issue #34.
+
+- id: analyst-run-report-analysis
+  reader: analyst outside forecasting
+  goal: >-
+    run a descriptive analysis (e.g. suitability) on DHIS2 data through Chap
+    and get a report
+  status: current
+  notes: >-
+    Not every climate-health question is a forecast. Descriptive analyses such
+    as suitability use the same data and the same platform. `chap report` and
+    its reference page exist; the page has not been followed from start to
+    end. From issue #43.
+
+- id: modeller-tune-model
+  reader: modeller
+  goal: >-
+    have Chap tune my model's options against held-out data so that the final
+    evaluation stays untouched
+  status: planned
+  notes: >-
+    Tuning on the data used for the final evaluation overstates skill. There
+    is no tuning command in the `chap` CLI today. Related to
+    evaluate-own-data-without-python. From issue #16.
+
+- id: analyst-share-evaluation-without-data
+  reader: analyst in a country, with a model's developer
+  goal: >-
+    send the developer, or another country, the evaluation of a model on our
+    data, complete enough to re-analyse (forecasts, truth, model version,
+    configuration, splits), without sending the dataset
+  status: planned
+  notes: >-
+    When models move to the data, the developer never sees how the model did
+    unless the country can send results back without the data. `chap eval`
+    exports its results to a file; whether that file holds all of the above
+    is not checked. Related to evaluate-own-data-without-python and
+    country-modeller-adapt-model. From issue #47.
+
+- id: integrator-drive-chap-by-api
+  reader: integrator
+  goal: >-
+    start evaluations and predictions on a running Chap from my own scripts or
+    pipeline
+  status: planned
+  jira: [CLIM-772]
+  notes: >-
+    Teams with their own pipelines want to call Chap from code. chap-core has
+    pages on the web API, and a client SDK and CLI are proposed (CLIM-772).
+    Related to caps-pipeline. From issue #36.

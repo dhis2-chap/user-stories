@@ -81,3 +81,14 @@
     by the climate data team. Observed: the issue ties the request for local
     files as an ingestion source (CLIM-812) to one country's air quality data;
     not re-checked. From issue #27.
+
+- id: data-manager-try-geoservice-demo
+  reader: data manager
+  goal: try GeoService on a public demo before installing anything
+  status: planned
+  jira: [CLIM-1468, CLIM-1497]
+  notes: >-
+    A data manager can judge the tool in minutes on a demo, where installing
+    it takes far longer. A demo instance is being set up (CLIM-1468). Related
+    to ocs-preview-before-import. How important this is has not been decided
+    by the climate data team. From issue #42.
