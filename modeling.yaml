@@ -28,6 +28,7 @@
 
 - id: wrap-existing-model
   reader: experienced modeller or someone with existing model
+  need: observed
   notes: >-
     This could be anyone that has developed their own model that is currently
     not compatible with Chap. This person might not have high tech competence.
@@ -41,6 +42,7 @@
 - id: install-chap-with-dhis2
   reader: DHIS2 implementer or devops person or other person
   goal: install Chap next to DHIS2 and add models
+  need: observed
   notes: >-
     Typically someone wanting to setup Chap themselves for playing around with
     it or demoing it, but could also be someone wanting this for more
@@ -48,6 +50,19 @@
   status: current
   starts_at:
     - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      one page in our docs is the entry point, and it says what I need before
+      I start and which DHIS2 versions are supported
+    - chap-core is running, and DHIS2 is connected to it
+    - the Modeling App opens in DHIS2 and shows that it has contact with Chap
+    - >-
+      at least one model I added myself, from the Model Marketplace, is listed
+      in the Modeling App
+    - a test evaluation with that model runs to the end on data in my DHIS2
+    - >-
+      the docs say what is different for a production setup, and where to go
+      for upgrades
 
 - id: chap-core-first-pr
   reader: chap-core contributor
