@@ -1,4 +1,4 @@
-name: Check stories and terminology
+name: Check stories, terminology and principles
 
 on:
   push:
@@ -16,4 +16,5 @@ jobs:
       - run: pip install pyyaml
       - run: python3 check_stories.py
       - run: python3 check_terminology.py
+      - run: python3 check_principles.py
       - run: python3 editor.py --selftest

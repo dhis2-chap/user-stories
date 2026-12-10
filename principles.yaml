@@ -1,0 +1,138 @@
+# What the Chap team holds to be right: decisions the team has made and things
+# it believes, such as how a model should be evaluated. The format and how to
+# change a principle are in README.md, under "Principles".
+#
+# Only `current` principles are team positions. A `proposed` one may be wrong.
+# This file is public: no names of people, meetings or partner organisations,
+# no internal documents and no links to the roadmap project.
+
+- id: countries-own-and-evaluate
+  principle: Countries own and evaluate their own data, models and tools.
+  details: >-
+    The HISP Centre Chap team supports and trains; it is not a gatekeeper that
+    approves what runs in a country's instance.
+  group: Countries and ownership
+  about: [evaluation]
+  status: current
+
+- id: data-stays-in-country
+  principle: Data stays in the country's instance.
+  details: >-
+    Health data is not sent out of the country for processing or approval.
+    Countries can run GeoService on their own infrastructure and keep control
+    of their data.
+  group: Countries and ownership
+  about: [geoservice]
+  status: current
+
+- id: partner-components-integrated
+  principle: Partner components are integrated, not owned.
+  details: >-
+    Our objectives for a component that a partner builds and owns, such as
+    CAPS, are about integration and a clear split of roles, not ownership.
+  group: Countries and ownership
+  status: current
+
+- id: baselines-need-no-configuration
+  principle: Baseline models need no configuration.
+  details: They run automatically and are always there to compare against.
+  group: Models and evaluation
+  about: [baseline-model]
+  status: current
+  jira: [CLIM-1298]
+
+- id: baselines-use-disease-counts-only
+  principle: Baseline models take no covariates other than disease counts.
+  details: >-
+    Whether a baseline model should also be given intervention data has been
+    discussed; the position so far is no.
+  group: Models and evaluation
+  about: [baseline-model, covariate]
+  status: proposed
+
+- id: score-needs-baseline
+  principle: A model score means nothing without a baseline.
+  details: >-
+    Every evaluation is read against the built-in baselines, and a model that
+    does not beat them should not go into a prediction setup.
+  group: Models and evaluation
+  about: [evaluation, baseline-model, prediction-setup]
+  status: current
+  jira: [CLIM-1298]
+
+- id: good-enough-depends-on-decision
+  principle: '"Good enough" depends on the decision and the place.'
+  details: >-
+    There is no single threshold: different decisions need different quality,
+    and a model can be good enough in some regions and not in others.
+  group: Models and evaluation
+  about: [evaluation]
+  status: current
+
+- id: best-of-many-is-a-risk
+  principle: Picking the best of many evaluations is a risk, not a method.
+  details: >-
+    Running many models or configurations and choosing the best score
+    overstates performance; users are taught this and the platform should
+    guard against it.
+  group: Models and evaluation
+  about: [evaluation, benchmark]
+  status: proposed
+  jira: [CLIM-1704]
+
+- id: probabilistic-forecasts-and-data-isolation
+  principle: Models give probabilistic forecasts, and backtests keep strict data isolation.
+  details: >-
+    Chap requires forecasts as distributions, and nothing in a backtest may
+    see data after the pretended now-point.
+  group: Models and evaluation
+  about: [probabilistic-forecast, backtest, pretended-now-point, data-leakage]
+  status: current
+
+- id: model-configuration-automated
+  principle: Model configuration should be automated, not done by a person in the Modeling App.
+  details: >-
+    Enabling covariates per modeling package and choosing hyperparameters
+    would be done by a job (hyperparameter optimisation or a default
+    configuration); a person picks the target, the covariates and the
+    modeling packages, and later judges the evaluations. This is a direction
+    that has been put forward, not a decision.
+  group: Models and evaluation
+  about: [configured-model, modeling-package, covariate, modeling-app]
+  status: proposed
+  jira: [CLIM-1752]
+
+- id: chapkit-is-optional
+  principle: chapkit is a tool for helping model developers make models Chap-compatible.
+  details: >-
+    It is the official, supported way to wrap a model for Chap, but not the
+    only one: it provides tools for setting up the REST API and getting a
+    working Docker container for a model, and a model wrapped any other way
+    works as long as it implements the REST API contract that chap-core uses
+    to talk to models.
+  group: Platform and model development
+  about: [model-service, chap-core]
+  status: current
+  jira: [CLIM-1349]
+
+- id: chap-devops-for-development-setups
+  principle: chap-devops is the preferred tool for development setups.
+  details: >-
+    To run Chap, GeoService, DHIS2 or models locally for developing, testing
+    or trying something, use chap-devops rather than hand-written compose
+    files or separate installs. This says nothing yet about production
+    installations.
+  group: Platform and model development
+  about: [chap-devops]
+  status: current
+
+- id: results-traceable-and-reproducible
+  principle: Results in Chap are traceable and reproducible.
+  details: >-
+    For any result someone has got from Chap, it must be clear how it was
+    produced (which data, model, configuration and code), and others must be
+    able to reproduce it.
+  group: Platform and model development
+  about: [chap]
+  status: current
+  jira: [CLIM-2119]

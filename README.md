@@ -16,6 +16,10 @@ The repo also holds the team's terminology, `terminology.yaml`: the names we
 use for Chap and its parts and what we mean by the words we use about models
 and evaluation. See "Terminology" below.
 
+It holds the team's principles too, `principles.yaml`: what the team has
+decided and what it holds to be right, such as that a model score means
+nothing without a baseline. See "Principles" below.
+
 ## Files
 
 One file per domain. Each team owns its file.
@@ -230,7 +234,76 @@ The team goes through proposals at its team meeting, as for stories. An
 accepted term gets `status: current`. A term the team drops is deleted, after
 checking that no page shows it.
 
+## Principles
+
+`principles.yaml` is the one source for what the team holds to be right. A
+principle is a decision the team has made or something it believes, for
+example how a model should be evaluated. No field separates the two. The file
+is public so that anyone can read it and other code can fetch it.
+
+```yaml
+- id: score-needs-baseline       # unique, kebab-case, never renamed or reused
+  principle: A model score means nothing without a baseline.   # one sentence
+  details: >-                    # optional: what the sentence means in practice
+    Every evaluation is read against the built-in baselines, and a model that
+    does not beat them should not go into a prediction setup.
+  group: Models and evaluation   # one of the three groups
+  about: [evaluation, baseline-model, prediction-setup]   # optional: ids of the terms it is about
+  status: current                # current or proposed
+  jira: [CLIM-1298]              # optional: CLIM issues with the background
+```
+
+- `principle` is one sentence that can be quoted word for word. `details` says
+  what it means in practice and where it stops applying.
+- `status` is `current` for a principle the team holds to, and `proposed` for
+  one that someone has put forward. **Only `current` principles carry weight.**
+  Tools and AI agents check drafts, issues and docs against the `current`
+  ones. A `proposed` principle may be wrong: nothing is checked against it,
+  and nobody cites it as the team's view.
+- `about` lists the ids of the terms in `terminology.yaml` that the principle
+  is about. That is how to find what the team holds about a subject: every
+  principle with `evaluation` in `about` is part of how we think evaluation
+  should be done. A subject is not a thing of its own in this repo.
+- `group` is one of "Countries and ownership", "Models and evaluation" and
+  "Platform and model development". To add a group, add it to `GROUPS` in
+  `check_principles.py`.
+- `jira` lists CLIM issues that hold the background. A principle does not need
+  a source: the git history says who wrote it and when, and the commit message
+  says why.
+- **The file is public.** No names of people, meetings or partner
+  organisations, no internal documents and no links to the roadmap project in
+  it.
+- `id` is how tools and other texts refer to a principle. Do not rename one,
+  and never reuse the `id` of a deleted principle.
+
+### Changing a principle
+
+Anyone on the team can add a principle, change one or set it to `current`,
+without asking first: edit the file and push to `main`, or open a pull request
+when you want someone to look. Say in the commit message why. Run
+`check_principles.py` before you push. Use `proposed` when you are unsure
+whether the team agrees. A principle the team no longer holds is deleted. The
+team may ask for review of `current` principles later; for now it is as light
+as for stories.
+
+### Who reads it
+
+dhis2-chap/chap-first-brain, the team's knowledge base, keeps a copy and
+updates it automatically, within minutes in working hours and within a few
+hours otherwise. AI agents look the principles up there before they state a
+team position. To use the principles somewhere else, fetch
+`https://raw.githubusercontent.com/dhis2-chap/user-stories/main/principles.yaml`.
+A reader should ignore fields and groups it does not know, so that one can be
+added here without breaking it. Only `check_principles.py` in this repo is
+strict about them.
+
 ## Checks
+
+`check_principles.py` checks `principles.yaml` against the rules above:
+required fields, kebab-case unique ids, valid groups and statuses, that every
+`about` names a term in `terminology.yaml`, that `jira` holds CLIM keys, that
+`principle` is one sentence, and that no text names an issue in the roadmap
+project.
 
 `check_terminology.py` checks `terminology.yaml` against the rules above:
 required fields, kebab-case unique ids, valid groups and statuses, that no name
@@ -243,13 +316,13 @@ fields, kebab-case unique ids, one-sentence goals, valid values for `status`,
 with `need: observed`, and the shapes of `starts_at`, `done_when` and `jira`.
 It also lists the primary stories, with a note when there are more than ten.
 
-Both run in CI on every push and pull request (`.github/workflows/check.yml`),
+All three run in CI on every push and pull request (`.github/workflows/check.yml`),
 together with `editor.py --selftest`, which checks that the editor can read
 and rewrite every story file.
 To run them locally:
 
 ```sh
-pip install pyyaml && python3 check_stories.py && python3 check_terminology.py
+pip install pyyaml && python3 check_stories.py && python3 check_terminology.py && python3 check_principles.py
 ```
 
 ## Adding and changing stories
