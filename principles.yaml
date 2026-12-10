@@ -1,6 +1,7 @@
 # What the Chap team holds to be right: decisions the team has made and things
 # it believes, such as how a model should be evaluated. The format and how to
-# change a principle are in README.md, under "Principles".
+# change a principle are in README.md, under "Principles". check_principles.py
+# checks the file, here and in CI.
 #
 # Only `current` principles are team positions. A `proposed` one may be wrong.
 # This file is public: no names of people, meetings or partner organisations,
