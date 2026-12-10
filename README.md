@@ -128,9 +128,10 @@ without knowing that anyone needs it.
   participant at a workshop, a request from a country, a support question. Say
   what was seen in `notes`, which is required then. Anyone can set `observed`
   for now.
-- **`importance`.** We aim for at most twenty `primary` stories, and which ones
-  they are is the one thing the team decides together, at its team meeting. A
-  story that is `primary` and `current` is one we hold ourselves to: it must
+- **`importance`.** We aim for at most twenty `primary` stories. Anyone can
+  mark a story `primary`. Two people then look over the primary ones, each on
+  their own, and what they disagree on is taken to a team meeting. A story
+  that is `primary` and `current` is one we hold ourselves to: it must
   have `starts_at` and `done_when`, and tools that check stories, such as
   docs-review and tests, use only these stories. Everything else is there to
   describe who we think our users are, and costs nothing to keep.
@@ -357,8 +358,8 @@ terminal as usual. Without uv: `pip install pyyaml && python3 editor.py`.
   with a reason.
 - **Outside the team?** Open an issue or a pull request.
 
-The one thing the team decides together is which stories are `primary`; see
-"Where a story stands".
+The one thing that is looked over afterwards is which stories are `primary`;
+see "Where a story stands".
 
 ## Status
 
