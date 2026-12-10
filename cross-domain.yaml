@@ -115,6 +115,7 @@
     get a climate variable, for example rainfall, into DHIS2 so I can use it as
     a covariate in the Modeling App
   status: current
+  importance: primary
   starts_at:
     - url: https://open-geo-service.dhis2.org
   done_when:
@@ -131,12 +132,20 @@
     upgrade chap-core, the Modeling App and OCS without losing data or models
   status: current
   need: observed
+  importance: primary
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
     - >-
+      the docs say in which order to upgrade chap-core, the Modeling App and
+      OCS, and which versions work together
+    - I made a backup before the upgrade and know how to go back if it fails
+    - >-
       after the upgrade, existing evaluations, prediction setups and installed
       models are still there
+    - >-
+      the Modeling App opens and a new evaluation runs to the end on the
+      upgraded stack
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
     modeling.yaml. Set to current on the assumption that upgrading is

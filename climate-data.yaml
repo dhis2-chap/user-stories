@@ -12,8 +12,16 @@
     scheduled interval (e.g. nightly), automatically aggregated to org units
   status: current
   need: observed
+  importance: primary
   starts_at:
     - url: https://open-geo-service.dhis2.org
+  done_when:
+    - >-
+      daily temperature and precipitation values are in DHIS2 as data elements
+      for every org unit at the level I chose
+    - the import runs again at the next scheduled time without manual steps
+    - I can see when the last import ran and whether it succeeded
+    - when an import fails, I am told what went wrong and can run it again
   notes: >-
     Observed: a country team asked for scheduled import of climate data as a
     step towards scheduled predictions (CLIM-646), and an implementer reported

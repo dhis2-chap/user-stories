@@ -9,6 +9,7 @@
     candidate models, and start an evaluation of them
   status: planned
   need: observed
+  importance: primary
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -35,6 +36,7 @@
     promote it to a prediction setup if it is
   status: planned
   need: observed
+  importance: primary
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
