@@ -165,3 +165,34 @@
     or the Early Warning app (CLIM-1619, and the "Reaching decision makers"
     initiative on the roadmap). National or district level is also open. Not
     the same as judging a model: this is one period's forecast.
+
+- id: reviewer-review-alerts
+  reader: alert reviewer (surveillance officer)
+  goal: >-
+    review the pending alerts of a forecast, accept or decline each, and have
+    only the accepted ones written to DHIS2
+  status: current
+  need: observed
+  jira: [CLIM-1750, CLIM-1402]
+  notes: >-
+    A person, not the model, decides which alerts go out. Review was first
+    built in the Early Warning app (CLIM-1402) and then in the Modeling App
+    (CLIM-1750); which of the two this reader uses is open, and so is what the
+    reviewer can do besides accept and decline. Comes before
+    decision-maker-act-on-prediction. Observed: review in the Modeling App was
+    asked for from a country implementation (CLIM-1750). From issue #2.
+
+- id: visitor-see-forecast-in-demo
+  reader: curious visitor (ministry, funder, partner)
+  goal: >-
+    open the hosted demo from the front page and see a forecast without
+    installing anything
+  status: planned
+  need: observed
+  jira: [CLIM-1311]
+  notes: >-
+    The quickest way to understand Chap is to see a forecast. Unlike
+    try-chap-with-demo-dhis2, this reader does not want to try the workflow,
+    only to look. Observed: a docs review of the front-page paths in November
+    2026 found that the hosted demo opens on a login page with no
+    instructions. From issue #23.

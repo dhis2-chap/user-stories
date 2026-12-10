@@ -55,3 +55,75 @@
     the evaluation plot (CLIM-2010, CLIM-2011), and a country team earlier said
     it was hard to know when an evaluation is good enough. Promoting a model to
     a prediction setup has not been observed.
+
+- id: analyst-diagnose-failed-job
+  reader: analyst or in-country maintainer
+  goal: >-
+    find out why an evaluation or prediction job failed and what to do about
+    it, and send one debug file to support without sharing data
+  status: planned
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - the app shows that the job failed, with a message I can read
+    - >-
+      I can tell whether the problem is in my data, in the model or in the
+      platform
+    - the message or the docs say what to try next
+    - >-
+      I downloaded one debug file for the failed job, and the docs say what is
+      in it and that it holds no data values
+    - the docs say where to send the file to get help
+  jira: [CLIM-1227, CLIM-1206, CLIM-1203]
+  notes: >-
+    The debug file exists (CLIM-1227). Telling a data problem from a model or
+    platform problem is only partly there: a model configuration and a dataset
+    are not checked against each other before a job runs (CLIM-1203,
+    CLIM-1206). Observed: three respondents in the user survey of September
+    2026 named reliability as their main difficulty, and on the community forum
+    an evaluation failed because the dataset had too little data (February
+    2026). From issue #6.
+
+- id: analyst-inspect-data-completeness
+  reader: analyst or data manager
+  goal: >-
+    see how complete a dataset is by period, location and variable before I
+    evaluate on it, with a real zero told apart from a missing report
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - I opened a saved dataset in the Modeling App and saw its values over time
+    - I can see which periods, locations and variables have missing values
+    - a zero that was reported is shown differently from a value that is missing
+    - >-
+      the docs say how completeness is measured and how much missing data is
+      too much for an evaluation
+  jira: [CLIM-1353, CLIM-1309, CLIM-1308]
+  notes: >-
+    Gaps and unreported zeros in case data decide whether an evaluation means
+    anything, and they stay invisible until a job fails or a result looks odd.
+    The dataset page is built (CLIM-1309); whether the docs cover it is not
+    checked. Following completeness over time for a model in production
+    (CLIM-1308) belongs with analyst-monitor-live-model. Observed: on the
+    community forum an evaluation failed because the dataset had too little
+    data (February 2026). From issue #7.
+
+- id: analyst-monitor-live-model
+  reader: analyst or operator
+  goal: >-
+    see over time whether the model in production still performs as its
+    evaluation promised, and be warned when it does not
+  status: current
+  need: observed
+  jira: [CLIM-636, CLIM-667, CLIM-1308]
+  notes: >-
+    A model chosen on past data can get worse when reporting or transmission
+    changes. A monitoring view that compares the metric from the evaluation
+    with the metric on predictions over time is built (CLIM-667), but is not in
+    the user docs as far as we know. Observed: what was seen is not written
+    down yet. From issue #5.

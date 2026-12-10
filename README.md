@@ -128,7 +128,7 @@ without knowing that anyone needs it.
   participant at a workshop, a request from a country, a support question. Say
   what was seen in `notes`, which is required then. Anyone can set `observed`
   for now.
-- **`importance`.** We aim for at most ten `primary` stories, and which ones
+- **`importance`.** We aim for at most twenty `primary` stories, and which ones
   they are is the one thing the team decides together, at its team meeting. A
   story that is `primary` and `current` is one we hold ourselves to: it must
   have `starts_at` and `done_when`, and tools that check stories, such as
@@ -314,7 +314,7 @@ fields, kebab-case unique ids, one-sentence goals, valid values for `status`,
 `need` and `importance`, `starts_at` and `done_when` on every story that is
 `primary` and `current`, `notes` on every `proposed` story and every story
 with `need: observed`, and the shapes of `starts_at`, `done_when` and `jira`.
-It also lists the primary stories, with a note when there are more than ten.
+It also lists the primary stories, with a note when there are more than twenty.
 
 All three run in CI on every push and pull request (`.github/workflows/check.yml`),
 together with `editor.py --selftest`, which checks that the editor can read

@@ -258,3 +258,58 @@
     Modeling App against a local DHIS2 and chap-core confusing and rewrote it
     (chap-core PR 538, August 2026), and a new team member had asked for the
     same setup a year earlier.
+
+- id: implementer-install-update-models
+  reader: implementer
+  goal: >-
+    install models from the Model Marketplace, move them to a newer version,
+    and see which versions are installed
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - the docs say how to see which models the Model Marketplace offers
+    - >-
+      a model I chose from the Model Marketplace is installed and can be
+      selected in the Modeling App
+    - I moved an installed model to a newer version by following the docs
+    - I can see which version of each model is installed
+    - >-
+      the docs say what happens to existing evaluations and prediction setups
+      when a model is updated
+  jira: [CLIM-1085, CLIM-1135]
+  notes: >-
+    The first thing an implementer does after installing Chap; install-chap-
+    with-dhis2 ends with one model added, this story is about keeping the set
+    of models as wanted over time. Today this is done from the command line.
+    Seeing the marketplace and the installed versions in the Modeling App is
+    planned (CLIM-1135) and not required here. Observed: two respondents in the
+    user survey of September 2026 asked to add a model from the app. From
+    issue #11.
+
+- id: developer-publish-to-marketplace
+  reader: experienced modeller or someone with existing model
+  goal: submit my working model to the Model Marketplace as an installable version
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      the docs say what a model must have before it can be listed, and what is
+      checked when it is reviewed
+    - I submitted my model by following the docs
+    - the docs say how I publish a new version later
+  jira: [CLIM-1373]
+  notes: >-
+    Continues wrap-existing-model: that story ends with the model running
+    through Chap on the developer's machine, this one ends with the model
+    submitted to the marketplace. Review, listing and others installing it are
+    outside this story. How a developer goes from a working model to the
+    marketplace was an open question when the model developer path was decided
+    (CLIM-1373). Observed: a docs review of the marketplace pages in November
+    2026 found that the docs tell authors three things chap-core does not do.
+    From issue #10.
