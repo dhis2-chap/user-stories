@@ -68,10 +68,30 @@
 - id: chap-core-first-pr
   reader: chap-core contributor
   goal: set up a dev environment and open a first PR
+  need: observed
+  importance: primary
   status: current
   starts_at:
     - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      one page in our docs is the entry point for contributors, and it is easy
+      to find from the front page
+    - >-
+      I have a clone of chap-core with the dependencies installed, by following
+      the docs on my own operating system
+    - "`make lint` and `make test` pass on my machine before I change anything"
+    - I know where in the code my change belongs, from the code overview
+    - >-
+      I have opened a pull request that follows the template, and its checks
+      pass in CI
+    - I know how my pull request will be reviewed and what happens next
   jira: [CLIM-374]
+  notes: >-
+    Someone who wants to change the platform code itself, not write a model.
+    Could be a new member of the team, a developer at a partner or someone
+    independent. Marked observed, but what was seen is not written down here
+    yet.
 
 # --- Stories for chap-devops (added 2026-11-11, accepted the same day) ---
 
