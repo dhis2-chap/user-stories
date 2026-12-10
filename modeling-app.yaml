@@ -174,3 +174,62 @@
     session on in-app guides at the DHIS2 Climate & Health Academy 2026; the
     sources were collected with AI help and not re-checked one by one. From
     issue #17.
+
+- id: analyst-find-worst-areas
+  reader: analyst in a large country
+  goal: >-
+    find the areas where a model performs worst without paging through
+    hundreds of plots
+  status: planned
+  need: observed
+  notes: >-
+    With hundreds of areas the plots cannot be read one by one, and the weak
+    areas are where the decision risk sits. Narrower than
+    analyst-judge-evaluations, where participants in country trainings asked
+    to see how well a model does in each org unit. Observed: asked for by the
+    audience in the Chap deep-dive at the DHIS2 Climate & Health Academy 2026,
+    from a country with about 450 units. From issue #29.
+
+- id: programme-set-signal-thresholds
+  reader: analyst with the disease programme
+  goal: >-
+    set the rule behind the outbreak threshold, the signal levels and how
+    likely a forecast must be to cross the threshold before a signal is raised
+  status: current
+  need: observed
+  jira: [CLIM-1585, CLIM-1458, CLIM-971]
+  notes: >-
+    A forecast becomes a warning only once someone has decided what level
+    counts as an outbreak. In the Modeling App the analyst creates a signal
+    policy with a threshold strategy, levels and a minimum probability, and
+    the Learn pages "Thresholds" and "Signal policies" explain them; this is
+    read from the source of the app, not tried in a running one. The threshold
+    is computed per organisation unit and period from past cases by the chosen
+    strategy; typing in a threshold for one district is not supported as far
+    as we know. Comes before reviewer-review-alerts. Observed: two respondents
+    in the user survey of September 2026, and country feedback asking for
+    several alert levels (CLIM-1585), as reported in the issue. From issue #3.
+
+- id: analyst-export-model-input
+  reader: analyst or researcher
+  goal: export the harmonised dataset the Modeling App would send to a model
+  status: planned
+  notes: >-
+    According to the issue, the documented procedure today is a workaround
+    through the browser's network tab; that page was not checked. Related to
+    analyst-start-evaluation. From issue #35.
+
+- id: analyst-evaluate-as-in-operation
+  reader: analyst
+  goal: >-
+    see how a model would have performed with only what was on hand when each
+    forecast was made: forecast climate, not observed, for the forecast
+    window, and case data as late and incomplete as it then was
+  status: planned
+  notes: >-
+    A backtest that is given observed weather, or case data as later
+    corrected, overstates what the model can do in operation, and an oversold
+    model costs a ministry's trust. The climate part may already be possible
+    through the future-weather providers in chap-core (not checked); the
+    reporting delay part is not. Related to analyst-judge-evaluations. From
+    issue #46.

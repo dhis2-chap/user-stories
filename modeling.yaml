@@ -358,3 +358,18 @@
     modeling docs start from the platform, not from the domain.
     newcomer-first-eval gets a first model running; this story adds learning
     the domain along the way. From issue #1.
+
+- id: workshop-participant-own-data
+  reader: workshop participant with own data and a decision in mind
+  goal: >-
+    go from my data to an evaluated first model that I can show stakeholders
+    in the Modeling App
+  status: planned
+  need: observed
+  notes: >-
+    Workshop participants come with their own data and a decision in mind.
+    newcomer-first-eval and try-chap-with-demo-dhis2 use example data and stop
+    before anything can be shown to stakeholders. Close to
+    evaluate-own-data-without-python and trainer-run-workshop. Observed: the
+    participant profile and learning aims in the notes from a workshop, as
+    reported in the issue; not re-checked. From issue #18.

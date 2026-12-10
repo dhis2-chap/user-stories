@@ -159,12 +159,18 @@
   reader: decision maker
   goal: see this period's prediction for my area and decide whether to act on it
   status: planned
+  need: observed
   starts_at: []
   notes: >-
     Where this person works is open: the Modeling App, a dashboard, a bulletin
     or the Early Warning app (CLIM-1619, and the "Reaching decision makers"
     initiative on the roadmap). National or district level is also open. Not
-    the same as judging a model: this is one period's forecast.
+    the same as judging a model: this is one period's forecast. One form of
+    this reader is the district health officer, who needs to see which
+    districts are forecast to cross the agreed threshold and which pre-agreed
+    action tier applies, without reading probabilities. Observed: at the DHIS2
+    Climate & Health Academy 2026 countries asked for a signal tied to actions
+    and not for percentages, as reported in issue #4.
 
 - id: reviewer-review-alerts
   reader: alert reviewer (surveillance officer)
