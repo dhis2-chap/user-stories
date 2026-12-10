@@ -138,8 +138,9 @@ def render(story: dict, id_comment: str = "", old_keys=()) -> str:
         elif key == "starts_at":
             out.append("  starts_at:\n")
             for entry in value:
-                out.append(scalar(entry["repo"], "    - repo: ", 8))
-                out.append(scalar(entry["path"], "      path: ", 8))
+                # An entry is `url`, or `repo` with an optional `path`.
+                for n, field in enumerate(k for k in ("url", "repo", "path") if k in entry):
+                    out.append(scalar(entry[field], f"    {'- ' if n == 0 else '  '}{field}: ", 8))
         elif key == "done_when":
             out.append("  done_when:\n")
             out.extend(scalar(item, "    - ", 6) for item in value)
@@ -165,7 +166,7 @@ def clean(raw: dict) -> dict:
         if key in ("starts_at", "done_when", "jira") and isinstance(value, list):
             if key == "starts_at":
                 value = [
-                    {k: (v.strip() if isinstance(v, str) else v) for k, v in entry.items()}
+                    {k: v.strip() for k, v in entry.items() if isinstance(v, str) and v.strip()}
                     for entry in value
                     if isinstance(entry, dict) and any(str(v).strip() for v in entry.values())
                 ]

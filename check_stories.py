@@ -20,6 +20,7 @@ IMPORTANCES = {"primary", "secondary"}  # left out: secondary
 MAX_PRIMARY = 10
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+URL_RE = re.compile(r"^https://\S+$")
 JIRA_RE = re.compile(r"^[A-Z][A-Z0-9]+-\d+$")
 # A sentence end inside the goal: terminator, space, capital letter. "e.g. nightly" passes.
 SENTENCE_BREAK_RE = re.compile(r"[.!?]\s+[A-Z]")
@@ -69,12 +70,16 @@ def check_story(story, where: str, errors: list) -> None:
             errors.append(f"{where}: `starts_at` must be a list")
         else:
             for i, entry in enumerate(starts_at):
-                if not isinstance(entry, dict) or set(entry) != {"repo", "path"}:
-                    errors.append(f"{where}: `starts_at[{i}]` must have exactly `repo` and `path`")
+                if not isinstance(entry, dict) or set(entry) not in ({"url"}, {"repo"}, {"repo", "path"}):
+                    errors.append(f"{where}: `starts_at[{i}]` must have `url`, or `repo` with an optional `path`")
+                    continue
+                if "url" in entry:
+                    if not (is_text(entry["url"]) and URL_RE.match(entry["url"])):
+                        errors.append(f"{where}: `starts_at[{i}].url` must be an https address")
                     continue
                 if not (is_text(entry["repo"]) and REPO_RE.match(entry["repo"])):
                     errors.append(f"{where}: `starts_at[{i}].repo` must be org/name on GitHub")
-                if not is_text(entry["path"]):
+                if "path" in entry and not is_text(entry["path"]):
                     errors.append(f"{where}: `starts_at[{i}].path` must be non-empty text")
     if checked and not starts_at:
         errors.append(f"{where}: a `primary` and `current` story needs a non-empty `starts_at`")

@@ -43,8 +43,8 @@ Each file is a list of stories:
   need: observed                     # optional: plausible (default) or observed
   importance: primary                # optional: secondary (default) or primary
   starts_at:                         # where the reader starts, in order
-    - repo: dhis2-chap/chap-core     # org/name on GitHub
-      path: docs/external_models/newcomer.md
+    - url: https://chap.dhis2.org    # the front page of our docs, or
+    - repo: dhis2-chap/chap-core     # a repo on GitHub, as org/name
   done_when:                         # checkable outcomes
     - ...
   jira: [CLIM-374]                   # optional: the Jira issue describing this reader
@@ -77,9 +77,17 @@ development, and anyone can rewrite or delete one.
   `current`.
 - `status`, `need` and `importance` say where the story stands; see "Where a
   story stands" below.
-- `starts_at` paths are on the default branch. Directories are allowed. It is
-  required for stories that are `primary` and `current`. For other stories it
-  may be empty or left out when nobody knows yet where the reader starts.
+- `starts_at` is where the reader starts, and that is a place we can expect
+  them to find on their own: the front page of our docs, as `url`
+  (`https://chap.dhis2.org` for Chap, `https://open-geo-service.dhis2.org`
+  for GeoService), or a repo on GitHub, as `repo`. Most stories start at one
+  of these, not at a page inside the docs: a reader does not know our pages,
+  and finding the right one is part of what the story tests. So a story does
+  not say which pages belong to it; they change often. For the rare reader
+  who does start at one file, add `path` to a `repo` entry: a file or
+  directory on the default branch. `starts_at` is required for stories that
+  are `primary` and `current`. For other stories it may be empty or left out
+  when nobody knows yet where the reader starts.
 - `jira` lists Jira issues with background for the story, such as the older
   persona issues (now closed) or the epic that builds it. Optional. This file
   holds what can be checked, plus the one-line `why`.
@@ -299,8 +307,11 @@ Still open:
 - `done_when` is missing on many `current` stories. It is required once a
   story is also `primary`; see the review in chap-first-brain,
   `Human-AI-collaboration/Reports/26-11-10_theUserStoriesFormatFollows.md`.
-- The three install stories in `cross-domain.yaml` start on chap.dhis2.org.
-  The entry page is a guess.
+- On 2026-12-09 every story that started at a page inside the docs was moved
+  to the front page of the docs. Some may start better at a repo, for example
+  the stories for contributors to chap-core. The chap-devops and chapkit docs
+  are on their own sites, so stories that need them depend on chap.dhis2.org
+  linking there.
 - `operator-upgrade-stack` is `current` on the assumption that upgrading is
   documented; check.
 - `caps-pipeline` was set to `planned` on 2026-11-10 because it had no

@@ -9,8 +9,7 @@
     the candidate models, and start an evaluation of them
   status: planned
   starts_at:
-    - repo: dhis2-chap/chap-frontend
-      path: apps/modeling-app/docs/user-guides/getting-started
+    - url: https://chap.dhis2.org
   done_when:
     - an evaluation is running for every candidate model on my data
     - >-
@@ -31,8 +30,7 @@
     promote it to a prediction setup if it is
   status: planned
   starts_at:
-    - repo: dhis2-chap/chap-frontend
-      path: apps/modeling-app/docs/user-guides/getting-started
+    - url: https://chap.dhis2.org
   done_when:
     - >-
       every model is shown against the baselines, and the docs say what the

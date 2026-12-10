@@ -323,12 +323,12 @@ function openEditor(entry, draft, errors, note) {
   const readerNote = h('small', null, readerHint(story.reader || ''));
   readerInput.addEventListener('input', () => { readerNote.textContent = readerHint(readerInput.value.trim()); });
 
-  // Lists: starts_at is rows of repo and path, done_when is rows of text.
+  // Lists: starts_at is rows of a web address, or a repo and an optional path; done_when is rows of text.
   const startRows = h('div', {class: 'list'});
   const addStart = (start = {}) => {
     const row = h('div', {class: 'item'},
-      h('input', {'data-repo': true, placeholder: 'dhis2-chap/chap-core', value: start.repo || '', 'aria-label': 'Repository'}),
-      h('input', {'data-path': true, placeholder: 'docs/page.md', value: start.path || '', 'aria-label': 'Path'}),
+      h('input', {'data-place': true, placeholder: 'https://chap.dhis2.org or dhis2-chap/chap-core', value: start.url || start.repo || '', 'aria-label': 'Web address or repository'}),
+      h('input', {'data-path': true, placeholder: 'path in the repo (rarely needed)', value: start.path || '', 'aria-label': 'Path in the repository'}),
       h('button', {type: 'button', class: 'small', title: 'Remove', onclick: () => row.remove()}, '×'));
     startRows.append(row);
   };
@@ -348,8 +348,11 @@ function openEditor(entry, draft, errors, note) {
     for (const key of ['id', 'reader', 'goal', 'why', 'context', 'status', 'need', 'importance', 'notes']) {
       result[key] = get(key);
     }
-    result.starts_at = [...startRows.children].map((row) => ({
-      repo: row.querySelector('[data-repo]').value, path: row.querySelector('[data-path]').value}));
+    result.starts_at = [...startRows.children].map((row) => {
+      const place = row.querySelector('[data-place]').value.trim();
+      if (/^https?:/.test(place)) return {url: place};
+      return {repo: place, path: row.querySelector('[data-path]').value};
+    });
     result.done_when = [...doneRows.children].map((row) => row.querySelector('textarea').value);
     result.jira = get('jira').split(/[\s,]+/).filter(Boolean);
     return result;
@@ -379,8 +382,8 @@ function openEditor(entry, draft, errors, note) {
       field('Need', choice('need'), 'observed needs a note on what was seen.'),
       field('Importance', choice('importance'), `primary: at most ${data.max_primary}, decided by the team together.`)),
     h('div', {class: 'field'}, h('span', null, 'Starts at'),
-      h('small', null, 'Where the reader starts, in order. Required when the story is primary and current.'),
-      startRows, h('div', null, h('button', {type: 'button', class: 'small', onclick: () => addStart()}, 'Add a starting page'))),
+      h('small', null, 'Where the reader starts, in order: the front page of our docs (https://chap.dhis2.org, https://open-geo-service.dhis2.org) or a repo, not a page inside the docs. Required when the story is primary and current.'),
+      startRows, h('div', null, h('button', {type: 'button', class: 'small', onclick: () => addStart()}, 'Add a starting point'))),
     h('div', {class: 'field'}, h('span', null, 'Done when'),
       h('small', null, 'Outcomes someone can check, not steps. Required when the story is primary and current.'),
       doneRows, h('div', null, h('button', {type: 'button', class: 'small', onclick: () => addDone()}, 'Add an outcome'))),

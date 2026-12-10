@@ -12,10 +12,7 @@
     scheduled interval (e.g. nightly), automatically aggregated to org units
   status: current
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/importing_to_dhis2.md
-    - repo: dhis2/open-geo-service
-      path: docs/scheduled_sync.md
+    - url: https://open-geo-service.dhis2.org
 
 - id: ocs-population-import  # US-B
   reader: data manager
@@ -24,10 +21,7 @@
     units
   status: current
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/built_in_datasets.md
-    - repo: dhis2/open-geo-service
-      path: docs/importing_to_dhis2.md
+    - url: https://open-geo-service.dhis2.org
 
 - id: ocs-population-on-maps  # US-C
   reader: analyst
@@ -36,8 +30,7 @@
     to the population density of the country
   status: planned
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/index.md
+    - url: https://open-geo-service.dhis2.org
 
 - id: ocs-preview-before-import  # US-D
   reader: analyst
@@ -46,8 +39,7 @@
     DHIS2
   status: current
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/web_interface.md
+    - url: https://open-geo-service.dhis2.org
 
 - id: ocs-custom-processing-step  # US-E
   reader: data manager
@@ -56,5 +48,4 @@
     days) before importing the result to DHIS2
   status: current
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/workflows.md
+    - url: https://open-geo-service.dhis2.org

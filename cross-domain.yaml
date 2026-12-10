@@ -9,10 +9,7 @@
     analyst
   status: current
   starts_at:
-    - repo: dhis2-chap/chap-site
-      path: docs/index.md
-    - repo: dhis2-chap/chap-core
-      path: docs/modeling-app/index.md
+    - url: https://chap.dhis2.org
   done_when:
     - >-
       one page in our docs is the entry point, and it says what to add to an
@@ -27,10 +24,9 @@
   notes: >-
     One of three setups split out of the old install-full-stack story on
     2026-11-10. This is the production case: DHIS2 is already there and is the
-    country's HMIS, so the reader cannot reinstall it or experiment on it. The
-    chap-site front page is a guess for the entry point. CAPS is left out on
-    purpose: see caps-pipeline. See also install-local-stack and
-    install-staging-stack.
+    country's HMIS, so the reader cannot reinstall it or experiment on it. CAPS
+    is left out on purpose: see caps-pipeline. See also install-local-stack
+    and install-staging-stack.
 
 - id: install-local-stack
   reader: developer or implementer trying the whole stack on their own machine
@@ -39,10 +35,7 @@
     model, and see the Modeling App work end to end
   status: current
   starts_at:
-    - repo: dhis2-chap/chap-site
-      path: docs/index.md
-    - repo: dhis2-chap/chap-core
-      path: docs/modeling-app/index.md
+    - url: https://chap.dhis2.org
   done_when:
     - >-
       the whole stack, including a DHIS2 with demo data, runs on one machine
@@ -68,10 +61,7 @@
     Modeling App ready for an analyst
   status: current
   starts_at:
-    - repo: dhis2-chap/chap-site
-      path: docs/index.md
-    - repo: dhis2-chap/chap-core
-      path: docs/modeling-app/index.md
+    - url: https://chap.dhis2.org
   done_when:
     - >-
       one page in our docs is the entry point, and it sends the reader to the
@@ -114,8 +104,7 @@
     a covariate in the Modeling App
   status: current
   starts_at:
-    - repo: dhis2/open-geo-service
-      path: docs/importing_to_dhis2.md
+    - url: https://open-geo-service.dhis2.org
   done_when:
     - the variable is a data element in DHIS2 with values for my org units
     - the Modeling App lets me pick it as a covariate
@@ -130,8 +119,7 @@
     upgrade chap-core, the Modeling App and OCS without losing data or models
   status: current
   starts_at:
-    - repo: dhis2-chap/chap-core
-      path: docs/modeling-app/index.md
+    - url: https://chap.dhis2.org
   done_when:
     - >-
       after the upgrade, existing evaluations, prediction setups and installed
