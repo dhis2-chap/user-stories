@@ -43,6 +43,7 @@
   reader: DHIS2 implementer or devops person or other person
   goal: install Chap next to DHIS2 and add models
   need: observed
+  importance: primary
   notes: >-
     Typically someone wanting to setup Chap themselves for playing around with
     it or demoing it, but could also be someone wanting this for more
