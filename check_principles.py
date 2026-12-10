@@ -66,6 +66,8 @@ def check_principles(principles, term_ids: set) -> list:
                 errors.append(f"{where}: `{key}` must be non-empty text")
             elif key in entry and ROADMAP_RE.search(entry[key]):
                 errors.append(f"{where}: `{key}` names a ROADMAP issue; the roadmap project is not public")
+            elif key in entry and "<!--" in entry[key]:
+                errors.append(f"{where}: `{key}` holds `<!--`, which a repo that copies the file may use to mark its copy")
         if is_text(entry.get("principle")) and SENTENCE_BREAK_RE.search(entry["principle"].strip()):
             errors.append(f"{where}: `principle` must be one sentence; the rest goes in `details`")
         if "group" in entry and not (isinstance(entry["group"], str) and entry["group"] in GROUPS):
