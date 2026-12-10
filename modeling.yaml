@@ -10,7 +10,11 @@
   notes: >-
     This is typically someone wanting to contribute models. Could be a master
     student, someone at a workshop, or someone completely independent. We should
-    assume little prior knowledge and not high tech competence here.
+    assume little prior knowledge and not high tech competence here. A data
+    scientist new to disease modeling also needs to learn the domain along the
+    way: seasonality, lagged climate effects, probabilistic forecasts and
+    evaluation by backtesting against baselines. Today the modeling docs start
+    from the platform, not from the domain (issue #1).
   status: current
   starts_at:
     - url: https://chap.dhis2.org
@@ -65,7 +69,13 @@
   notes: >-
     Typically someone wanting to setup Chap themselves for playing around with
     it or demoing it, but could also be someone wanting this for more
-    production-ready setup.
+    production-ready setup. Also covers a staging server that is not the
+    country's HMIS (was install-staging-stack): most countries that have
+    started with Chap installed chap-core and the Modeling App on a separate
+    climate and health DHIS2 instance, and one country team named a staging
+    instance as a requirement. Getting climate data in is
+    covariate-from-ocs-to-modeling-app; adding Chap to a production HMIS is
+    install-next-to-existing-hmis.
   status: current
   starts_at:
     - url: https://chap.dhis2.org
@@ -79,6 +89,10 @@
       at least one model I added myself, from the Model Marketplace, is listed
       in the Modeling App
     - a test evaluation with that model runs to the end on data in my DHIS2
+    - >-
+      the docs say how to set this up on a server as a staging instance that
+      other people can reach, and send me to the DHIS2 installation guide and
+      back if I have no DHIS2 yet
     - >-
       the docs say what is different for a production setup, and where to go
       for upgrades
@@ -135,17 +149,24 @@
     - the Modeling App opens in the local DHIS2 and lists at least one model
     - an evaluation of that model on the demo data has finished
     - a forecast for the coming three months is shown in the Modeling App
+    - the setup can be thrown away and rebuilt without touching anything else
+  jira: [CLIM-807]
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops, so that the
-    chap-devops route for learners is checked like the other stories. Typical
-    readers are a student, a workshop participant or a public health person
-    (chap-devops docs/ai.md). The reader is not in readers.yaml: it could be
-    folded into newcomer-model-developer or analyst, but this person neither
-    builds models nor works for a country yet. Observed: a community member
-    could not connect the Modeling App to chap-core by hand on their own laptop,
-    and succeeded with a one-command Docker setup with a demo database
-    (community forum, July to August 2026). Seen with docker-dhis2-core, not
-    with chap-devops.
+    Asked for by the maintainer of chap-devops, so that the chap-devops route
+    for learners is checked like the other stories. Typical readers are a
+    student, a workshop participant or a public health person (chap-devops
+    docs/ai.md). Also covers a developer or implementer trying the stack on
+    their own machine (was install-local-stack). OCS in the local stack is not
+    required: nobody outside the team has been seen running it there. The
+    reader is not in readers.yaml: it could be folded into
+    newcomer-model-developer or analyst, but this person neither builds models
+    nor works for a country yet. Observed: a community member could not
+    connect the Modeling App to chap-core by hand on their own laptop, got
+    stuck on the route and the app settings, and succeeded with a one-command
+    Docker setup with a demo database (community forum, July to August 2026);
+    two implementers who installed from the docs alone handed over lists of
+    roadblocks (CLIM-1139 to CLIM-1144). Seen with docker-dhis2-core, not with
+    chap-devops.
 
 - id: r-model-first-eval
   reader: R model developer
@@ -164,7 +185,7 @@
       a backtest of the model has finished and is shown next to the built-in
       baselines
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops. The README lists R
+    Asked for by the maintainer of chap-devops. The README lists R
     model developers as a missing reader; `chap-devops models new` has R
     templates (shell-r, mlproject-r and variants with tidyverse or INLA).
     Planned rather than current: from chap-core v2.5.0 a backtest also runs the
@@ -187,28 +208,10 @@
     - there is one evaluation file for each model
     - there is a table comparing the two models
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops. Overlaps
+    Asked for by the maintainer of chap-devops. Overlaps
     newcomer-first-eval, which uses `chap eval` from a Python setup; this one
     is the reader's own data and no local Python. The team may prefer to fold
     it into that story instead.
-
-- id: implementer-move-to-chap-devops
-  reader: implementer
-  goal: >-
-    move a running Chap server from chap-core's compose files and chap-admin to
-    chap-devops without losing data
-  context: has a Chap server installed with chap-core's compose files
-  status: current
-  starts_at:
-    - url: https://chap.dhis2.org
-  done_when:
-    - >-
-      after the move, existing evaluations, prediction setups and installed
-      models are still there
-    - the old installation is unchanged, so the move can be undone
-  notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops
-    (`chap-devops init --adopt`).
 
 - id: implementer-backup-restore
   reader: implementer
@@ -222,7 +225,7 @@
       there as they were at the backup
     - a DHIS2 that is part of the deployment is restored with its database
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops. No story covers
+    Asked for by the maintainer of chap-devops. No story covers
     backups yet; operator-upgrade-stack is the closest.
 
 - id: chap-core-change-against-models
@@ -237,7 +240,7 @@
     - the model services register with my chap-core
     - a backtest started from my chap-core finishes on them
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops. Follows on from
+    Asked for by the maintainer of chap-devops. Follows on from
     chap-core-first-pr, which ends at a dev environment.
 
 - id: modeling-app-dev-with-chap
@@ -253,7 +256,7 @@
     - the `chap` route of my DHIS2 points at the local chap-core
     - the Modeling App in my DHIS2 lists the local models
   notes: >-
-    Asked for by Morten Hansen, who maintains chap-devops. The reader is not in
+    Asked for by the maintainer of chap-devops. The reader is not in
     readers.yaml. Observed: a new contributor found the guide for running the
     Modeling App against a local DHIS2 and chap-core confusing and rewrote it
     (chap-core PR 538, August 2026), and a new team member had asked for the
@@ -312,6 +315,12 @@
     marketplace was an open question when the model developer path was decided
     (CLIM-1373). Observed: a docs review of the marketplace pages in November
     2026 found that the docs tell authors three things chap-core does not do.
+    The chap-core page on packaging and publishing ends at a container image
+    and does not mention the marketplace; the submission rules are in the
+    marketplace repository. A modeller in a country who adapts a model built
+    elsewhere needs the same path to share the improvement back: at the DHIS2
+    Climate & Health Academy 2026 a country team presented a model adapted
+    from another country's model (as reported in issue #12, not re-checked).
     From issue #10.
 
 - id: researcher-benchmark-model
@@ -329,50 +338,6 @@
     marketplace is built (CLIM-1348); a path a researcher can follow with
     their own model is not described yet. Continues wrap-existing-model. From
     issue #32.
-
-- id: country-modeller-adapt-model
-  reader: modeller in a country
-  goal: >-
-    take a model built elsewhere, adapt it to local data, evaluate it on the
-    national instance and share the improvement back
-  status: planned
-  need: observed
-  notes: >-
-    Reuse across countries is what the platform is for, and an adapted model
-    that never flows back is a fork. Related to wrap-existing-model and
-    developer-publish-to-marketplace. Observed: at the DHIS2 Climate & Health
-    Academy 2026 a country team presented a model adapted from another
-    country's model, and the returned version did better in the first country;
-    not re-checked against the session material. From issue #12.
-
-- id: data-scientist-learn-disease-forecasting
-  reader: data scientist new to disease modeling
-  goal: >-
-    learn how disease forecasting works by developing and running my own
-    models in Chap, and understand what makes a disease model good
-  status: planned
-  notes: >-
-    A data scientist can build ML models, but disease forecasting differs from
-    the usual ML task: seasonality, lagged climate effects, probabilistic
-    forecasts and evaluation by backtesting against baselines. Today the
-    modeling docs start from the platform, not from the domain.
-    newcomer-first-eval gets a first model running; this story adds learning
-    the domain along the way. From issue #1.
-
-- id: workshop-participant-own-data
-  reader: workshop participant with own data and a decision in mind
-  goal: >-
-    go from my data to an evaluated first model that I can show stakeholders
-    in the Modeling App
-  status: planned
-  need: observed
-  notes: >-
-    Workshop participants come with their own data and a decision in mind.
-    newcomer-first-eval and try-chap-with-demo-dhis2 use example data and stop
-    before anything can be shown to stakeholders. Close to
-    evaluate-own-data-without-python and trainer-run-workshop. Observed: the
-    participant profile and learning aims in the notes from a workshop, as
-    reported in the issue; not re-checked. From issue #18.
 
 - id: contributor-add-metric-or-plot
   reader: metric or plot contributor
@@ -420,12 +385,13 @@
   goal: >-
     run a descriptive analysis (e.g. suitability) on DHIS2 data through Chap
     and get a report
-  status: current
+  status: planned
   notes: >-
     Not every climate-health question is a forecast. Descriptive analyses such
-    as suitability use the same data and the same platform. `chap report` and
-    its reference page exist; the page has not been followed from start to
-    end. From issue #43.
+    as suitability use the same data and the same platform. What exists today
+    is narrower: `chap report` trains a model on a CSV file and runs the
+    model's own report step to a PDF. It does not read from DHIS2, and no
+    suitability analysis is described in the docs. From issue #43.
 
 - id: modeller-tune-model
   reader: modeller
@@ -434,9 +400,10 @@
     evaluation stays untouched
   status: planned
   notes: >-
-    Tuning on the data used for the final evaluation overstates skill. There
-    is no tuning command in the `chap` CLI today. Related to
-    evaluate-own-data-without-python. From issue #16.
+    Tuning on the data used for the final evaluation overstates skill.
+    `chap eval` has a mode for hyperparameter optimisation, but it is not in
+    the user docs, and whether it keeps the final evaluation data untouched is
+    not checked. Related to evaluate-own-data-without-python. From issue #16.
 
 - id: analyst-share-evaluation-without-data
   reader: analyst in a country, with a model's developer
@@ -448,9 +415,12 @@
   notes: >-
     When models move to the data, the developer never sees how the model did
     unless the country can send results back without the data. `chap eval`
-    exports its results to a file; whether that file holds all of the above
-    is not checked. Related to evaluate-own-data-without-python and
-    country-modeller-adapt-model. From issue #47.
+    writes a file with the forecasts, the observed values, the model name,
+    version and configuration, and the splits. The same file also holds the
+    historical case counts for each location, so today it does send the
+    disease data, though not the covariates. Related to
+    evaluate-own-data-without-python and developer-publish-to-marketplace.
+    From issue #47.
 
 - id: integrator-drive-chap-by-api
   reader: integrator

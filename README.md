@@ -120,7 +120,11 @@ without knowing that anyone needs it.
 
 - **`status`.** A story is not closed when it works; it stays `current` for as
   long as we mean to support it. Change a story from `planned` to `current`
-  when the work that makes it true is done. `proposed` is never required: a
+  when the work that makes it true is done. `current` says what we want a
+  reader to be able to do today, not that the docs are complete: a story may
+  fail the docs review on a missing or wrong page and still be `current`, and
+  the gap is then something to fix. The Learn pages in the Modeling App count
+  as docs. `proposed` is never required: a
   story can go in as `current` or `planned` at once, and anyone who has looked
   at a `proposed` story can change it to one of those. A `proposed` story needs
   `notes` saying who asked for it and what the author is unsure about.

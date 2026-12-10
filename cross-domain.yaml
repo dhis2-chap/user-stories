@@ -10,6 +10,7 @@
   status: current
   starts_at:
     - url: https://chap.dhis2.org
+    - url: https://open-geo-service.dhis2.org
   done_when:
     - >-
       one page in our docs is the entry point, and it says what to add to an
@@ -22,78 +23,12 @@
     - nothing in the existing HMIS data or configuration had to change
   jira: [CLIM-924, CLIM-807]
   notes: >-
-    One of three setups split out of the old install-full-stack story on
-    2026-11-10. This is the production case: DHIS2 is already there and is the
-    country's HMIS, so the reader cannot reinstall it or experiment on it. CAPS
-    is left out on purpose: see caps-pipeline. See also install-local-stack
-    and install-staging-stack.
-
-- id: install-local-stack
-  reader: developer or implementer trying the whole stack on their own machine
-  goal: >-
-    run DHIS2, chap-core, the Modeling App and OCS together locally, install a
-    model, and see the Modeling App work end to end
-  status: current
-  need: observed
-  starts_at:
-    - url: https://chap.dhis2.org
-  done_when:
-    - >-
-      the whole stack, including a DHIS2 with demo data, runs on one machine by
-      following our docs
-    - >-
-      the Modeling App opens in the local DHIS2 and lists at least one model
-      installed from the Model Marketplace
-    - climate data from OCS is in the local DHIS2 as data elements
-    - the setup can be thrown away and rebuilt without touching anything else
-  jira: [CLIM-807]
-  notes: >-
-    One of three setups split out of the old install-full-stack story on
-    2026-11-10. The reader has no DHIS2 yet and needs one, but only for testing,
-    so a demo instance is fine. Overlaps with install-chap-with-dhis2 in
-    modeling.yaml, which is Chap and DHIS2 only; this one includes OCS. See also
-    install-next-to-existing-hmis and install-staging-stack. Observed: a
-    community member set up DHIS2, chap-core and the Modeling App locally with
-    Docker on Windows, got stuck on the route and the app settings, and shared
-    fixes on the community forum (July to August 2026); two implementers who
-    installed from the docs alone handed over lists of roadblocks (CLIM-1139 to
-    CLIM-1144). Nobody outside the team has been seen running OCS in the same
-    local stack.
-
-- id: install-staging-stack
-  reader: implementer setting up a staging server
-  goal: >-
-    set up DHIS2, chap-core, the Modeling App and OCS on a real server as a
-    staging instance that is not the full HMIS, install a model, and have the
-    Modeling App ready for an analyst
-  status: current
-  need: observed
-  starts_at:
-    - url: https://chap.dhis2.org
-  done_when:
-    - >-
-      one page in our docs is the entry point, and it sends the reader to the
-      DHIS2 installation guide and back
-    - >-
-      the stack runs on a server, reachable by other people, not only on the
-      implementer's machine
-    - >-
-      the Modeling App opens in DHIS2 and lists at least one model installed
-      from the Model Marketplace
-    - climate data from OCS is in DHIS2 as data elements
-    - the docs say which versions of DHIS2, chap-core and OCS work together
-  jira: [CLIM-924, CLIM-807]
-  notes: >-
-    One of three setups split out of the old install-full-stack story on
-    2026-11-10. The staging DHIS2 is a separate instance, for example a copy or
-    an empty one with the country's org units, not the production HMIS. The
-    reader may not have DHIS2 yet; we still want the entry point in our docs and
-    send them on to the DHIS2 install guide from there. See also
-    install-next-to-existing-hmis and install-local-stack. Observed: most
-    countries that have started with Chap installed chap-core and the Modeling
-    App on a separate climate and health DHIS2 instance, not the HMIS, and one
-    country team named a staging instance as a requirement. OCS has not been
-    confirmed as part of these setups.
+    Split out of the old install-full-stack story on 2026-11-10. This is the
+    production case: DHIS2 is already there and is the country's HMIS, so the
+    reader cannot reinstall it or experiment on it. OCS has its own docs, so
+    the story starts in both places. CAPS is left out on purpose: see
+    caps-pipeline. A local setup is try-chap-with-demo-dhis2 and a staging
+    server is install-chap-with-dhis2, both in modeling.yaml.
 
 - id: caps-pipeline
   reader: implementer
@@ -122,7 +57,7 @@
     - the variable is a data element in DHIS2 with values for my org units
     - the Modeling App lets me pick it as a covariate
   notes: >-
-    The dependency Knut's notes point at: a covariate has to exist as a DHIS2
+    The dependency behind this story: a covariate has to exist as a DHIS2
     data element, set up through OCS or CAPS, before the Modeling App can use
     it. Probably the path most countries stumble on.
 
@@ -135,6 +70,7 @@
   importance: primary
   starts_at:
     - url: https://chap.dhis2.org
+    - url: https://open-geo-service.dhis2.org
   done_when:
     - >-
       the docs say in which order to upgrade chap-core, the Modeling App and
@@ -146,6 +82,10 @@
     - >-
       the Modeling App opens and a new evaluation runs to the end on the
       upgraded stack
+    - >-
+      the docs say how to move a server from chap-core's compose files and
+      chap-admin to chap-devops, with the old installation left unchanged so
+      the move can be undone
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
     modeling.yaml. Set to current on the assumption that upgrading is
@@ -153,7 +93,11 @@
     upgrade from chap-core 2.1 to 2.3 and needed manual repair of the database
     migrations (CLIM-1161, September 2026), and several country teams had
     problems upgrading to 1.1.5 in February 2026. Seen for chap-core and the
-    Modeling App, not for OCS.
+    Modeling App, not for OCS. The chap-core docs cover backup, upgrade and
+    restore; OCS has its own upgrade and backup pages, which is why the story
+    starts in both places. Moving to chap-devops (`chap-devops init --adopt`)
+    was its own story, implementer-move-to-chap-devops, and is now one item
+    here.
 
 - id: decision-maker-act-on-prediction
   reader: decision maker
@@ -170,79 +114,86 @@
     districts are forecast to cross the agreed threshold and which pre-agreed
     action tier applies, without reading probabilities. Observed: at the DHIS2
     Climate & Health Academy 2026 countries asked for a signal tied to actions
-    and not for percentages, as reported in issue #4.
+    and not for percentages, as reported in issue #4. This reader also wants
+    to be told through a channel they already use when a threshold is crossed
+    in their area, since someone who has to open an app will often find out
+    late; country requirement notes name DHIS2 messaging first and email
+    later (as reported in issue #9).
 
 - id: reviewer-review-alerts
   reader: alert reviewer (surveillance officer)
   goal: >-
-    review the pending alerts of a forecast, accept or decline each, and have
-    only the accepted ones written to DHIS2
+    review the pending signals of a forecast for each organisation unit and
+    accept or decline them
   status: current
   need: observed
   jira: [CLIM-1750, CLIM-1402]
   notes: >-
-    A person, not the model, decides which alerts go out. Review was first
+    A person, not the model, decides which signals go out. Review was first
     built in the Early Warning app (CLIM-1402) and then in the Modeling App
     (CLIM-1750); which of the two this reader uses is open, and so is what the
-    reviewer can do besides accept and decline. Comes before
-    decision-maker-act-on-prediction. Observed: review in the Modeling App was
-    asked for from a country implementation (CLIM-1750). From issue #2.
+    reviewer can do besides accept and decline. In the Modeling App the review
+    is per organisation unit, and importing to DHIS2 ignores it today: a
+    declined signal is still imported, as the Learn page on signal review
+    says. Having only the accepted ones written to DHIS2 was part of the idea
+    and is not built. Comes before decision-maker-act-on-prediction. Observed:
+    review in the Modeling App was asked for from a country implementation
+    (CLIM-1750). From issue #2.
 
 - id: visitor-see-forecast-in-demo
   reader: curious visitor (ministry, funder, partner)
   goal: >-
     open the hosted demo from the front page and see a forecast without
     installing anything
-  status: planned
+  status: current
   need: observed
   jira: [CLIM-1311]
   notes: >-
     The quickest way to understand Chap is to see a forecast. Unlike
     try-chap-with-demo-dhis2, this reader does not want to try the workflow,
-    only to look. Observed: a docs review of the front-page paths in November
-    2026 found that the hosted demo opens on a login page with no
+    only to look. The front page has a button that opens the demo and signs in
+    in the background; nobody has clicked through from there to a forecast for
+    this story yet. Observed: a docs review of the front-page paths in
+    November 2026 reported that the hosted demo opened on a login page with no
     instructions. A person who presents Chap to an outside audience needs the
     same thing: a demo that opens without an explained login and shows
     something convincing within a few minutes of a talk. From issues #23 and
     #48.
 
-- id: implementer-explain-chap-to-ministry
-  reader: HISP implementer
+- id: adopter-judge-fit
+  reader: prospective adopter, or the implementer explaining Chap to a ministry
   goal: >-
-    explain to a ministry what Chap is for, where it is more and less useful,
-    and how to start
+    find out what Chap is for, where it is more and less useful, and whether it
+    fits our country, disease and data, before committing
   status: planned
   need: observed
   notes: >-
-    Adoption starts with an implementer explaining Chap to a ministry. Without
-    material that also says where Chap helps less, expectations are set wrong.
-    An implementation guide is being drafted. Observed: two respondents in the
-    user survey of September 2026, as reported in the issue; not re-checked
-    against the survey. From issue #20.
-
-- id: adopter-judge-fit
-  reader: prospective adopter (HISP lead, MoH IT)
-  goal: >-
-    judge whether Chap fits our country, disease and data before committing
-  status: planned
-  notes: >-
-    Committing staff time to a platform that does not fit the country's data or
-    disease is costly, and no page lets an adopter check before starting.
-    Close to implementer-explain-chap-to-ministry, but here the reader decides
-    for their own country. From issue #21.
+    Adoption starts with someone judging whether Chap fits, often an
+    implementer explaining it to a ministry. Committing staff time to a
+    platform that does not fit the country's data or disease is costly, and
+    material that does not say where Chap helps less sets expectations wrong.
+    The site has pages about Chap and its motivation, but no page on what data,
+    diseases and staff it needs or where it does not help. An implementation
+    guide is being drafted. Observed: two respondents in the user survey of
+    September 2026, as reported in the issue; not re-checked against the
+    survey. From issues #20 and #21.
 
 - id: trainer-run-workshop
   reader: trainer
   goal: >-
-    run a course where every participant has a working setup and data, from
-    maintained material
+    run a course where every participant has a working setup and data, and
+    ends with an evaluated first model they can show
   status: planned
   jira: [CLIM-526, CLIM-1371]
   notes: >-
-    Capacity building is delivered through courses, and trainers today put
-    together setups and material themselves from outside the docs. Workshop
-    material is not in the official docs yet (CLIM-526). Related to
-    newcomer-first-eval. From issue #19.
+    Capacity building is delivered through courses. Material from a workshop
+    and from the webinar series is in the docs, but it is not kept as one
+    maintained course a trainer can pick up (CLIM-526). Participants come with
+    their own data and a decision in mind, and want to go from that data to an
+    evaluated first model they can show stakeholders in the Modeling App; the
+    first-evaluation stories use example data and stop before that (workshop
+    notes, as reported in issue #18). Related to newcomer-first-eval and
+    evaluate-own-data-without-python. From issue #19.
 
 - id: reviewer-send-bulletin
   reader: alert reviewer
@@ -259,34 +210,6 @@
     this lives now is open. Follows reviewer-review-alerts. Observed: a
     prediction section in the weekly bulletin was asked for on a country
     visit, as reported in the issue. From issue #8.
-
-- id: recipient-notified-of-alert
-  reader: alert recipient
-  goal: >-
-    be told through a channel I already use when a threshold is crossed in my
-    area
-  status: planned
-  need: observed
-  notes: >-
-    A recipient who has to open an app to find out will often find out late.
-    Related to decision-maker-act-on-prediction and caps-pipeline. Observed:
-    country requirement notes (DHIS2 messaging first, email later) and
-    sessions at the DHIS2 Climate & Health Academy 2026, as reported in the
-    issue. From issue #9.
-
-- id: manager-record-response
-  reader: programme manager
-  goal: >-
-    record what was done after an alert, so an averted outbreak is not scored
-    as a false alarm
-  status: planned
-  jira: [CLIM-1891, CLIM-1892]
-  notes: >-
-    If a response prevents an outbreak, the alert looks like a false alarm
-    unless the response is on record. A response action can be set for each
-    level of a signal policy and is shown in signal review (CLIM-1891,
-    CLIM-1892); recording what was actually done is not built. Related to
-    analyst-judge-alert-performance. From issue #39.
 
 - id: data-manager-intervention-covariate
   reader: data manager

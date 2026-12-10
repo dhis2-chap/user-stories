@@ -70,22 +70,28 @@
   goal: >-
     bring a national or locally produced dataset into GeoService alongside the
     global ones and keep it current
-  status: planned
+  status: current
   need: observed
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
   jira: [CLIM-812]
   notes: >-
     National meteorological services and programmes hold data that is better
     locally than the global products. Without a way in, a country depends on
-    global sources only. Related to ocs-custom-processing-step and
-    ocs-scheduled-climate-import. How important this is has not been decided
-    by the climate data team. Observed: the issue ties the request for local
-    files as an ingestion source (CLIM-812) to one country's air quality data;
-    not re-checked. From issue #27.
+    global sources only. The docs have a page on adding a custom dataset as a
+    plugin, with a national meteorological service as its example; taking a
+    plain local file as a source is not built (CLIM-812). Related to
+    ocs-custom-processing-step and ocs-scheduled-climate-import. How important
+    this is has not been decided by the climate data team. Observed: the issue
+    ties the request for local files as an ingestion source (CLIM-812) to one
+    country's air quality data; not re-checked. From issue #27.
 
 - id: data-manager-try-geoservice-demo
   reader: data manager
   goal: try GeoService on a public demo before installing anything
   status: planned
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
   jira: [CLIM-1468, CLIM-1497]
   notes: >-
     A data manager can judge the tool in minutes on a demo, where installing

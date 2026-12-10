@@ -5,7 +5,7 @@
 - id: analyst-start-evaluation
   reader: analyst at the MOH or other place
   goal: >-
-    choose the disease to predict, relevant covariates for my case and the
+    choose the outcome to predict, relevant covariates for my case and the
     candidate models, and start an evaluation of them
   status: planned
   need: observed
@@ -19,7 +19,7 @@
       an option
   jira: [CLIM-430]
   notes: >-
-    From the capacity-building meeting on 2026-11-04 (Knut's notes): the first
+    From the capacity-building meeting on 2026-11-04: the first
     thing this person does is pick what to predict, which covariates and which
     models. Written as an outcome, not as today's screens, so it stays true if
     the flow is simplified (CLIM-1752). How models get configured, by hand,
@@ -27,7 +27,10 @@
     community forum an evaluation failed because the dataset had too little data
     (February 2026), and in a user test in December 2026 two implementers were
     unsure which periods, data elements, covariates and model configurations to
-    choose.
+    choose. The outcome is usually a disease, but the workflow is not specific
+    to malaria and dengue: a country asked about nutrition and facility
+    consumption at the DHIS2 Climate & Health Academy 2026 (as reported in
+    issue #44).
 
 - id: analyst-judge-evaluations
   reader: analyst/modeler at the MOH
@@ -43,6 +46,8 @@
     - >-
       every model is shown against the baselines, and the docs say what the
       comparison means
+    - >-
+      I can find the areas where a model does worst without opening every plot
     - I can tell which model, if any, to promote, and have done so
   jira: [CLIM-430]
   notes: >-
@@ -54,15 +59,20 @@
     2026) asked to see how well a model does in each org unit and could not read
     the evaluation plot (CLIM-2010, CLIM-2011), and a country team earlier said
     it was hard to know when an evaluation is good enough. Promoting a model to
-    a prediction setup has not been observed.
-    A programme team may also want to compare the candidate models together in
-    a session and agree which to use (issue #24).
+    a prediction setup has not been observed. Finding the weak areas was also
+    asked for by the audience in the Chap deep-dive at the DHIS2 Climate &
+    Health Academy 2026, from a country with about 450 units (issue #29);
+    today the areas are sorted by name only. A programme team may also want to
+    compare the candidate models together in a session and agree which to use
+    (issue #24). The same evaluations can answer a more strategic question
+    before anything is operated: does climate data help here, and which target
+    is predictable at all (issue #30).
 
 - id: analyst-diagnose-failed-job
   reader: analyst or in-country maintainer
   goal: >-
     find out why an evaluation or prediction job failed and what to do about
-    it, and send one debug file to support without sharing data
+    it, and send one debug file to support, knowing what is in it
   status: planned
   need: observed
   importance: primary
@@ -76,11 +86,14 @@
     - the message or the docs say what to try next
     - >-
       I downloaded one debug file for the failed job, and the docs say what is
-      in it and that it holds no data values
+      in it and whether it can hold data values
     - the docs say where to send the file to get help
   jira: [CLIM-1227, CLIM-1206, CLIM-1203]
   notes: >-
-    The debug file exists (CLIM-1227). Telling a data problem from a model or
+    The debug file exists (CLIM-1227), and the app has a log view and a Learn
+    page for when a job fails. The app warns that the logs may contain data
+    values and that the file should be checked before sharing, so "without
+    sharing data" does not hold today. Telling a data problem from a model or
     platform problem is only partly there: a model configuration and a dataset
     are not checked against each other before a job runs (CLIM-1203,
     CLIM-1206). Observed: three respondents in the user survey of September
@@ -109,8 +122,9 @@
   notes: >-
     Gaps and unreported zeros in case data decide whether an evaluation means
     anything, and they stay invisible until a job fails or a result looks odd.
-    The dataset page is built (CLIM-1309); whether the docs cover it is not
-    checked. Following completeness over time for a model in production
+    The dataset page is built (CLIM-1309), and the Learn page on datasets says
+    how completeness is measured, but not how much missing data is too much.
+    Following completeness over time for a model in production
     (CLIM-1308) belongs with analyst-monitor-live-model. Observed: on the
     community forum an evaluation failed because the dataset had too little
     data (February 2026). From issue #7.
@@ -119,16 +133,17 @@
   reader: analyst or operator
   goal: >-
     see over time whether the model in production still performs as its
-    evaluation promised, and be warned when it does not
+    evaluation promised
   status: current
   need: observed
   jira: [CLIM-636, CLIM-667, CLIM-1308]
   notes: >-
     A model chosen on past data can get worse when reporting or transmission
     changes. A monitoring view that compares the metric from the evaluation
-    with the metric on predictions over time is built (CLIM-667), but is not in
-    the user docs as far as we know. Observed: what was seen is not written
-    down yet. From issue #5.
+    with the metric on predictions over time is built (CLIM-667) and has a
+    Learn page. Being warned when the model gets worse was part of the idea
+    and is not built. Observed: what was seen is not written down yet. From
+    issue #5.
 
 - id: analyst-judge-alert-performance
   reader: analyst
@@ -145,8 +160,8 @@
       I opened an evaluation in the Modeling App and saw metrics based on
       alerts for each model
     - >-
-      I can tell how many false alarms and how many missed outbreaks a model
-      would have given over the evaluated periods
+      I can tell how often a model would have given a false alarm and how
+      often it would have missed an outbreak over the evaluated periods
     - >-
       the docs say how an outbreak and an alert are defined for these metrics,
       and what threshold they use
@@ -154,43 +169,36 @@
   notes: >-
     A disease programme asks how many false alarms and missed outbreaks a model
     would have given, not what its forecast score is. Metrics based on alerts
-    are built (CLIM-1041) and shown in the frontend (CLIM-1137); that they are
-    in the Modeling App and in the docs is taken from Jira and not checked.
-    Sits next to analyst-judge-evaluations, which is about comparing with the
-    baselines. Observed: a malaria programme asked this question at the DHIS2
-    Climate & Health Academy 2026. From issue #25.
+    are built (CLIM-1041, CLIM-1137): an evaluation has an outbreak detection
+    view that shows rates such as sensitivity, for one evaluation at a time
+    and after a signal policy is chosen, and a Learn page explains them. It
+    shows rates, not the number of false alarms and misses. Sits next to
+    analyst-judge-evaluations, which is about comparing with the baselines. If
+    a response prevents an outbreak, the alert looks like a false alarm unless
+    what was done is on record; a response action can be set for each level of
+    a signal policy (CLIM-1891, CLIM-1892), but recording what was actually
+    done is not built (issue #39). Observed: a malaria programme asked this
+    question at the DHIS2 Climate & Health Academy 2026. From issue #25.
 
 - id: analyst-learn-to-read-evaluation
   reader: analyst without ML background
   goal: >-
     learn what a backtest, the metrics and the baselines tell me, from guidance
     in the place where I meet them
-  status: planned
+  status: current
   need: observed
   jira: [CLIM-1704]
   notes: >-
     Analysts are asked to choose a model from backtests, metrics and baselines
     they were never taught to read. analyst-judge-evaluations assumes the
-    reader can read them; this story is about learning to. Observed: the need
+    reader can read them; this story is about learning to. The Modeling App
+    has Learn pages on backtests, reading evaluation results, the metrics and
+    the baseline models, opened from the place where each is shown; how well
+    they teach has not been judged. Observed: the need
     came up in team meetings, in the webinar series (CLIM-1704) and in the
     session on in-app guides at the DHIS2 Climate & Health Academy 2026; the
     sources were collected with AI help and not re-checked one by one. From
     issue #17.
-
-- id: analyst-find-worst-areas
-  reader: analyst in a large country
-  goal: >-
-    find the areas where a model performs worst without paging through
-    hundreds of plots
-  status: planned
-  need: observed
-  notes: >-
-    With hundreds of areas the plots cannot be read one by one, and the weak
-    areas are where the decision risk sits. Narrower than
-    analyst-judge-evaluations, where participants in country trainings asked
-    to see how well a model does in each org unit. Observed: asked for by the
-    audience in the Chap deep-dive at the DHIS2 Climate & Health Academy 2026,
-    from a country with about 450 units. From issue #29.
 
 - id: programme-set-signal-thresholds
   reader: analyst with the disease programme
@@ -217,8 +225,9 @@
   goal: export the harmonised dataset the Modeling App would send to a model
   status: planned
   notes: >-
-    According to the issue, the documented procedure today is a workaround
-    through the browser's network tab; that page was not checked. Related to
+    An evaluation in the Modeling App has a download that includes the dataset
+    as CSV; whether that is exactly what the model received is not checked,
+    and a saved dataset cannot be downloaded from its own page. Related to
     analyst-start-evaluation. From issue #35.
 
 - id: analyst-evaluate-as-in-operation
@@ -231,10 +240,12 @@
   notes: >-
     A backtest that is given observed weather, or case data as later
     corrected, overstates what the model can do in operation, and an oversold
-    model costs a ministry's trust. The climate part may already be possible
-    through the future-weather providers in chap-core (not checked); the
-    reporting delay part is not. Related to analyst-judge-evaluations. From
-    issue #46.
+    model costs a ministry's trust. The climate part is partly there: the
+    evaluation form lets the analyst choose how future weather is provided and
+    warns when observed weather is used. The choices are statistical
+    (climatology, damped persistence, a time series model), not the forecast
+    climate that was issued at the time. Nothing handles reporting delay.
+    Related to analyst-judge-evaluations. From issue #46.
 
 - id: implementer-assign-roles
   reader: implementer
@@ -250,31 +261,6 @@
     designed yet (CLIM-1313). Observed: countries ask for separate user
     profiles, as reported in the issue from country requirement notes. From
     issue #37.
-
-- id: analyst-forecast-other-outcome
-  reader: analyst
-  goal: >-
-    forecast another outcome (nutrition, facility consumption) with the same
-    workflow
-  status: planned
-  need: observed
-  notes: >-
-    The workflow is not specific to malaria and dengue. Related to
-    analyst-start-evaluation. Observed: a country asked about this at the
-    DHIS2 Climate & Health Academy 2026, as reported in the issue. From issue
-    #44.
-
-- id: analyst-answer-data-question
-  reader: analyst
-  goal: >-
-    use evaluations to answer a strategic question: does climate data help
-    here, and which target is predictable
-  status: planned
-  notes: >-
-    Before operating anything, a country wants to know whether climate data
-    helps for its disease and which target can be predicted at all. Uses the
-    same evaluations as analyst-judge-evaluations, for a different decision.
-    From issue #30.
 
 - id: data-manager-metadata-report
   reader: data manager
