@@ -115,8 +115,12 @@
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
-    - I opened a saved dataset in the Modeling App and saw its values over time
-    - I can see which periods, locations and variables have missing values
+    - >-
+      I opened a saved dataset in the Modeling App and saw how complete each
+      variable is, period by period
+    - >-
+      I can see which periods and variables have missing values, and which
+      locations are missing in a period I choose
     - a zero that was reported is shown differently from a value that is missing
     - >-
       the docs say how completeness is measured and how much missing data is
