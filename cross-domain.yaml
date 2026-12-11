@@ -16,13 +16,15 @@
   done_when:
     - >-
       one page in our docs is the entry point, and it says what to add to an
-      existing DHIS2 and which DHIS2 versions are supported
+      existing DHIS2
     - >-
       the Modeling App is installed in the existing DHIS2 and lists at least
       one model installed from the Model Marketplace
     - climate data from GeoService is in DHIS2 as data elements
     - the docs say which versions of DHIS2, chap-core and GeoService work together
-    - nothing in the existing HMIS data or configuration had to change
+    - >-
+      no existing data or metadata in the HMIS was changed; only the app, a
+      route and new data elements were added
   jira: [CLIM-924, CLIM-807]
   notes: >-
     Split out of the old install-full-stack story on 2026-11-10. This is the
