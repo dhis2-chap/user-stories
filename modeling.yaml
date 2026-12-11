@@ -380,10 +380,12 @@
   notes: >-
     On real data nobody knows the truth a model should find. Simulated data
     with a planted effect shows whether a method can recover it. `chap
-    simulate` and its reference page exist; the path from simulated data to an
-    evaluation that answers the question is not described. Related to
-    evaluate-own-data-without-python. Observed: what was seen is not written
-    down yet. From issue #34.
+    simulate` writes a dataset from a simulation model, and `chap eval` runs
+    on it; the reference page says so. How to read the evaluation against
+    what was planted is not described. Planned and not current because the
+    team has not tried this from end to end. Related to
+    evaluate-own-data-without-python. Observed: people have told the team
+    they want this. From issue #34.
 
 - id: analyst-run-report-analysis
   reader: analyst
