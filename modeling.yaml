@@ -331,7 +331,9 @@
 - id: contributor-add-metric-or-plot
   reader: contributor
   context: wants to add a metric or a plot, not change the rest of chap-core
-  goal: add an evaluation metric or plot and see it in evaluations
+  goal: >-
+    add an evaluation metric and an evaluation plot and see them in
+    evaluations
   status: current
   need: observed
   importance: primary
