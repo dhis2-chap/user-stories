@@ -63,9 +63,12 @@
     MOH, a disease programme or a partner, not necessarily a modeller.
   evidence: [CLIM-430, capacity-building meeting notes 2026-11-04]
   open: >-
-    Fifteen stories have this reader. Whether the analyst with the disease
+    Sixteen stories have this reader. Whether the analyst with the disease
     programme, or the modeller at the MOH, should be a reader of their own is
-    for the final check.
+    for the final check, and for someone who knows who does this work in the
+    countries. If the reader is split, programme-set-signal-thresholds and
+    analyst-judge-alert-performance are the candidates to move, to the alert
+    reviewer or to a new reader.
 
 - key: decision-maker
   name: Decision maker
