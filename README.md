@@ -387,8 +387,6 @@ Still open:
   the stories for contributors to chap-core. The chap-devops and chapkit docs
   are on their own sites, so stories that need them depend on chap.dhis2.org
   linking there.
-- `operator-upgrade-stack` is `current` on the assumption that upgrading is
-  documented; check.
 - `caps-pipeline` was set to `planned` on 2026-11-10 because it had no
   `starts_at`; it goes back to `current` when the CAPS docs exist.
 - The Google Doc linked from CLIM-430 has more Modeling App stories that have

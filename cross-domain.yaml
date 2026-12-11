@@ -93,14 +93,13 @@
       the move can be undone
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
-    modeling.yaml. Set to current on the assumption that upgrading is
-    documented; check. Observed: a country deployment crash-looped after an
+    modeling.yaml. Observed: a country deployment crash-looped after an
     upgrade from chap-core 2.1 to 2.3 and needed manual repair of the database
     migrations (CLIM-1161, September 2026), and several country teams had
     problems upgrading to 1.1.5 in February 2026. Seen for chap-core and the
     Modeling App, not for GeoService. The chap-core docs cover backup, upgrade and
-    restore; GeoService has its own upgrade and backup pages, which is why the story
-    starts in both places. Moving to chap-devops (`chap-devops init --adopt`)
+    restore; GeoService covers upgrading and backups in its Instance guide,
+    which is why the story starts in both places. Moving to chap-devops (`chap-devops init --adopt`)
     was its own story, implementer-move-to-chap-devops, and is now one item
     here.
 
