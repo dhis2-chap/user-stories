@@ -174,8 +174,15 @@
   goal: >-
     find out what Chap is for, where it is more and less useful, and whether it
     fits our country, disease and data, before committing
-  status: planned
+  status: current
   need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - the docs say what Chap is for and where it is less useful
+    - the docs say what data, which diseases and what staff Chap needs
+    - I can say whether Chap fits our country, disease and data
   notes: >-
     Adoption starts with someone judging whether Chap fits, often an
     implementer explaining it to a ministry. Committing staff time to a
