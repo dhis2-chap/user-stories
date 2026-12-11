@@ -139,6 +139,17 @@
     approve or decline them
   status: current
   need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      I opened a forecast in the Modeling App and saw its pending signals for
+      each organisation unit
+    - I approved or declined each signal
+    - >-
+      the docs say what approve and decline mean, and what happens to a
+      declined signal when the forecast is imported to DHIS2
   jira: [CLIM-1750, CLIM-1402]
   notes: >-
     A person, not the model, decides which signals go out. Review was first
