@@ -89,10 +89,6 @@
     - >-
       the Modeling App opens and a new evaluation runs to the end on the
       upgraded stack
-    - >-
-      the docs say how to move a server from chap-core's compose files and
-      chap-admin to chap-devops, with the old installation left unchanged so
-      the move can be undone
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
     modeling.yaml. Observed: a country deployment crash-looped after an
@@ -101,9 +97,10 @@
     problems upgrading to 1.1.5 in February 2026. Seen for chap-core and the
     Modeling App, not for GeoService. The chap-core docs cover backup, upgrade and
     restore; GeoService covers upgrading and backups in its Instance guide,
-    which is why the story starts in both places. Moving to chap-devops (`chap-devops init --adopt`)
-    was its own story, implementer-move-to-chap-devops, and is now one item
-    here.
+    which is why the story starts in both places. Moving a server to
+    chap-devops (`chap-devops init --adopt`) was its own story,
+    implementer-move-to-chap-devops. It is not required here: chap-devops is
+    not officially supported for production deployments yet.
 
 - id: decision-maker-act-on-prediction
   reader: decision-maker
