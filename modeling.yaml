@@ -319,16 +319,28 @@
   goal: >-
     run my model on shared benchmark datasets and see it next to the baselines
     and other models
-  status: planned
+  status: current
   importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - the docs say where the shared benchmark datasets are and how to get them
+    - >-
+      I ran my model and the built-in baselines on one of those datasets with
+      `chap eval` on my own machine
+    - >-
+      I compared the results and can say how my model does next to the
+      baselines on that dataset
   jira: [CLIM-1348]
   notes: >-
     A researcher's first question is how their model compares. Shared datasets
-    and baselines make the answer comparable across groups. Showing a model
-    against baseline and comparison models in the Modeling App and the
-    marketplace is built (CLIM-1348); a path a researcher can follow with
-    their own model is not described yet. Continues wrap-existing-model. From
-    issue #32.
+    and baselines make the answer comparable across groups. This can be done
+    with the command line today: the datasets the team benchmarks on are in a
+    public repo (dhis2/climate-health-data), and `chap eval` runs a model and
+    the baselines on them. The docs do not describe this path yet. Showing a
+    model against baselines in the Modeling App is built (CLIM-1348). Seeing
+    the result next to other groups' models on the team's benchmarking server
+    is not part of this story. Continues wrap-existing-model. From issue #32.
 
 - id: contributor-add-metric-or-plot
   reader: contributor
