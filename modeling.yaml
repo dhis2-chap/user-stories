@@ -150,7 +150,6 @@
     - an evaluation of that model on the demo data has finished
     - a forecast for the coming three months is shown in the Modeling App
     - the setup can be thrown away and rebuilt without touching anything else
-  jira: [CLIM-807]
   notes: >-
     Asked for by the maintainer of chap-devops, so that the chap-devops route
     for learners is checked like the other stories. Typical readers are a
@@ -161,9 +160,7 @@
     person neither builds models nor works for a country yet. Observed: a community member could not
     connect the Modeling App to chap-core by hand on their own laptop, got
     stuck on the route and the app settings, and succeeded with a one-command
-    Docker setup with a demo database (community forum, July to August 2026);
-    two implementers who installed from the docs alone handed over lists of
-    roadblocks (CLIM-1139 to CLIM-1144). Seen with docker-dhis2-core, not with
+    Docker setup with a demo database (community forum, July to August 2026). Seen with docker-dhis2-core, not with
     chap-devops.
 
 - id: r-model-first-eval

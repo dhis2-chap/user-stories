@@ -9,6 +9,7 @@
     already run, install a model, and have the Modeling App ready for an
     analyst
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
     - url: https://open-geo-service.dhis2.org
@@ -30,6 +31,9 @@
     the story starts in both places. CAPS is left out on purpose: see
     caps-pipeline. A local setup is try-chap-with-demo-dhis2 and a staging
     server is install-chap-with-dhis2, both in modeling.yaml.
+    Observed: two implementers who installed GeoService from the docs alone
+    and ran the DHIS2 import example handed over a list of roadblocks
+    (CLIM-1139 to CLIM-1144, September 2026).
 
 - id: caps-pipeline
   reader: implementer
