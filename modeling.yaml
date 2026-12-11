@@ -200,11 +200,13 @@
     has been seen using a route without Python.
 
 - id: evaluate-own-data-without-python
-  reader: experienced-modeller
+  reader: analyst
   goal: >-
     evaluate and compare two models on my own dataset with `chap eval`, without
     installing Python or R
-  context: has a CSV of case counts and covariates; has Docker
+  context: >-
+    works on the command line, not in the Modeling App; has a CSV of case
+    counts and covariates; has Docker
   status: current
   starts_at:
     - url: https://chap.dhis2.org
@@ -214,8 +216,8 @@
   notes: >-
     Asked for by the maintainer of chap-devops. Overlaps
     newcomer-first-eval, which uses `chap eval` from a Python setup; this one
-    is the reader's own data and no local Python. The team may prefer to fold
-    it into that story instead.
+    is the reader's own data and no local Python. None of the ten readers
+    fits well, and several could do this; the analyst is the closest.
 
 - id: implementer-backup-restore
   reader: implementer
