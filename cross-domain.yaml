@@ -199,7 +199,10 @@
   goal: >-
     run a course where every participant has a working setup and data, and
     ends with an evaluated first model they can show
-  status: planned
+  status: current
+  need: observed
+  starts_at:
+    - url: https://chap.dhis2.org
   jira: [CLIM-526, CLIM-1371]
   notes: >-
     Capacity building is delivered through courses. Material from a workshop
@@ -209,7 +212,8 @@
     evaluated first model they can show stakeholders in the Modeling App; the
     first-evaluation stories use example data and stop before that (workshop
     notes, as reported in issue #18). Related to newcomer-first-eval and
-    evaluate-own-data-without-python. From issue #19.
+    evaluate-own-data-without-python. Observed: the team has run courses
+    like this before. From issue #19.
 
 - id: reviewer-send-bulletin
   reader: alert-reviewer
