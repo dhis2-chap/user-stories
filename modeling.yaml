@@ -14,7 +14,9 @@
     scientist new to disease modeling also needs to learn the domain along the
     way: seasonality, lagged climate effects, probabilistic forecasts and
     evaluation by backtesting against baselines. Today the modeling docs start
-    from the platform, not from the domain (issue #1).
+    from the platform, not from the domain (issue #1). Observed: participants
+    in the team's workshops and webinar series have done this as their first
+    step with Chap.
   status: current
   starts_at:
     - url: https://chap.dhis2.org
