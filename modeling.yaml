@@ -224,6 +224,7 @@
     run my chap-core checkout against real model services to test a change end
     to end
   status: current
+  need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
@@ -231,7 +232,8 @@
     - a backtest started from my chap-core finishes on them
   notes: >-
     Asked for by the maintainer of chap-devops. Follows on from
-    chap-core-first-pr, which ends at a dev environment.
+    chap-core-first-pr. Observed: developers in the team do this when they
+    change chap-core.
 
 - id: modeling-app-dev-with-chap
   reader: contributor
