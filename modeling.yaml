@@ -410,14 +410,16 @@
     send the developer, or another country, the evaluation of a model on our
     data, complete enough to re-analyse (forecasts, truth, model version,
     configuration, splits), without sending the dataset
-  status: planned
+  status: proposed
   notes: >-
     When models move to the data, the developer never sees how the model did
     unless the country can send results back without the data. `chap eval`
-    writes a file with the forecasts, the observed values, the model name,
-    version and configuration, and the splits. The same file also holds the
-    historical case counts for each location, so today it does send the
-    disease data, though not the covariates. Related to
+    writes a file with the forecasts, the observed values for the test
+    periods, population, the model name, version and configuration, and the
+    splits. By default it also holds six years of historical case counts for
+    each location; `--historical-context-years 0` leaves those out. The file
+    never holds the covariates. The Modeling App has no download of this
+    file: it offers the dataset as CSV and the metrics. Related to
     evaluate-own-data-without-python and developer-publish-to-marketplace.
     From issue #47.
 
