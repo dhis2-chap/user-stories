@@ -166,7 +166,7 @@
   done_when:
     - >-
       I opened an evaluation in the Modeling App and saw metrics based on
-      alerts for each model
+      alerts for its model, next to a baseline model
     - >-
       I can tell how often a model would have given a false alarm and how
       often it would have missed an outbreak over the evaluated periods
@@ -181,7 +181,7 @@
     view that shows rates such as sensitivity, for one evaluation at a time
     and after a signal policy is chosen, and a Learn page explains them. It
     shows rates, not the number of false alarms and misses. Sits next to
-    analyst-judge-evaluations, which is about comparing with the baselines. If
+    analyst-judge-evaluations, which is about forecast scores. If
     a response prevents an outbreak, the alert looks like a false alarm unless
     what was done is on record; a response action can be set for each level of
     a signal policy (CLIM-1891, CLIM-1892), but recording what was actually
