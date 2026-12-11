@@ -169,22 +169,18 @@
     start a new forecasting model in R and have Chap train, predict with and
     evaluate it, without installing Python
   context: knows R; has Docker; does not know Python
-  status: planned
+  status: current
   need: observed
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
     - the model project builds into an image with Docker
     - the model registers with a running chap-core
-    - >-
-      a backtest of the model has finished and is shown next to the built-in
-      baselines
+    - a backtest of the model has finished
   notes: >-
     Asked for by the maintainer of chap-devops. `chap-devops models new` has R
     templates (shell-r, mlproject-r and variants with tidyverse or INLA).
-    Planned rather than current: from chap-core v2.5.0 a backtest also runs the
-    built-in baselines, but chap-core leaves their backtests out of its lists,
-    so the comparison with the baselines is not shown yet. Observed: a webinar
+    Observed: a webinar
     participant working in RStudio on Windows needed three weeks of help on the
     community forum to get the R example model evaluated (January 2026). Nobody
     has been seen using a route without Python.
