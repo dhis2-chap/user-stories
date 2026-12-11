@@ -7,16 +7,14 @@
   goal: >-
     choose the outcome to predict, relevant covariates for my case and the
     candidate models, and start an evaluation of them
-  status: planned
+  status: current
   need: observed
   importance: primary
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
     - an evaluation is running for every candidate model on my data
-    - >-
-      it is clear in the app when it is done, maybe with email notification as
-      an option
+    - the app shows for each model when its evaluation has finished or failed
   jira: [CLIM-430]
   notes: >-
     From the capacity-building meeting on 2026-11-04: the first
