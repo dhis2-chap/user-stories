@@ -71,7 +71,8 @@
 - id: operator-upgrade-stack
   reader: implementer
   goal: >-
-    upgrade chap-core, the Modeling App and GeoService without losing data or models
+    upgrade chap-core, the Modeling App, GeoService and the installed models
+    without losing data or models
   status: current
   need: observed
   importance: primary
@@ -89,6 +90,10 @@
     - >-
       the Modeling App opens and a new evaluation runs to the end on the
       upgraded stack
+    - I moved an installed model to a newer version by following the docs
+    - >-
+      the docs say what happens to existing evaluations and prediction setups
+      when a model is updated
   notes: >-
     "Keep it updated" used to be part of install-chap-with-dhis2 in
     modeling.yaml. Observed: a country deployment crash-looped after an
@@ -100,7 +105,10 @@
     which is why the story starts in both places. Moving a server to
     chap-devops (`chap-devops init --adopt`) was its own story,
     implementer-move-to-chap-devops. It is not required here: chap-devops is
-    not officially supported for production deployments yet.
+    not officially supported for production deployments yet. Moving a model
+    to a newer version came from implementer-install-update-models on
+    2026-12-11, when the rest of that story was merged into
+    install-chap-with-dhis2.
 
 - id: decision-maker-act-on-prediction
   reader: decision-maker

@@ -63,7 +63,9 @@
 
 - id: install-chap-with-dhis2
   reader: implementer
-  goal: install Chap next to DHIS2 and add models
+  goal: >-
+    install Chap next to DHIS2 and install the models I want from the Model
+    Marketplace
   need: observed
   importance: primary
   notes: >-
@@ -75,7 +77,14 @@
     climate and health DHIS2 instance, and one country team named a staging
     instance as a requirement. Getting climate data in is
     covariate-from-ocs-to-modeling-app; adding Chap to a production HMIS is
-    install-next-to-existing-hmis.
+    install-next-to-existing-hmis. Installing models was its own story,
+    implementer-install-update-models, merged in here on 2026-12-11 because
+    nobody installs Chap without models; moving a model to a newer version
+    went to operator-upgrade-stack in cross-domain.yaml. Today models are
+    installed from the command line. Seeing the marketplace and the installed
+    versions in the Modeling App is planned (CLIM-1135) and not required here.
+    Observed for the models: two respondents in the user survey of September
+    2026 asked to add a model from the app. From issue #11.
   status: current
   starts_at:
     - url: https://chap.dhis2.org
@@ -85,10 +94,14 @@
       I start and which DHIS2 versions are supported
     - chap-core is running, and DHIS2 is connected to it
     - the Modeling App opens in DHIS2 and shows that it has contact with Chap
+    - the docs say how to see which models the Model Marketplace offers
     - >-
-      at least one model I added myself, from the Model Marketplace, is listed
-      in the Modeling App
-    - a test evaluation with that model runs to the end on data in my DHIS2
+      the models I chose from the Model Marketplace are installed and can be
+      selected in the Modeling App
+    - I can see which version of each model is installed
+    - >-
+      a test evaluation with one of those models runs to the end on data in my
+      DHIS2
     - >-
       the docs say how to set this up on a server as a staging instance that
       other people can reach, and send me to the DHIS2 installation guide and
@@ -96,6 +109,7 @@
     - >-
       the docs say what is different for a production setup, and where to go
       for upgrades
+  jira: [CLIM-1085, CLIM-1135]
 
 - id: chap-core-first-pr
   reader: contributor
@@ -253,36 +267,6 @@
     Modeling App against a local DHIS2 and chap-core confusing and rewrote it
     (chap-core PR 538, August 2026), and a new team member had asked for the
     same setup a year earlier.
-
-- id: implementer-install-update-models
-  reader: implementer
-  goal: >-
-    install models from the Model Marketplace, move them to a newer version,
-    and see which versions are installed
-  status: current
-  need: observed
-  importance: primary
-  starts_at:
-    - url: https://chap.dhis2.org
-  done_when:
-    - the docs say how to see which models the Model Marketplace offers
-    - >-
-      a model I chose from the Model Marketplace is installed and can be
-      selected in the Modeling App
-    - I moved an installed model to a newer version by following the docs
-    - I can see which version of each model is installed
-    - >-
-      the docs say what happens to existing evaluations and prediction setups
-      when a model is updated
-  jira: [CLIM-1085, CLIM-1135]
-  notes: >-
-    The first thing an implementer does after installing Chap; install-chap-
-    with-dhis2 ends with one model added, this story is about keeping the set
-    of models as wanted over time. Today this is done from the command line.
-    Seeing the marketplace and the installed versions in the Modeling App is
-    planned (CLIM-1135) and not required here. Observed: two respondents in the
-    user survey of September 2026 asked to add a model from the app. From
-    issue #11.
 
 - id: developer-publish-to-marketplace
   reader: experienced-modeller
