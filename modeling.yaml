@@ -157,6 +157,7 @@
     DHIS2 of their own; may be helped by an AI assistant
   status: current
   need: observed
+  importance: primary
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
