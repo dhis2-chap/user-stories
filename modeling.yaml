@@ -402,9 +402,13 @@
   status: planned
   notes: >-
     Tuning on the data used for the final evaluation overstates skill.
-    `chap eval` has a mode for hyperparameter optimisation, but it is not in
-    the user docs, and whether it keeps the final evaluation data untouched is
-    not checked. Related to evaluate-own-data-without-python. From issue #16.
+    Chap can tune a model's options on the training data of a run, before the
+    backtest: in `chap eval`, in the REST API and as "Tune automatically" in
+    the Modeling App (from chap-core 2.9.0), and the Learn page on
+    configurations and tuning explains it. What is missing is a test set kept
+    aside for a final evaluation: the modeller sees the backtest every time
+    and can change the model and run again on the same periods. Related to
+    evaluate-own-data-without-python. From issue #16.
 
 - id: analyst-share-evaluation-without-data
   reader: analyst
