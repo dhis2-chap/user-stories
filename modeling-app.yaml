@@ -151,8 +151,8 @@
     changes. A monitoring view that compares the metric from the evaluation
     with the metric on predictions over time is built (CLIM-667) and has a
     Learn page. Being warned when the model gets worse was part of the idea
-    and is not built. Observed: what was seen is not written down yet. From
-    issue #5.
+    and is not built. Observed: users have told the team in feedback that
+    they want this. From issue #5.
 
 - id: analyst-judge-alert-performance
   reader: analyst
