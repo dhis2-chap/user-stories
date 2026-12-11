@@ -2,7 +2,7 @@
 #
 # US-A to US-E are copied from section 4 of open-geo-service
 # docs/project_description.md, so they exist in both places for now. The
-# starting pages were picked from the OCS docs and have not been checked by
+# starting pages were picked from the GeoService docs and have not been checked by
 # the climate team.
 
 - id: ocs-scheduled-climate-import  # US-A
@@ -27,7 +27,7 @@
     step towards scheduled predictions (CLIM-646), and an implementer reported
     that keeping climate data up to date by hand in the Climate App is slow and
     hard to maintain (CLIM-93). Seen with the Climate App and climate-tools, not
-    yet with OCS.
+    yet with GeoService.
 
 - id: ocs-population-import  # US-B
   reader: data-manager

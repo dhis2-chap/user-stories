@@ -156,7 +156,7 @@
     for learners is checked like the other stories. Typical readers are a
     student, a workshop participant or a public health person (chap-devops
     docs/ai.md). Also covers a developer or implementer trying the stack on
-    their own machine (was install-local-stack). OCS in the local stack is not
+    their own machine (was install-local-stack). GeoService in the local stack is not
     required: nobody outside the team has been seen running it there. This
     person neither builds models nor works for a country yet. Observed: a community member could not
     connect the Modeling App to chap-core by hand on their own laptop, got

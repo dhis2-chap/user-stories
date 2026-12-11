@@ -41,7 +41,7 @@
 - key: implementer
   name: Implementer
   description: >-
-    Sets up Chap, the Modeling App and OCS next to DHIS2, for a demo, a staging
+    Sets up Chap, the Modeling App and GeoService next to DHIS2, for a demo, a staging
     server or production, installs and updates models, and keeps the
     installation running, backed up and upgraded.
   typical: a DHIS2 implementer, HISP devops person or country IT staff
@@ -50,7 +50,7 @@
 - key: data-manager
   name: Data manager
   description: >-
-    Gets climate, population and other data into DHIS2, through OCS where it
+    Gets climate, population and other data into DHIS2, through GeoService where it
     applies, on a schedule and with the processing the country needs.
   evidence: [open-geo-service docs/project_description.md]
 

@@ -5,7 +5,7 @@
   reader: implementer
   context: works at a ministry that already runs DHIS2 as its HMIS
   goal: >-
-    add chap-core, the Modeling App and OCS next to the DHIS2 instance we
+    add chap-core, the Modeling App and GeoService next to the DHIS2 instance we
     already run, install a model, and have the Modeling App ready for an
     analyst
   status: current
@@ -19,14 +19,14 @@
     - >-
       the Modeling App is installed in the existing DHIS2 and lists at least
       one model installed from the Model Marketplace
-    - climate data from OCS is in DHIS2 as data elements
-    - the docs say which versions of DHIS2, chap-core and OCS work together
+    - climate data from GeoService is in DHIS2 as data elements
+    - the docs say which versions of DHIS2, chap-core and GeoService work together
     - nothing in the existing HMIS data or configuration had to change
   jira: [CLIM-924, CLIM-807]
   notes: >-
     Split out of the old install-full-stack story on 2026-11-10. This is the
     production case: DHIS2 is already there and is the country's HMIS, so the
-    reader cannot reinstall it or experiment on it. OCS has its own docs, so
+    reader cannot reinstall it or experiment on it. GeoService has its own docs, so
     the story starts in both places. CAPS is left out on purpose: see
     caps-pipeline. A local setup is try-chap-with-demo-dhis2 and a staging
     server is install-chap-with-dhis2, both in modeling.yaml.
@@ -34,7 +34,7 @@
 - id: caps-pipeline
   reader: implementer
   goal: >-
-    have CAPS fetch data through OCS, trigger predictions in Chap and write
+    have CAPS fetch data through GeoService, trigger predictions in Chap and write
     results back to DHIS2 on a schedule
   status: planned
   starts_at: []
@@ -59,13 +59,13 @@
     - the Modeling App lets me pick it as a covariate
   notes: >-
     The dependency behind this story: a covariate has to exist as a DHIS2
-    data element, set up through OCS or CAPS, before the Modeling App can use
+    data element, set up through GeoService or CAPS, before the Modeling App can use
     it. Probably the path most countries stumble on.
 
 - id: operator-upgrade-stack
   reader: implementer
   goal: >-
-    upgrade chap-core, the Modeling App and OCS without losing data or models
+    upgrade chap-core, the Modeling App and GeoService without losing data or models
   status: current
   need: observed
   importance: primary
@@ -75,7 +75,7 @@
   done_when:
     - >-
       the docs say in which order to upgrade chap-core, the Modeling App and
-      OCS, and which versions work together
+      GeoService, and which versions work together
     - I made a backup before the upgrade and know how to go back if it fails
     - >-
       after the upgrade, existing evaluations, prediction setups and installed
@@ -94,8 +94,8 @@
     upgrade from chap-core 2.1 to 2.3 and needed manual repair of the database
     migrations (CLIM-1161, September 2026), and several country teams had
     problems upgrading to 1.1.5 in February 2026. Seen for chap-core and the
-    Modeling App, not for OCS. The chap-core docs cover backup, upgrade and
-    restore; OCS has its own upgrade and backup pages, which is why the story
+    Modeling App, not for GeoService. The chap-core docs cover backup, upgrade and
+    restore; GeoService has its own upgrade and backup pages, which is why the story
     starts in both places. Moving to chap-devops (`chap-devops init --adopt`)
     was its own story, implementer-move-to-chap-devops, and is now one item
     here.
