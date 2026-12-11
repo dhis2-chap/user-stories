@@ -131,7 +131,7 @@
   context: for example a surveillance officer
   goal: >-
     review the pending signals of a forecast for each organisation unit and
-    accept or decline them
+    approve or decline them
   status: current
   need: observed
   jira: [CLIM-1750, CLIM-1402]
@@ -139,10 +139,10 @@
     A person, not the model, decides which signals go out. Review was first
     built in the Early Warning app (CLIM-1402) and then in the Modeling App
     (CLIM-1750); which of the two this reader uses is open, and so is what the
-    reviewer can do besides accept and decline. In the Modeling App the review
+    reviewer can do besides approve and decline. In the Modeling App the review
     is per organisation unit, and importing to DHIS2 ignores it today: a
     declined signal is still imported, as the Learn page on signal review
-    says. Having only the accepted ones written to DHIS2 was part of the idea
+    says. Having only the approved ones written to DHIS2 was part of the idea
     and is not built. Comes before decision-maker-act-on-prediction. Observed:
     review in the Modeling App was asked for from a country implementation
     (CLIM-1750). From issue #2.
