@@ -271,8 +271,9 @@
   jira: [CLIM-1313]
   notes: >-
     Creating datasets, promoting a model and reviewing signals are different
-    responsibilities. A permissions model for Chap and the Modeling App is not
-    designed yet (CLIM-1313). Observed: countries ask for separate user
+    responsibilities. Today there is one authority, F_CHAP_MODELING_APP: a
+    user who has it can do everything in the app. A permissions model for
+    Chap and the Modeling App is not designed yet (CLIM-1313). Observed: countries ask for separate user
     profiles, as reported in the issue from country requirement notes. From
     issue #37.
 

@@ -14,7 +14,7 @@ body:
     id: reader
     attributes:
       label: Reader
-      description: Who needs this, in a few words. Use a reader name already in the YAML files if one fits.
+      description: Who needs this, in a few words. Use a reader from readers.yaml if one fits.
       placeholder: e.g. analyst at the MOH
     validations:
       required: true

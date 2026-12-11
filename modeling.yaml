@@ -237,8 +237,7 @@
       there as they were at the backup
     - a DHIS2 that is part of the deployment is restored with its database
   notes: >-
-    Asked for by the maintainer of chap-devops. No story covers
-    backups yet; operator-upgrade-stack is the closest.
+    Asked for by the maintainer of chap-devops.
 
 - id: chap-core-change-against-models
   reader: contributor

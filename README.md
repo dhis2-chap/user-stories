@@ -350,8 +350,8 @@ edit all of it in a panel next to the list; add, delete or move a story
 between files. It writes to the
 YAML files and rewrites only the story you saved. A save is refused, with the
 reason shown, when `check_stories.py` would report an error or when the `id`
-has been used before. `reader` suggests the names in `readers.yaml` and the
-ones stories use today, and takes any other text too. Commit and push in the
+has been used before. `reader` suggests the keys in `readers.yaml`; the field
+accepts other text, and the check then prints a note. Commit and push in the
 terminal as usual. Without uv: `pip install pyyaml && python3 editor.py`.
 
 - **Not sure about a story?** Give it `status: proposed` and say in `notes`
@@ -377,11 +377,8 @@ roles in the Modeling App) and from the installation needs.
 
 Still open:
 
-- No story is marked `primary` yet. Picking the primary stories is the next
-  step (CLIM-1491).
-- `done_when` is missing on many `current` stories. It is required once a
-  story is also `primary`; see the review in chap-first-brain,
-  `Human-AI-collaboration/Reports/26-11-10_theUserStoriesFormatFollows.md`.
+- `done_when` is missing on 11 of the 35 `current` stories (2026-12-11), all
+  of them `secondary`. It is required once a story is also `primary`.
 - On 2026-12-09 every story that started at a page inside the docs was moved
   to the front page of the docs. Some may start better at a repo, for example
   the stories for contributors to chap-core. The chap-devops and chapkit docs
