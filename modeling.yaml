@@ -65,6 +65,44 @@
       what to change
   jira: [CLIM-373]
 
+- id: modeller-own-model-in-local-app
+  reader: experienced-modeller
+  context: >-
+    has a model of their own that already runs through `chap eval`; has Docker
+  goal: >-
+    get my own model into a Modeling App running on my own computer and see
+    its evaluation there
+  why: >-
+    to see the model in the plots and next to the baselines, as the people who
+    will use it see it, while I am still improving it
+  status: proposed
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - Chap, a demo DHIS2 and the Modeling App are running on my own computer
+    - my own model can be selected in the Modeling App
+    - >-
+      an evaluation of my model on the demo data has finished, and I have
+      opened its plots in the app
+    - after I changed the model's code, a new evaluation uses the changed model
+    - >-
+      the docs say how to do this for a model that is not on the Model
+      Marketplace
+  jira: [CLIM-301]
+  notes: >-
+    Continues wrap-existing-model, which ends with the model running through
+    `chap eval` on the command line; developer-publish-to-marketplace starts
+    from a model that is ready to share. Nothing in between covers seeing
+    one's own model in the app. Two older sources ask for it: the notes behind
+    CLIM-430 say modellers use the app because it is the best place to see the
+    plots of a model they are building, and the planning notes for the webinar
+    series of January 2026 asked for a guide to getting one's own model into
+    the Modeling App (CLIM-301, closed in May 2026). Unsure: the notes behind
+    CLIM-430 also say modellers are not the app's main target group and may be
+    pointed to the command line for plots instead, so whether we mean to
+    support this is open. What the docs say today has not been checked.
+    try-chap-with-demo-dhis2 gives the local stack this story builds on.
+
 - id: install-chap-with-dhis2
   reader: implementer
   goal: >-

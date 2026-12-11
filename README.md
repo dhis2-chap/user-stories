@@ -386,5 +386,8 @@ Still open:
   linking there.
 - `caps-pipeline` was set to `planned` on 2026-11-10 because it had no
   `starts_at`; it goes back to `current` when the CAPS docs exist.
-- The Google Doc linked from CLIM-430 has more Modeling App stories that have
-  not been read yet.
+- The Google Doc linked from CLIM-430 was read on 2026-12-11. Most of it is
+  covered by stories already here, and telling which models suit the case
+  went into `analyst-start-evaluation`. A modeller who wants to see their own
+  model in the Modeling App became `modeller-own-model-in-local-app`, which is
+  `proposed`: whether we mean to support it is open.
