@@ -41,6 +41,8 @@
     This could be anyone that has developed their own model that is currently
     not compatible with Chap. This person might not have high tech competence.
     Could be using AI agent, but should also be possible to do this without.
+    Observed: the team has been in contact with several people who wanted to
+    do this with their own model.
   goal: wrap an existing model and evaluate it
   status: current
   starts_at:
