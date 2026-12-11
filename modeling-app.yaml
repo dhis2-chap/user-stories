@@ -232,12 +232,14 @@
   reader: analyst
   context: may be a researcher
   goal: export the harmonised dataset the Modeling App would send to a model
-  status: planned
+  status: current
   notes: >-
-    An evaluation in the Modeling App has a download that includes the dataset
-    as CSV; whether that is exactly what the model received is not checked,
-    and a saved dataset cannot be downloaded from its own page. Related to
-    analyst-start-evaluation. From issue #35.
+    An evaluation in the Modeling App has a download that includes its
+    dataset as CSV: the whole harmonised dataset as Chap stored it, one row
+    per region and period. It is not the exact files a model gets for each
+    split of a backtest, and it leaves out covariates Chap generates itself.
+    A saved dataset cannot be downloaded from its own page, only through an
+    evaluation. Related to analyst-start-evaluation. From issue #35.
 
 - id: analyst-evaluate-as-in-operation
   reader: analyst
