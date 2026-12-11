@@ -36,7 +36,7 @@
   goal: >-
     see whether any of the evaluated models is good enough for my decision, and
     promote it to a prediction setup if it is
-  status: planned
+  status: current
   need: observed
   importance: primary
   starts_at:
@@ -46,13 +46,14 @@
       every model is shown against the baselines, and the docs say what the
       comparison means
     - >-
-      I can find the areas where a model does worst without opening every plot
-    - I can tell which model, if any, to promote, and have done so
+      I can tell which model, if any, to promote, and the app lets me promote
+      it
   jira: [CLIM-430]
   notes: >-
     May be a different person from the one who started the evaluation. Judging a
     model means comparing it with the baselines, and "good enough" depends on
-    the decision (team principles 6 to 8). This is about the model, from a
+    the decision (principles score-needs-baseline and
+    good-enough-depends-on-decision). This is about the model, from a
     backtest; judging one period's forecast is the decision maker's story in
     cross-domain.yaml. Observed: participants in two country trainings (November
     2026) asked to see how well a model does in each org unit and could not read
@@ -61,7 +62,8 @@
     a prediction setup has not been observed. Finding the weak areas was also
     asked for by the audience in the Chap deep-dive at the DHIS2 Climate &
     Health Academy 2026, from a country with about 450 units (issue #29);
-    today the areas are sorted by name only. A programme team may also want to
+    today the areas are sorted by name only, and finding the worst ones is
+    not built. A programme team may also want to
     compare the candidate models together in a session and agree which to use
     (issue #24). The same evaluations can answer a more strategic question
     before anything is operated: does climate data help here, and which target
