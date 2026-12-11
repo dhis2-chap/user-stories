@@ -75,7 +75,7 @@
   goal: >-
     find out why an evaluation or prediction job failed and what to do about
     it, and send one debug file to support, knowing what is in it
-  status: planned
+  status: current
   need: observed
   importance: primary
   starts_at:
@@ -87,15 +87,17 @@
       platform
     - the message or the docs say what to try next
     - >-
-      I downloaded one debug file for the failed job, and the docs say what is
-      in it and whether it can hold data values
+      I downloaded the debug file for the failed job with "Download debug
+      info", and the docs say what is in it and whether it can hold data
+      values
     - the docs say where to send the file to get help
   jira: [CLIM-1227, CLIM-1206, CLIM-1203]
   notes: >-
     The debug file exists (CLIM-1227), and the app has a log view and a Learn
     page for when a job fails. The app warns that the logs may contain data
-    values and that the file should be checked before sharing, so "without
-    sharing data" does not hold today. Telling a data problem from a model or
+    values and that the file should be checked before sharing. A failed job
+    also offers "Download request", which is another file and can hold the
+    data itself. Telling a data problem from a model or
     platform problem is only partly there: a model configuration and a dataset
     are not checked against each other before a job runs (CLIM-1203,
     CLIM-1206). Observed: three respondents in the user survey of September
