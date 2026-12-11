@@ -377,7 +377,7 @@ roles in the Modeling App) and from the installation needs.
 
 Still open:
 
-- `done_when` is missing on 11 of the 35 `current` stories (2026-12-11), all
+- `done_when` is missing on 11 of the 36 `current` stories (2026-12-11), all
   of them `secondary`. It is required once a story is also `primary`.
 - On 2026-12-09 every story that started at a page inside the docs was moved
   to the front page of the docs. Some may start better at a repo, for example

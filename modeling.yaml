@@ -32,6 +32,45 @@
       against the observed cases
   jira: [CLIM-374]
 
+- id: newcomer-set-up-computer
+  reader: newcomer-model-developer
+  context: >-
+    has a laptop with Windows, macOS or Linux; has not used a terminal, git or
+    a Python or R environment before
+  goal: >-
+    set up my own computer with a terminal, git, a Python or R environment and
+    Chap, so that I am ready to run a first model
+  why: >-
+    so that the first model is about the model and not about my computer
+  status: current
+  need: observed
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      the docs say what I need to install and in which order, for Windows,
+      macOS and Linux
+    - I have a terminal where the commands in the docs work (WSL on Windows)
+    - >-
+      git is installed, and I have cloned a repository from GitHub and pushed
+      a change to my own fork
+    - >-
+      I have a working environment for the language I use: uv for Python or
+      renv for R
+    - the `chap` command runs in my terminal
+  notes: >-
+    Comes before newcomer-first-eval and r-model-first-eval, which assume a
+    computer that is already set up. The docs have this as course material:
+    the webinar series of January 2026 has pages on the terminal, git and
+    GitHub, virtual environments and installing Chap, for Windows through
+    WSL, macOS and Linux. They are written as sessions of a course, and
+    whether a reader finds them from the front page has not been checked. The
+    planning notes for that series set no minimum requirements for
+    participants and asked for setup guides for each operating system.
+    Observed: a webinar participant working in RStudio on Windows needed three
+    weeks of help on the community forum to get the R example model evaluated
+    (January 2026).
+
 - id: wrap-existing-model
   reader: experienced-modeller
   context: may or may not use an AI agent; the docs alone must be enough
