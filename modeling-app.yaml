@@ -13,6 +13,9 @@
   starts_at:
     - url: https://chap.dhis2.org
   done_when:
+    - >-
+      I can tell from the models' descriptions which of them suit my data and
+      my case, and what characterises each
     - an evaluation is running for every candidate model on my data
     - the app shows for each model when its evaluation has finished or failed
   jira: [CLIM-430]
@@ -21,7 +24,11 @@
     thing this person does is pick what to predict, which covariates and which
     models. Written as an outcome, not as today's screens, so it stays true if
     the flow is simplified (CLIM-1752). How models get configured, by hand,
-    defaults or HPO, is open; the story must not assume either. Observed: on the
+    defaults or HPO, is open; the story must not assume either. Choosing the
+    candidates comes first: the older notes behind CLIM-430 say this person
+    wants to know which model fits the data, which fits the use case and what
+    each model's characteristics are. Whether the descriptions the app shows
+    today are enough for that has not been checked. Observed: on the
     community forum an evaluation failed because the dataset had too little data
     (February 2026), and in a user test in December 2026 two implementers were
     unsure which periods, data elements, covariates and model configurations to
