@@ -32,6 +32,7 @@
 
 - id: wrap-existing-model
   reader: experienced-modeller
+  context: may or may not use an AI agent; the docs alone must be enough
   need: observed
   importance: primary
   notes: >-
@@ -58,7 +59,6 @@
     - >-
       when something in my model does not fit, the error or the docs tell me
       what to change
-    - all of this is possible by following the docs, without an AI agent
   jira: [CLIM-373]
 
 - id: install-chap-with-dhis2
