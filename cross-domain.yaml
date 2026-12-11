@@ -189,12 +189,12 @@
     try-chap-with-demo-dhis2, this reader does not want to try the workflow,
     only to look. The front page has a button that opens the demo and signs in
     in the background; nobody has clicked through from there to a forecast for
-    this story yet. Observed: a docs review of the front-page paths in
-    November 2026 reported that the hosted demo opened on a login page with no
+    this story yet. A docs review of the front-page paths in November 2026
+    reported that the hosted demo opened on a login page with no
     instructions. A person who presents Chap to an outside audience needs the
     same thing: a demo that opens without an explained login and shows
-    something convincing within a few minutes of a talk. From issues #23 and
-    #48.
+    something convincing within a few minutes of a talk. Observed: the team
+    has seen users who do this or want to. From issues #23 and #48.
 
 - id: adopter-judge-fit
   reader: prospective-user

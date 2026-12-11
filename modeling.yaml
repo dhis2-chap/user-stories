@@ -297,8 +297,9 @@
     submitted to the marketplace. Review, listing and others installing it are
     outside this story. How a developer goes from a working model to the
     marketplace was an open question when the model developer path was decided
-    (CLIM-1373). Observed: a docs review of the marketplace pages in November
-    2026 found that the docs tell authors three things chap-core does not do.
+    (CLIM-1373). Observed: the team has seen users who do this or want to. A
+    docs review of the marketplace pages in November 2026 found that the docs
+    tell authors three things chap-core does not do.
     The chap-core page on packaging and publishing ends at a container image
     and does not mention the marketplace; the submission rules are in the
     marketplace repository. A modeller in a country who adapts a model built
