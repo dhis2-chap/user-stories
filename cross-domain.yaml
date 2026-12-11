@@ -3,11 +3,14 @@
 
 - id: install-next-to-existing-hmis
   reader: implementer
-  context: works at a ministry that already runs DHIS2 as its HMIS
+  context: >-
+    works at a ministry that already runs DHIS2 as its HMIS; may put Chap on
+    the same machine as the HMIS or on another one, for example a staging
+    server
   goal: >-
-    add chap-core, the Modeling App and GeoService next to the DHIS2 instance we
-    already run, install a model, and have the Modeling App ready for an
-    analyst
+    add chap-core, the Modeling App and GeoService to the DHIS2 our country
+    uses, on the same machine as the HMIS or on another one, and have the
+    Modeling App ready for an analyst
   status: current
   need: observed
   starts_at:
@@ -18,6 +21,10 @@
       one page in our docs is the entry point, and it says what to add to an
       existing DHIS2
     - >-
+      the docs say how to run Chap on the same machine as the HMIS and on
+      another machine or a staging server, and how the connection is secured
+      with an API token when it is on another one
+    - >-
       the Modeling App is installed in the existing DHIS2 and lists at least
       one model installed from the Model Marketplace
     - climate data from GeoService is in DHIS2 as data elements
@@ -27,12 +34,17 @@
       route and new data elements were added
   jira: [CLIM-924, CLIM-807]
   notes: >-
-    Split out of the old install-full-stack story on 2026-11-10. This is the
-    production case: DHIS2 is already there and is the country's HMIS, so the
-    reader cannot reinstall it or experiment on it. GeoService has its own docs, so
+    Split out of the old install-full-stack story on 2026-11-10. This is
+    taking Chap into use for the country: DHIS2 is already there and is the
+    country's HMIS, so the reader cannot reinstall it or experiment on it.
+    Chap can go on the same machine as the HMIS or on another one; many
+    countries choose another machine or a staging server, and both are
+    supported, with an API token on the connection when chap-core is reached
+    from outside. GeoService has its own docs, so
     the story starts in both places. CAPS is left out on purpose: see
-    caps-pipeline. A local setup is try-chap-with-demo-dhis2 and a staging
-    server is install-chap-with-dhis2, both in modeling.yaml.
+    caps-pipeline. A local setup is try-chap-with-demo-dhis2, and getting
+    Chap running with a DHIS2 to try or demonstrate it is
+    install-chap-with-dhis2, both in modeling.yaml.
     Observed: two implementers who installed GeoService from the docs alone
     and ran the DHIS2 import example handed over a list of roadblocks
     (CLIM-1139 to CLIM-1144, September 2026).

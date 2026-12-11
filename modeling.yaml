@@ -76,7 +76,8 @@
     started with Chap installed chap-core and the Modeling App on a separate
     climate and health DHIS2 instance, and one country team named a staging
     instance as a requirement. Getting climate data in is
-    covariate-from-ocs-to-modeling-app; adding Chap to a production HMIS is
+    covariate-from-ocs-to-modeling-app; taking Chap into use for the
+    country, on the same machine as the HMIS or on another one, is
     install-next-to-existing-hmis. Installing models was its own story,
     implementer-install-update-models, merged in here on 2026-12-11 because
     nobody installs Chap without models; moving a model to a newer version
