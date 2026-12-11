@@ -175,7 +175,7 @@
 
 - id: adopter-judge-fit
   reader: prospective-user
-  context: a prospective adopter, or the implementer explaining Chap to a ministry
+  context: a prospective adopter
   goal: >-
     find out what Chap is for, where it is more and less useful, and whether it
     fits our country, disease and data, before committing

@@ -32,7 +32,7 @@
 
 - id: analyst-judge-evaluations
   reader: analyst
-  context: "at the MOH; may be a modeller"
+  context: at the MOH
   goal: >-
     see whether any of the evaluated models is good enough for my decision, and
     promote it to a prediction setup if it is
@@ -50,28 +50,27 @@
       it
   jira: [CLIM-430]
   notes: >-
-    May be a different person from the one who started the evaluation. Judging a
-    model means comparing it with the baselines, and "good enough" depends on
-    the decision (principles score-needs-baseline and
+    This may be a modeller. May be a different person from the one who started
+    the evaluation. Judging a model means comparing it with the baselines, and
+    "good enough" depends on the decision (principles score-needs-baseline and
     good-enough-depends-on-decision). This is about the model, from a
     backtest; judging one period's forecast is the decision maker's story in
-    cross-domain.yaml. Observed: participants in two country trainings (November
-    2026) asked to see how well a model does in each org unit and could not read
-    the evaluation plot (CLIM-2010, CLIM-2011), and a country team earlier said
-    it was hard to know when an evaluation is good enough. Promoting a model to
-    a prediction setup has not been observed. Finding the weak areas was also
-    asked for by the audience in the Chap deep-dive at the DHIS2 Climate &
-    Health Academy 2026, from a country with about 450 units (issue #29);
-    today the areas are sorted by name only, and finding the worst ones is
-    not built. A programme team may also want to
-    compare the candidate models together in a session and agree which to use
-    (issue #24). The same evaluations can answer a more strategic question
-    before anything is operated: does climate data help here, and which target
-    is predictable at all (issue #30).
+    cross-domain.yaml. Observed: participants in two country trainings
+    (November 2026) asked to see how well a model does in each org unit and
+    could not read the evaluation plot (CLIM-2010, CLIM-2011), and a country
+    team earlier said it was hard to know when an evaluation is good enough.
+    Promoting a model to a prediction setup has not been observed. Finding the
+    weak areas was also asked for by the audience in the Chap deep-dive at the
+    DHIS2 Climate & Health Academy 2026, from a country with about 450 units
+    (issue #29); today the areas are sorted by name only, and finding the
+    worst ones is not built. A programme team may also want to compare the
+    candidate models together in a session and agree which to use (issue #24).
+    The same evaluations can answer a more strategic question before anything
+    is operated: does climate data help here, and which target is predictable
+    at all (issue #30).
 
 - id: analyst-diagnose-failed-job
   reader: analyst
-  context: may be the in-country maintainer and not the analyst
   goal: >-
     find out why an evaluation or prediction job failed and what to do about
     it, and send one debug file to support, knowing what is in it
@@ -93,21 +92,20 @@
     - the docs say where to send the file to get help
   jira: [CLIM-1227, CLIM-1206, CLIM-1203]
   notes: >-
-    The debug file exists (CLIM-1227), and the app has a log view and a Learn
-    page for when a job fails. The app warns that the logs may contain data
-    values and that the file should be checked before sharing. A failed job
-    also offers "Download request", which is another file and can hold the
-    data itself. Telling a data problem from a model or
-    platform problem is only partly there: a model configuration and a dataset
-    are not checked against each other before a job runs (CLIM-1203,
-    CLIM-1206). Observed: three respondents in the user survey of September
-    2026 named reliability as their main difficulty, and on the community forum
-    an evaluation failed because the dataset had too little data (February
-    2026). From issue #6.
+    This may be the in-country maintainer and not the analyst. The debug file
+    exists (CLIM-1227), and the app has a log view and a Learn page for when a
+    job fails. The app warns that the logs may contain data values and that
+    the file should be checked before sharing. A failed job also offers
+    "Download request", which is another file and can hold the data itself.
+    Telling a data problem from a model or platform problem is only partly
+    there: a model configuration and a dataset are not checked against each
+    other before a job runs (CLIM-1203, CLIM-1206). Observed: three
+    respondents in the user survey of September 2026 named reliability as
+    their main difficulty, and on the community forum an evaluation failed
+    because the dataset had too little data (February 2026). From issue #6.
 
 - id: analyst-inspect-data-completeness
   reader: analyst
-  context: may be the data manager
   goal: >-
     see how complete a dataset is by period, location and variable before I
     evaluate on it, with a real zero told apart from a missing report
@@ -129,18 +127,18 @@
       too much for an evaluation
   jira: [CLIM-1353, CLIM-1309, CLIM-1308]
   notes: >-
-    Gaps and unreported zeros in case data decide whether an evaluation means
-    anything, and they stay invisible until a job fails or a result looks odd.
-    The dataset page is built (CLIM-1309), and the Learn page on datasets says
-    how completeness is measured, but not how much missing data is too much.
-    Following completeness over time for a model in production
-    (CLIM-1308) belongs with analyst-monitor-live-model. Observed: on the
-    community forum an evaluation failed because the dataset had too little
-    data (February 2026). From issue #7.
+    This may be the data manager and not the analyst. Gaps and unreported
+    zeros in case data decide whether an evaluation means anything, and they
+    stay invisible until a job fails or a result looks odd. The dataset page
+    is built (CLIM-1309), and the Learn page on datasets says how completeness
+    is measured, but not how much missing data is too much. Following
+    completeness over time for a model in production (CLIM-1308) belongs with
+    analyst-monitor-live-model. Observed: on the community forum an evaluation
+    failed because the dataset had too little data (February 2026). From issue
+    #7.
 
 - id: analyst-monitor-live-model
   reader: analyst
-  context: may be the person who operates the installation
   goal: >-
     see over time whether the model in production still performs as its
     evaluation promised
@@ -148,6 +146,7 @@
   need: observed
   jira: [CLIM-636, CLIM-667, CLIM-1308]
   notes: >-
+    This may be the person who operates the installation and not the analyst.
     A model chosen on past data can get worse when reporting or transmission
     changes. A monitoring view that compares the metric from the evaluation
     with the metric on predictions over time is built (CLIM-667) and has a
@@ -234,16 +233,16 @@
 
 - id: analyst-export-model-input
   reader: analyst
-  context: may be a researcher
   goal: export the harmonised dataset the Modeling App would send to a model
   status: current
   notes: >-
-    An evaluation in the Modeling App has a download that includes its
-    dataset as CSV: the whole harmonised dataset as Chap stored it, one row
-    per region and period. It is not the exact files a model gets for each
-    split of a backtest, and it leaves out covariates Chap generates itself.
-    A saved dataset cannot be downloaded from its own page, only through an
-    evaluation. Related to analyst-start-evaluation. From issue #35.
+    This may be a researcher and not the analyst. An evaluation in the
+    Modeling App has a download that includes its dataset as CSV: the whole
+    harmonised dataset as Chap stored it, one row per region and period. It is
+    not the exact files a model gets for each split of a backtest, and it
+    leaves out covariates Chap generates itself. A saved dataset cannot be
+    downloaded from its own page, only through an evaluation. Related to
+    analyst-start-evaluation. From issue #35.
 
 - id: analyst-evaluate-as-in-operation
   reader: analyst
