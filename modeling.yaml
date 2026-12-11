@@ -429,9 +429,11 @@
   goal: >-
     start evaluations and predictions on a running Chap from my own scripts or
     pipeline
-  status: planned
+  status: current
   jira: [CLIM-772]
   notes: >-
-    Teams with their own pipelines want to call Chap from code. chap-core has
-    pages on the web API, and a client SDK and CLI are proposed (CLIM-772).
-    Related to caps-pipeline. From issue #36.
+    Teams with their own pipelines want to call Chap from code. The REST API
+    has endpoints to start evaluations and predictions, and chap-core has
+    pages on the web API that call themselves limited. A client SDK and CLI
+    are proposed (CLIM-772) and not required here. Related to caps-pipeline.
+    From issue #36.
