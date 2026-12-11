@@ -31,12 +31,11 @@
   description: >-
     Works with the platform's code or interfaces rather than with a model:
     changes chap-core or the Modeling App, adds a metric or a plot, or calls
-    Chap from their own scripts.
+    Chap's API from their own scripts or pipeline without changing Chap. The
+    last one, the integrator, is more technical than the implementer and is
+    not the same role.
   typical: a new team member, a developer at a partner, or a student
   evidence: [CLIM-374]
-  open: >-
-    The integrator, who calls Chap's API from their own pipeline and does not
-    change Chap, is placed here; the other choice is implementer.
 
 - key: implementer
   name: Implementer
