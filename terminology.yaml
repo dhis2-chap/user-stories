@@ -527,6 +527,143 @@
     too good.
   see_also: [backtest, overfitting]
 
+- id: outbreak
+  term: Outbreak
+  group: Evaluation
+  status: proposed
+  definition: >-
+    A period in one place where the reported cases went above the outbreak
+    threshold.
+  note: >-
+    It is defined by the threshold, so the same cases can be an outbreak under
+    one signal policy and not under another.
+  details: >-
+    In chap-core's scoring of a backtest, each (location, time period, horizon)
+    cell is an outbreak at a signal level when the observed cases exceed that
+    level's threshold (`chap_core/assessment/outbreak_metrics/scoring.py`).
+    The thresholds are computed per split from the observations before the
+    split's first forecast period, so a scored period never raises its own
+    threshold.
+  see_also: [outbreak-threshold, signal, signal-policy]
+
+- id: outbreak-threshold
+  term: Outbreak threshold
+  group: Evaluation
+  status: proposed
+  definition: >-
+    The number of cases above which a period counts as an outbreak. It is
+    worked out from the same month (or week) in past years.
+  details: >-
+    chap-core computes it with a threshold strategy
+    (`chap_core/assessment/thresholds/`): `percentile` (WHO endemic channel
+    style: a percentile of same-month or same-week values, by default the 75th
+    percentile over the 5 most recent complete years; `baseline_years: null`
+    uses all history) or `seasonal` (mean plus a number of standard deviations
+    of same-season values, over all history). Each signal level is judged
+    against one threshold line. The endemic channel (also called the epidemic
+    channel) is properly the band of normal case numbers between two such
+    lines (for example the 25th and 75th percentiles); the threshold is its
+    upper line, though chap-core sometimes calls the line itself "the
+    channel". `baseline_years` here is the number of past years the threshold
+    is computed from, unrelated to a baseline model. Few past years make the
+    threshold less reliable.
+  aliases: [epidemic threshold]
+  see_also: [outbreak, signal-policy]
+
+- id: signal
+  term: Signal
+  group: Evaluation
+  status: proposed
+  definition: >-
+    A warning that an outbreak may come: the forecast gives at least a set
+    chance that the cases will go above the outbreak threshold.
+  note: >-
+    A person reviews a signal before it goes out. Approving it does not
+    confirm an outbreak.
+  details: >-
+    chap-core's code calls it an alert. A cell raises a signal at a signal
+    level when the share of forecast samples above the level's threshold
+    reaches the level's `exceedance_threshold`, a probability between 0 and 1:
+    `0.5` means the level fires when at least half the forecast is above the
+    threshold (`AlertLevel` in `chap_core/database/alert_tables.py`). In a
+    backtest, signals are compared with the outbreaks that happened. For a live
+    forecast, chap-core stores an `Alert` record, at most one per org unit and
+    period, with the most severe level breached and a review status (pending,
+    approved or declined); that status says nothing about whether the outbreak
+    was real. chap-core's examples also name one of the levels "alert".
+  aliases: [alert, Alert]
+  see_also: [outbreak, outbreak-threshold, signal-policy, false-alarm, missed-outbreak]
+
+- id: signal-policy
+  term: Signal policy
+  group: Evaluation
+  status: proposed
+  definition: >-
+    The rules that decide what counts as an outbreak and when to raise a
+    signal: a set of signal levels, each with its own threshold and the chance
+    at which it fires.
+  details: >-
+    `AlertPolicy` in chap-core: a named, ordered list of levels
+    (`AlertLevel`), from least to most severe (for example monitor, alert,
+    action). Each level has a name, threshold parameters, which choose the
+    threshold strategy, an `exceedance_threshold`, an output code and an
+    optional response action. A prediction setup raises signals with a signal
+    policy, and a backtest can be scored against one.
+  aliases: [alert policy, AlertPolicy]
+  see_also: [signal, outbreak-threshold, prediction-setup]
+
+- id: false-alarm
+  term: False alarm
+  group: Evaluation
+  status: proposed
+  definition: A signal for a period that turned out not to be an outbreak.
+  details: >-
+    A false positive (`fp` in chap-core's `BinaryConfusion`). An outbreak that
+    was averted because people acted on the signal also counts as a false
+    alarm in a backtest, since the backtest only sees the cases that were
+    reported.
+  aliases: [false positive]
+  see_also: [signal, missed-outbreak, specificity]
+
+- id: missed-outbreak
+  term: Missed outbreak
+  group: Evaluation
+  status: proposed
+  definition: An outbreak that raised no signal.
+  details: A false negative (`fn` in chap-core's `BinaryConfusion`).
+  aliases: [false negative]
+  see_also: [outbreak, false-alarm, sensitivity]
+
+- id: sensitivity
+  term: Sensitivity
+  group: Evaluation
+  status: proposed
+  definition: >-
+    The share of outbreaks that raised a signal. High sensitivity means few
+    outbreaks are missed.
+  details: >-
+    TP / (TP + FN), computed per signal level by chap-core
+    (`chap_core/assessment/outbreak_metrics/binary.py`). It is undefined when
+    there were no outbreaks in the test period, and uncertain when there were
+    only a few.
+  aliases: [true positive rate, recall]
+  see_also: [specificity, missed-outbreak, signal]
+
+- id: specificity
+  term: Specificity
+  group: Evaluation
+  status: proposed
+  definition: >-
+    The share of periods without an outbreak that also raised no signal. High
+    specificity means few false alarms.
+  details: >-
+    TN / (TN + FP), computed per signal level by chap-core
+    (`chap_core/assessment/outbreak_metrics/binary.py`). It is undefined when
+    every period in the test had an outbreak; it must then not be read as "no
+    false alarms".
+  aliases: [true negative rate]
+  see_also: [sensitivity, false-alarm, signal]
+
 # --- Words with a specific sense on the Model Marketplace ---
 
 - id: verified
