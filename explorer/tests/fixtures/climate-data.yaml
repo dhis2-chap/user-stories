@@ -1,0 +1,57 @@
+# User stories for climate data. Format: see README.md.
+#
+# US-A to US-E are copied from section 4 of open-geo-service
+# docs/project_description.md, so they exist in both places for now. The
+# starting pages were picked from the GeoService docs and have not been checked by
+# the climate team.
+
+- id: ocs-scheduled-climate-import  # US-A
+  reader: data-manager
+  goal: >-
+    import daily temperature and precipitation data into DHIS2 at a user-defined
+    scheduled interval (e.g. nightly), automatically aggregated to org units
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
+  done_when:
+    - >-
+      daily temperature and precipitation values are in DHIS2 as data elements
+      for every org unit at the level I chose
+    - the import runs again at the next scheduled time without manual steps
+    - I can see when the last import ran and whether it succeeded
+    - when an import fails, I am told what went wrong and can run it again
+  notes: >-
+    Observed: a country team asked for scheduled import of climate data as a
+    step towards scheduled predictions (CLIM-646), and an implementer reported
+    that keeping climate data up to date by hand in the Climate App is slow and
+    hard to maintain (CLIM-93). Seen with the Climate App and climate-tools, not
+    yet with GeoService.
+
+- id: ocs-population-import  # US-B
+  reader: data-manager
+  goal: >-
+    import population data for the current year, automatically aggregated to org
+    units
+  status: current
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
+
+- id: ocs-population-on-maps  # US-C
+  reader: analyst
+  goal: >-
+    visualise high-resolution population data on DHIS2 Maps with styles adapted
+    to the population density of the country
+  status: planned
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
+
+- id: ocs-preview-before-import  # US-D
+  reader: analyst
+  goal: >-
+    preview climate data for an org unit of interest before importing it to
+    DHIS2
+  status: current
+  starts_at:
+    - url: https://open-geo-service.dhis2.org

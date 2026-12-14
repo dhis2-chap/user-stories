@@ -1,0 +1,43 @@
+# Readers for the explorer's tests: a few entries from readers.yaml at commit
+# 30d3c46.
+
+- key: experienced-modeller
+  name: Experienced modeller
+  description: >-
+    Has a model of their own, built outside Chap, and wants to make it work
+    with Chap, evaluate and tune it, compare it with other models and publish
+    it; may use an AI agent, but must be able to do it without one.
+  typical: a researcher or a modelling team in a country or a partner
+  evidence: [CLIM-373]
+
+- key: implementer
+  name: Implementer
+  description: >-
+    Sets up Chap, the Modeling App and GeoService next to DHIS2, for a demo, a staging
+    server or production, installs and updates models, and keeps the
+    installation running, backed up and upgraded.
+  typical: a DHIS2 implementer, HISP devops person or country IT staff
+  evidence: [CLIM-924, CLIM-807]
+
+- key: data-manager
+  name: Data manager
+  description: >-
+    Gets climate, population and other data into DHIS2, through GeoService where it
+    applies, on a schedule and with the processing the country needs.
+  evidence: [open-geo-service docs/project_description.md]
+
+- key: analyst
+  name: Analyst
+  description: >-
+    Works in the Modeling App or DHIS2 for the country's sake: checks the
+    data, sets up and judges evaluations, sets the rules for signals, follows
+    a model in production and promotes a model to a prediction setup; at the
+    MOH, a disease programme or a partner, not necessarily a modeller.
+  evidence: [CLIM-430, capacity-building meeting notes 2026-11-04]
+  open: >-
+    Sixteen stories have this reader. Whether the analyst with the disease
+    programme, or the modeller at the MOH, should be a reader of their own is
+    for the final check, and for someone who knows who does this work in the
+    countries. If the reader is split, programme-set-signal-thresholds and
+    analyst-judge-alert-performance are the candidates to move, to the alert
+    reviewer or to a new reader.

@@ -1,0 +1,19 @@
+# User stories that span several domains, for example someone setting up
+# open-geo-service and chap-core together. Format: see README.md.
+
+- id: covariate-from-ocs-to-modeling-app
+  reader: analyst
+  goal: >-
+    get a climate variable, for example rainfall, into DHIS2 so I can use it as
+    a covariate in the Modeling App
+  status: current
+  importance: primary
+  starts_at:
+    - url: https://open-geo-service.dhis2.org
+  done_when:
+    - the variable is a data element in DHIS2 with values for my org units
+    - the Modeling App lets me pick it as a covariate
+  notes: >-
+    The dependency behind this story: a covariate has to exist as a DHIS2
+    data element, set up through GeoService or CAPS, before the Modeling App can use
+    it. Probably the path most countries stumble on.

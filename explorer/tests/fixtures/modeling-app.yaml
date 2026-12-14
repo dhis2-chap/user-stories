@@ -1,0 +1,71 @@
+# User stories for people using the Modeling App in a country. The readers here
+# work in the app for the country's sake; the people building or installing the
+# platform are in modeling.yaml. Format: see README.md.
+
+- id: analyst-inspect-data-completeness
+  reader: analyst
+  goal: >-
+    see how complete a dataset is by period, location and variable before I
+    evaluate on it, with a real zero told apart from a missing report
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      I opened a saved dataset in the Modeling App and saw how complete each
+      variable is, period by period
+    - >-
+      I can see which periods and variables have missing values, and which
+      locations are missing in a period I choose
+    - a zero that was reported is shown differently from a value that is missing
+    - >-
+      the docs say how completeness is measured and how much missing data is
+      too much for an evaluation
+  jira: [CLIM-1353, CLIM-1309, CLIM-1308]
+  notes: >-
+    This may be the data manager and not the analyst. Gaps and unreported
+    zeros in case data decide whether an evaluation means anything, and they
+    stay invisible until a job fails or a result looks odd. The dataset page
+    is built (CLIM-1309), and the Learn page on datasets says how completeness
+    is measured, but not how much missing data is too much. Following
+    completeness over time for a model in production (CLIM-1308) belongs with
+    analyst-monitor-live-model. Observed: on the community forum an evaluation
+    failed because the dataset had too little data (February 2026). From issue
+    #7.
+
+- id: analyst-start-evaluation
+  reader: analyst
+  goal: >-
+    choose the outcome to predict, relevant covariates for my case and the
+    candidate models, and start an evaluation of them
+  status: current
+  need: observed
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      I can tell from the models' descriptions which of them suit my data and
+      my case, and what characterises each
+    - an evaluation is running for every candidate model on my data
+    - the app shows for each model when its evaluation has finished or failed
+  jira: [CLIM-430]
+  notes: >-
+    From the capacity-building meeting on 2026-11-04: the first
+    thing this person does is pick what to predict, which covariates and which
+    models. Written as an outcome, not as today's screens, so it stays true if
+    the flow is simplified (CLIM-1752). How models get configured, by hand,
+    defaults or HPO, is open; the story must not assume either. Choosing the
+    candidates comes first: the older notes behind CLIM-430 say this person
+    wants to know which model fits the data, which fits the use case and what
+    each model's characteristics are. Whether the descriptions the app shows
+    today are enough for that has not been checked. Observed: on the
+    community forum an evaluation failed because the dataset had too little data
+    (February 2026), and in a user test in December 2026 two implementers were
+    unsure which periods, data elements, covariates and model configurations to
+    choose. The outcome is usually a disease, but the workflow is not specific
+    to malaria and dengue: a country asked about nutrition and facility
+    consumption at the DHIS2 Climate & Health Academy 2026 (as reported in
+    issue #44).
