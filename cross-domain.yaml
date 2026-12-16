@@ -143,6 +143,29 @@
     late; country requirement notes name DHIS2 messaging first and email
     later (as reported in issue #9).
 
+- id: decision-maker-respond-to-warning
+  reader: decision-maker
+  context: a district health officer or programme manager responsible for the response
+  goal: choose and carry out an appropriate response to a disease warning in my area
+  why: prevent or reduce the impact on people's health
+  status: proposed
+  need: observed
+  importance: secondary
+  done_when:
+    - >-
+      I have selected a response that fits the warning, local conditions and
+      available resources
+    - I know where and when to act, and who needs to be involved
+    - the agreed response has been put into action
+  notes: >-
+    Requested by a team member to make response an explicit user goal.
+    Observed: a country team described a measles outbreak and the workflow
+    from modeling and warnings through to response in a meeting, as reported
+    by the team member. Follows decision-maker-act-on-prediction, which covers
+    deciding whether to act; this story covers choosing and carrying out the
+    response. Which parts Chap should support, and where this work happens,
+    remain open.
+
 - id: reviewer-review-alerts
   reader: alert-reviewer
   context: for example a surveillance officer
