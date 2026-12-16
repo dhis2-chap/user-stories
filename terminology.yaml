@@ -577,22 +577,20 @@
   group: Evaluation
   status: proposed
   definition: >-
-    A warning that an outbreak may come: the forecast gives at least a set
-    chance that the cases will go above the outbreak threshold.
+    A warning about a possible outbreak in a place in a coming period. It is
+    raised when the forecast gives a high enough chance, for example 50%, that
+    the cases there will go above the outbreak threshold.
   note: >-
-    A person reviews a signal before it goes out. Approving it does not
-    confirm an outbreak.
+    A signal comes from a forecast, an outbreak from the cases that were
+    reported. One can occur without the other.
   details: >-
-    chap-core's code calls it an alert. A cell raises a signal at a signal
-    level when the share of forecast samples above the level's threshold
-    reaches the level's `exceedance_threshold`, a probability between 0 and 1:
-    `0.5` means the level fires when at least half the forecast is above the
-    threshold (`AlertLevel` in `chap_core/database/alert_tables.py`). In a
-    backtest, signals are compared with the outbreaks that happened. For a live
-    forecast, chap-core stores an `Alert` record, at most one per org unit and
-    period, with the most severe level breached and a review status (pending,
-    approved or declined); that status says nothing about whether the outbreak
-    was real. chap-core's examples also name one of the levels "alert".
+    A signal is raised at a signal level. The signal policy gives each level
+    its own threshold and its own chance: with a chance of 50%, the level
+    fires when at least half of the forecast's samples are above the level's
+    threshold. In a backtest, signals are compared with the outbreaks that
+    happened, which gives the false alarms and the missed outbreaks.
+    chap-core's code calls a signal an alert, and its examples also name one
+    of the levels "alert".
   aliases: [alert, Alert]
   see_also: [outbreak, outbreak-threshold, signal-policy, false-alarm, missed-outbreak]
 
