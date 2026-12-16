@@ -629,8 +629,8 @@
   term: Missed outbreak
   group: Evaluation
   status: proposed
-  definition: An outbreak that raised no signal.
-  details: A false negative (`fn` in chap-core's `BinaryConfusion`).
+  definition: An outbreak that no signal was raised for.
+  details: A false negative.
   aliases: [false negative]
   see_also: [outbreak, false-alarm, sensitivity]
 
