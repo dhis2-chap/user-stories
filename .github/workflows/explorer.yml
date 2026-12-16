@@ -1,0 +1,135 @@
+# Build the story explorer (explorer/) from the YAML in this repository and
+# publish it at https://chap-sandbox.dhis2.org/user-stories/.
+#
+# Pull requests: test and build, so a change that breaks the site shows up
+# before it is merged. A push to main: the same, then publish.
+name: Story explorer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.yaml"
+      - "editor.py"
+      - "check_stories.py"
+      - "explorer/**"
+      - ".github/workflows/explorer.yml"
+  pull_request:
+    paths:
+      - "*.yaml"
+      - "editor.py"
+      - "check_stories.py"
+      - "explorer/**"
+      - ".github/workflows/explorer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: story-explorer-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: explorer
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # The tests check that the explorer writes YAML exactly as editor.py does.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: explorer/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: explorer/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /user-stories
+      - name: Record what was built
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const html = readFileSync('out/index.html', 'utf8');
+          const deployment = {
+            repository: process.env.GITHUB_REPOSITORY,
+            commit: process.env.GITHUB_SHA,
+            builtAt: new Date().toISOString(),
+            workflowRun: `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+          };
+          if (!html.includes('User stories')) throw new Error('The build has no explorer page');
+          writeFileSync('out/deployment.json', `${JSON.stringify(deployment, null, 2)}\n`);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: user-story-explorer
+          path: explorer/out/
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'dhis2-chap/user-stories'
+    runs-on: ubuntu-latest
+    environment:
+      name: chap-sandbox
+      url: https://chap-sandbox.dhis2.org/user-stories/
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Skip a build that a newer push replaces
+        id: latest
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: head } = await github.rest.repos.getCommit({ ...context.repo, ref: 'main' });
+            core.setOutput('current', head.sha === context.sha);
+            if (head.sha !== context.sha) core.notice('A newer push will publish; skipping this build.');
+      - uses: actions/download-artifact@v4
+        if: steps.latest.outputs.current == 'true'
+        with:
+          name: user-story-explorer
+          path: out
+      # This job runs no code from the repository and has only a directory-restricted SSH key.
+      - name: Publish to the Sandbox
+        if: steps.latest.outputs.current == 'true'
+        env:
+          SSH_KEY: ${{ secrets.CHAP_SANDBOX_SSH_KEY }}
+        run: |
+          test -n "$SSH_KEY" || { echo '::error::CHAP_SANDBOX_SSH_KEY is missing'; exit 1; }
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          trap 'rm -f ~/.ssh/deploy_key' EXIT
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo '158.39.75.126 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL3q+49ScHeF+of+0SfLQf7WBmxEPIVraSPCfkfIM8cJ' > ~/.ssh/known_hosts
+          rsync -az --delay-updates --delete-delay --chmod=D755,F644 --info=stats1 \
+            -e 'ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' \
+            out/ deploy@158.39.75.126:/
+      - name: Check that the Sandbox serves this build
+        if: steps.latest.outputs.current == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            "https://chap-sandbox.dhis2.org/user-stories/deployment.json?run=$GITHUB_RUN_ID" > deployed.json
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const deployed = JSON.parse(readFileSync('deployed.json', 'utf8'));
+          if (deployed.commit !== process.env.GITHUB_SHA) throw new Error('The Sandbox does not serve this build');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `Published ${deployed.commit} at https://chap-sandbox.dhis2.org/user-stories/\n`);
+          JS

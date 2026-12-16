@@ -1,0 +1,99 @@
+# User stories for the modeling platform: chap-core, chapkit, the SDKs and the
+# model examples. Modeling App stories are in modeling-app.yaml. Format: see
+# README.md.
+
+- id: researcher-benchmark-model
+  reader: experienced-modeller
+  context: a researcher with a model of their own
+  goal: >-
+    run my model on shared benchmark datasets and see it next to the baselines
+    and other models
+  status: current
+  importance: primary
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - the docs say where the shared benchmark datasets are and how to get them
+    - >-
+      I ran my model and the built-in baselines on one of those datasets with
+      `chap eval` on my own machine
+    - >-
+      I compared the results and can say how my model does next to the
+      baselines on that dataset
+  jira: [CLIM-1348]
+  notes: >-
+    A researcher's first question is how their model compares. Shared datasets
+    and baselines make the answer comparable across groups. This can be done
+    with the command line today: the datasets the team benchmarks on are in a
+    public repo (dhis2/climate-health-data), and `chap eval` runs a model and
+    the baselines on them. The docs do not describe this path yet. Showing a
+    model against baselines in the Modeling App is built (CLIM-1348). Seeing
+    the result next to other groups' models on the team's benchmarking server
+    is not part of this story. Continues wrap-existing-model. From issue #32.
+
+- id: implementer-backup-restore
+  reader: implementer
+  goal: back up a Chap deployment and restore it on the same or a new server
+  status: current
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      after a restore, evaluations, prediction setups and installed models are
+      there as they were at the backup
+    - a DHIS2 that is part of the deployment is restored with its database
+  notes: >-
+    Asked for by the maintainer of chap-devops.
+
+# --- Stories for chap-devops (added 2026-11-11, accepted the same day) ---
+
+- id: install-chap-with-dhis2
+  reader: implementer
+  goal: >-
+    install Chap next to DHIS2 and install the models I want from the Model
+    Marketplace
+  need: observed
+  importance: primary
+  notes: >-
+    Typically someone wanting to setup Chap themselves for playing around with
+    it or demoing it, but could also be someone wanting this for more
+    production-ready setup. Also covers a staging server that is not the
+    country's HMIS (was install-staging-stack): most countries that have
+    started with Chap installed chap-core and the Modeling App on a separate
+    climate and health DHIS2 instance, and one country team named a staging
+    instance as a requirement. Getting climate data in is
+    covariate-from-ocs-to-modeling-app; taking Chap into use for the
+    country, on the same machine as the HMIS or on another one, is
+    install-next-to-existing-hmis. Installing models was its own story,
+    implementer-install-update-models, merged in here on 2026-12-11 because
+    nobody installs Chap without models; moving a model to a newer version
+    went to operator-upgrade-stack in cross-domain.yaml. Today models are
+    installed from the command line. Seeing the marketplace and the installed
+    versions in the Modeling App is planned (CLIM-1135) and not required here.
+    Observed for the models: two respondents in the user survey of September
+    2026 asked to add a model from the app. From issue #11.
+  status: current
+  starts_at:
+    - url: https://chap.dhis2.org
+  done_when:
+    - >-
+      one page in our docs is the entry point, and it says what I need before
+      I start and which DHIS2 versions are supported
+    - chap-core is running, and DHIS2 is connected to it
+    - the Modeling App opens in DHIS2 and shows that it has contact with Chap
+    - the docs say how to see which models the Model Marketplace offers
+    - >-
+      the models I chose from the Model Marketplace are installed and can be
+      selected in the Modeling App
+    - I can see which version of each model is installed
+    - >-
+      a test evaluation with one of those models runs to the end on data in my
+      DHIS2
+    - >-
+      the docs say how to set this up on a server as a staging instance that
+      other people can reach, and send me to the DHIS2 installation guide and
+      back if I have no DHIS2 yet
+    - >-
+      the docs say what is different for a production setup, and where to go
+      for upgrades
+  jira: [CLIM-1085, CLIM-1135]

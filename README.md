@@ -366,6 +366,16 @@ terminal as usual. Without uv: `pip install pyyaml && python3 editor.py`.
 The one thing that is looked over afterwards is which stories are `primary`;
 see "Where a story stands".
 
+## Explorer
+
+The stories are published as a website at
+https://chap-sandbox.dhis2.org/user-stories/, with search, filters and a view
+per reader. The site is in `explorer/` and is built from the YAML here on every
+push to `main` that changes a story; see `explorer/README.md`. To edit stories
+in the same site on your own machine, run `pnpm install && pnpm editor` in
+`explorer/` (needs Node.js 24 and pnpm). Like `editor.py`, it writes to the YAML
+files and rewrites only the story you saved; commit and push as usual.
+
 ## Status
 
 The rules above are from 2026-12-09; `plan-process-change.md` says what changed
