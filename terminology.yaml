@@ -617,12 +617,11 @@
   term: False alarm
   group: Evaluation
   status: proposed
-  definition: A signal for a period that turned out not to be an outbreak.
+  definition: A signal for a place and period where no outbreak happened.
   details: >-
-    A false positive (`fp` in chap-core's `BinaryConfusion`). An outbreak that
-    was averted because people acted on the signal also counts as a false
-    alarm in a backtest, since the backtest only sees the cases that were
-    reported.
+    A false positive. When signals that went out are judged afterwards, a
+    signal can look like a false alarm because it worked: people acted on it
+    and prevented the outbreak, and only the reported cases are seen.
   aliases: [false positive]
   see_also: [signal, missed-outbreak, specificity]
 
