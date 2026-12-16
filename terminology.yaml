@@ -540,14 +540,13 @@
     another.
   details: >-
     Whether there was an outbreak is decided from the observed cases alone;
-    the forecast values play no part. In chap-core's scoring of a backtest
-    (`chap_core/assessment/outbreak_metrics/scoring.py`), a place and period
-    is an outbreak at a signal level when the observed cases are above that
-    level's threshold. Each signal level has its own threshold. The threshold
-    is computed from the observations before the split, so a scored period
-    never raises its own threshold. A backtest scores the same place and
-    period once per horizon, and each horizon comes from a different split
-    with a different history. The threshold can therefore differ between
+    the forecast values play no part. In chap-core's scoring of a backtest, a
+    place and period is an outbreak at a signal level when the observed cases
+    are above that level's threshold. Each signal level has its own threshold.
+    The threshold is computed from the observations before the split, so a
+    scored period never raises its own threshold. A backtest scores the same
+    place and period once per horizon, and each horizon comes from a different
+    split with a different history. The threshold can therefore differ between
     horizons, and with it whether the period counts as an outbreak.
   see_also: [outbreak-threshold, signal, signal-policy]
 
@@ -556,22 +555,20 @@
   group: Evaluation
   status: proposed
   definition: >-
-    The number of cases above which a period counts as an outbreak. It is
-    worked out from the same month (or week) in past years.
+    The number of cases that the reported cases in a place must go above to
+    count as an outbreak. It marks what is more than normal for that place and
+    time, and is usually worked out from the cases reported there earlier.
   details: >-
-    chap-core computes it with a threshold strategy
-    (`chap_core/assessment/thresholds/`): `percentile` (WHO endemic channel
-    style: a percentile of same-month or same-week values, by default the 75th
-    percentile over the 5 most recent complete years; `baseline_years: null`
-    uses all history) or `seasonal` (mean plus a number of standard deviations
-    of same-season values, over all history). Each signal level is judged
-    against one threshold line. The endemic channel (also called the epidemic
-    channel) is properly the band of normal case numbers between two such
-    lines (for example the 25th and 75th percentiles); the threshold is its
-    upper line, though chap-core sometimes calls the line itself "the
-    channel". `baseline_years` here is the number of past years the threshold
-    is computed from, unrelated to a baseline model. Few past years make the
-    threshold less reliable.
+    A signal policy sets, for each signal level, how the threshold is worked
+    out. A common way is to compare with the same month or week in past years:
+    for example a high percentile of those values, or their mean plus a number
+    of standard deviations. Few past years make the threshold less reliable.
+    The endemic channel (also called the epidemic channel) is properly the
+    band of normal case numbers between two percentile lines (for example the
+    25th and 75th); the threshold is its upper line, though chap-core's code
+    sometimes calls the line itself "the channel". The past years a threshold
+    is computed from are sometimes called baseline years; that has nothing to
+    do with a baseline model.
   aliases: [epidemic threshold]
   see_also: [outbreak, signal-policy]
 
