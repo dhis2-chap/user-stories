@@ -604,12 +604,12 @@
     level, and its own chance, which decides when the forecast raises a
     signal.
   details: >-
-    `AlertPolicy` in chap-core: a named, ordered list of levels
-    (`AlertLevel`), from least to most severe (for example monitor, alert,
-    action). Each level has a name, threshold parameters, which choose the
-    threshold strategy, an `exceedance_threshold`, an output code and an
-    optional response action. A prediction setup raises signals with a signal
-    policy, and a backtest can be scored against one.
+    A named, ordered list of signal levels, from least to most severe (for
+    example monitor, alert, action). Each level has a name, a rule for its
+    outbreak threshold, the chance at which it fires, and optionally the
+    response action that goes with it. A prediction setup raises signals with
+    a signal policy, and a backtest can be scored against one. chap-core's
+    code calls it an alert policy.
   aliases: [alert policy, AlertPolicy]
   see_also: [signal, outbreak-threshold, prediction-setup]
 
