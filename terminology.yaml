@@ -653,11 +653,10 @@
   group: Evaluation
   status: proposed
   definition: >-
-    The share of periods without an outbreak that also raised no signal. High
-    specificity means few false alarms.
+    Of the places and periods without an outbreak, the share that no signal
+    was raised for. High specificity means few false alarms.
   details: >-
-    TN / (TN + FP), computed per signal level by chap-core
-    (`chap_core/assessment/outbreak_metrics/binary.py`). It is undefined when
+    TN / (TN + FP), worked out for each signal level. It is undefined when
     every period in the test had an outbreak; it must then not be read as "no
     false alarms".
   aliases: [true negative rate]
