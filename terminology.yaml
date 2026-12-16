@@ -599,9 +599,10 @@
   group: Evaluation
   status: proposed
   definition: >-
-    The rules that decide what counts as an outbreak and when to raise a
-    signal: a set of signal levels, each with its own threshold and the chance
-    at which it fires.
+    A set of signal levels for raising signals. Each level has its own
+    outbreak threshold, which decides what counts as an outbreak at that
+    level, and its own chance, which decides when the forecast raises a
+    signal.
   details: >-
     `AlertPolicy` in chap-core: a named, ordered list of levels
     (`AlertLevel`), from least to most severe (for example monitor, alert,
