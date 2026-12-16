@@ -532,18 +532,23 @@
   group: Evaluation
   status: proposed
   definition: >-
-    A period in one place where the reported cases went above the outbreak
-    threshold.
+    An event where the reported cases in a place go above the outbreak
+    threshold for that place and time.
   note: >-
-    It is defined by the threshold, so the same cases can be an outbreak under
-    one signal policy and not under another.
+    Whether the cases count as an outbreak depends on the threshold, so the
+    same cases can be an outbreak under one signal policy and not under
+    another.
   details: >-
-    In chap-core's scoring of a backtest, each (location, time period, horizon)
-    cell is an outbreak at a signal level when the observed cases exceed that
-    level's threshold (`chap_core/assessment/outbreak_metrics/scoring.py`).
-    The thresholds are computed per split from the observations before the
-    split's first forecast period, so a scored period never raises its own
-    threshold.
+    Whether there was an outbreak is decided from the observed cases alone;
+    the forecast values play no part. In chap-core's scoring of a backtest
+    (`chap_core/assessment/outbreak_metrics/scoring.py`), a place and period
+    is an outbreak at a signal level when the observed cases are above that
+    level's threshold. Each signal level has its own threshold. The threshold
+    is computed from the observations before the split, so a scored period
+    never raises its own threshold. A backtest scores the same place and
+    period once per horizon, and each horizon comes from a different split
+    with a different history. The threshold can therefore differ between
+    horizons, and with it whether the period counts as an outbreak.
   see_also: [outbreak-threshold, signal, signal-policy]
 
 - id: outbreak-threshold
