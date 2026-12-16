@@ -639,11 +639,10 @@
   group: Evaluation
   status: proposed
   definition: >-
-    The share of outbreaks that raised a signal. High sensitivity means few
-    outbreaks are missed.
+    The share of outbreaks that a signal was raised for. High sensitivity
+    means few outbreaks are missed.
   details: >-
-    TP / (TP + FN), computed per signal level by chap-core
-    (`chap_core/assessment/outbreak_metrics/binary.py`). It is undefined when
+    TP / (TP + FN), worked out for each signal level. It is undefined when
     there were no outbreaks in the test period, and uncertain when there were
     only a few.
   aliases: [true positive rate, recall]
