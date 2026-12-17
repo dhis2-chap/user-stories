@@ -102,18 +102,24 @@
       where: [pyproject.toml]
   status: proposed
 
-- id: minimalist-example-train-and-predict
-  question: Which commands train the minimalist Python example model and make predictions with it, outside Chap?
+- id: example-model-run-outside-chap
+  question: How do I train the Python example model and make predictions with it on my own computer, without Chap?
   story: newcomer-first-eval
   facts:
-    - "Training: `python train.py` with the training data CSV and the file to save the model to."
-    - "Predicting: `python predict.py` with the model file, the historic data CSV, the future data CSV and the file to write the predictions to."
+    - "The maintained Python example is minimalist_example_uv; minimalist_example is deprecated."
+    - "`uv run python isolated_run.py` in that repo trains the model on `input/trainData.csv` and writes predictions to `output/predictions.csv`."
     - "The predictions file is a CSV with the predicted values in a `sample_0` column."
   checked_against:
+    - repo: dhis2-chap/minimalist_example_uv
+      version: 5cd8a12
+      where: [isolated_run.py, predict.py, MLproject]
     - repo: dhis2-chap/minimalist_example
       version: ff933bd
-      where: [train.py, predict.py, MLproject]
+      where: [README.md]
   status: proposed
+  notes: >-
+    Replaces minimalist-example-train-and-predict, which asked about the
+    deprecated repo and was answered from the maintained one.
 
 # --- contributor-add-metric-or-plot ---
 
