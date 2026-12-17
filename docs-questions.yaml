@@ -15,12 +15,12 @@
   question: What do I have to give `chap eval` to evaluate a model on a dataset in a CSV file?
   story: newcomer-first-eval
   facts:
-    - "`chap eval` takes three required arguments: the model, the dataset CSV file and the output file."
+    - "Outside a Chap project, `chap eval` takes three required arguments: the model, the dataset CSV file and the output file."
     - "They are given in that order, or as `--model-name`, `--dataset-csv` and `--output-file`."
   checked_against:
     - repo: dhis2-chap/chap-core
       version: v2.9.0
-      where: [chap_core/cli_endpoints/evaluate.py, "chap eval --help"]
+      where: [chap_core/cli_endpoints/evaluate.py, chap_core/project.py, "chap eval --help"]
   status: proposed
 
 - id: eval-ways-to-name-a-model
@@ -106,7 +106,7 @@
   question: How do I train the Python example model and make predictions with it on my own computer, without Chap?
   story: newcomer-first-eval
   facts:
-    - "The maintained Python example is minimalist_example_uv; minimalist_example is deprecated."
+    - "The example to use is minimalist_example_uv (minimalist_example is deprecated)."
     - "`uv run python isolated_run.py` in that repo trains the model on `input/trainData.csv` and writes predictions to `output/predictions.csv`."
     - "The predictions file is a CSV with the predicted values in a `sample_0` column."
   checked_against:
@@ -117,9 +117,6 @@
       version: ff933bd
       where: [README.md]
   status: proposed
-  notes: >-
-    Replaces minimalist-example-train-and-predict, which asked about the
-    deprecated repo and was answered from the maintained one.
 
 # --- contributor-add-metric-or-plot ---
 
@@ -146,6 +143,7 @@
   facts:
     - "A plot is a class under `chap_core/assessment/backtest_plots/` that inherits from `BacktestPlotBase`."
     - "The `@backtest_plot(...)` decorator registers it, with a plot id and a name."
+    - "The module is imported in `_discover_plots()` in `chap_core/assessment/backtest_plots/__init__.py`, which is what makes the decorator run."
     - "After adding or removing a plot, run `make regen-plot-help` and commit the regenerated `chap_core/cli_endpoints/generated_plot_ids.py`."
   checked_against:
     - repo: dhis2-chap/chap-core
@@ -197,8 +195,8 @@
   question: What must the description of a pull request to chap-core hold for the checks in CI to pass?
   story: chap-core-first-pr
   facts:
-    - "A line that starts with `Review needed:`."
-    - "The line says `quick-merge`, `check: <what>` or `full`."
+    - "A line of its own that holds only `Review needed:` and the review level."
+    - "The review level is `quick-merge`, `check: <what>` or `full`."
   checked_against:
     - repo: dhis2-chap/chap-core
       version: v2.9.0
@@ -241,17 +239,21 @@
 # --- wrap-existing-model ---
 
 - id: mlproject-required-parts
-  question: What must the MLproject file of a model hold for Chap to run it?
+  question: Which file does my model need for Chap to run it, and what goes in it?
   story: wrap-existing-model
   facts:
-    - "A `name`."
-    - "`entry_points` with a `train` and a `predict` entry, each with a `command`."
-    - "An entry point may list `parameters`; their names fill the placeholders in the command, such as `{train_data}`."
+    - "An `MLproject` file in the model's directory."
+    - "It holds a `name`, and `entry_points` with a `train` and a `predict` entry, each with a `command`."
+    - "Chap fills the placeholders `{train_data}` and `{model}` in the train command."
+    - "Chap fills the placeholders `{historic_data}`, `{future_data}`, `{model}` and `{out_file}` in the predict command."
     - "`report` and `simulate` entry points are optional."
   checked_against:
     - repo: dhis2-chap/chap-core
       version: v2.9.0
-      where: [chap_core/external/model_configuration.py]
+      where:
+        - chap_core/external/model_configuration.py
+        - chap_core/models/utils.py
+        - chap_core/runners/command_line_runner.py
     - repo: dhis2-chap/minimalist_example
       version: ff933bd
       where: [MLproject]
@@ -262,10 +264,11 @@
   story: wrap-existing-model
   facts:
     - "The MLproject file names it with one of `docker_env` (with an `image`), `python_env`, `uv_env`, `renv_env` or `conda_env`."
+    - With none of them, Chap runs the commands as they are, in the environment Chap itself runs in.
   checked_against:
     - repo: dhis2-chap/chap-core
       version: v2.9.0
-      where: [chap_core/external/model_configuration.py]
+      where: [chap_core/external/model_configuration.py, chap_core/runners/helper_functions.py]
   status: proposed
 
 - id: predictions-file-format
