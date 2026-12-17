@@ -354,7 +354,9 @@ docs got better at what readers ask. The tool is being built as part of the
 - `checked_against` says which repo and which version the facts were checked
   against, so that it is clear when they need checking again. `version` is a
   release or a commit, never a branch. `where` lists the files or commands the
-  facts were read from.
+  facts were read from. Check against the version the docs describe: docs built
+  from the default branch can describe what is not released yet. When a run
+  says `wrong`, first check that the fact still holds there.
 - `status` is `proposed` for a question someone has written, and `current`
   when a person has checked its facts against the software. **Only `current`
   questions are run.** An AI agent may write `proposed` questions; a person
