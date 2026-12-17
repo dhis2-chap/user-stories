@@ -114,3 +114,89 @@
       version: ff933bd
       where: [train.py, predict.py, MLproject]
   status: proposed
+
+# --- contributor-add-metric-or-plot ---
+
+- id: metric-where-and-how-registered
+  question: Where does a new evaluation metric go in chap-core, and how is it registered?
+  story: contributor-add-metric-or-plot
+  facts:
+    - "A metric is a class in a module under `chap_core/assessment/metrics/`."
+    - "The class inherits from `Metric`, for example through `DeterministicMetric` or `ProbabilisticMetric`, and has a `spec` that holds its `metric_id`."
+    - "The `@metric()` decorator on the class registers it."
+    - "The module is imported in `chap_core/assessment/metrics/__init__.py`, which is what makes the decorator run."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where:
+        - chap_core/assessment/metrics/__init__.py
+        - chap_core/assessment/metrics/base.py
+        - chap_core/assessment/metrics/mae.py
+  status: proposed
+
+- id: plot-where-and-how-registered
+  question: Where does a new evaluation plot go in chap-core, and how is it registered?
+  story: contributor-add-metric-or-plot
+  facts:
+    - "A plot is a class under `chap_core/assessment/backtest_plots/` that inherits from `BacktestPlotBase`."
+    - "The `@backtest_plot(...)` decorator registers it, with a plot id and a name."
+    - "After adding or removing a plot, run `make regen-plot-help` and commit the regenerated `chap_core/cli_endpoints/generated_plot_ids.py`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where:
+        - chap_core/assessment/backtest_plots/__init__.py
+        - chap_core/assessment/backtest_plots/evaluation_plot.py
+        - Makefile
+  status: proposed
+
+- id: plot-see-new-plot-from-cli
+  question: How do I see a plot I have added for an evaluation file, from the command line?
+  story: contributor-add-metric-or-plot
+  facts:
+    - "`chap plot-backtest` with the evaluation file, the output file and `--plot-type` set to the id of the plot."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/utils.py, "chap plot-backtest --help"]
+  status: proposed
+
+# --- chap-core-first-pr ---
+
+- id: contributor-install-dependencies
+  question: How do I install the dependencies of chap-core for development, in a clone of the repo?
+  story: chap-core-first-pr
+  facts:
+    - "`make install`, which runs `uv sync`."
+    - "The dependencies are managed with uv."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [Makefile, pyproject.toml]
+  status: proposed
+
+- id: contributor-lint-and-test
+  question: Which commands check the code style and run the tests in chap-core?
+  story: chap-core-first-pr
+  facts:
+    - "`make lint` checks and fixes the code style with ruff and runs the type checkers."
+    - "`make test` runs the tests."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [Makefile]
+  status: proposed
+
+- id: contributor-pr-description-check
+  question: What must the description of a pull request to chap-core hold for the checks in CI to pass?
+  story: chap-core-first-pr
+  facts:
+    - "A line that starts with `Review needed:`."
+    - "The line says `quick-merge`, `check: <what>` or `full`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where:
+        - .github/workflows/pr-description-check.yml
+        - .github/PULL_REQUEST_TEMPLATE.md
+  status: proposed
