@@ -231,3 +231,58 @@
       version: v2.9.0
       where: ["chap export-metrics --help"]
   status: proposed
+
+# --- wrap-existing-model ---
+
+- id: mlproject-required-parts
+  question: What must the MLproject file of a model hold for Chap to run it?
+  story: wrap-existing-model
+  facts:
+    - "A `name`."
+    - "`entry_points` with a `train` and a `predict` entry, each with a `command`."
+    - "An entry point may list `parameters`; their names fill the placeholders in the command, such as `{train_data}`."
+    - "`report` and `simulate` entry points are optional."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/external/model_configuration.py]
+    - repo: dhis2-chap/minimalist_example
+      version: ff933bd
+      where: [MLproject]
+  status: proposed
+
+- id: mlproject-environments
+  question: How do I tell Chap which environment my model needs, such as a Docker image or a Python or R environment?
+  story: wrap-existing-model
+  facts:
+    - "The MLproject file names it with one of `docker_env` (with an `image`), `python_env`, `uv_env`, `renv_env` or `conda_env`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/external/model_configuration.py]
+  status: proposed
+
+- id: predictions-file-format
+  question: What must the predictions file written by my model's predict step look like?
+  story: wrap-existing-model
+  facts:
+    - "A CSV file with a `time_period` column and a `location` column."
+    - "One column per sample, named `sample_0`, `sample_1` and so on; a model that gives a single value writes only `sample_0`."
+    - "Every sample value must be a finite number."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/models/external_model.py, chap_core/datatypes.py]
+  status: proposed
+
+- id: check-model-before-eval
+  question: How do I check that my model can be loaded, trained and make predictions before I run a full evaluation?
+  story: wrap-existing-model
+  facts:
+    - "`chap sanity-check-model` with the model."
+    - "Without `--dataset-csv`, it uses a small example dataset."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: ["chap sanity-check-model --help"]
+  status: proposed
