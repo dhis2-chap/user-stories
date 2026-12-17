@@ -1,4 +1,4 @@
-name: Check stories, terminology and principles
+name: Check stories, terminology, principles and docs questions
 
 on:
   push:
@@ -17,4 +17,5 @@ jobs:
       - run: python3 check_stories.py
       - run: python3 check_terminology.py
       - run: python3 check_principles.py
+      - run: python3 check_questions.py
       - run: python3 editor.py --selftest

@@ -1,0 +1,116 @@
+# The docs question set: questions a reader of our stories would ask, each with
+# the facts a correct answer holds. A tool lets an agent answer every question
+# from the docs alone and compares the answer with the facts, so we can see
+# what the docs answer, what they leave out and what they get wrong. The format
+# and how to add or approve a question are in README.md, under "Docs
+# questions". check_questions.py checks the file, here and in CI.
+#
+# The facts come from the software, never from the docs. Only `current`
+# questions are run: a person has checked their facts. A `proposed` question
+# may hold a wrong fact.
+
+# --- newcomer-first-eval ---
+
+- id: eval-required-arguments
+  question: What do I have to give `chap eval` to evaluate a model on a dataset in a CSV file?
+  story: newcomer-first-eval
+  facts:
+    - "`chap eval` takes three required arguments: the model, the dataset CSV file and the output file."
+    - "They are given in that order, or as `--model-name`, `--dataset-csv` and `--output-file`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/evaluate.py, "chap eval --help"]
+  status: proposed
+
+- id: eval-ways-to-name-a-model
+  question: In which ways can I tell `chap eval` which model to evaluate?
+  story: newcomer-first-eval
+  facts:
+    - The path to a local directory that holds the model.
+    - The URL of a model repo on GitHub.
+    - The URL of a running chapkit service.
+    - "A chapkit container image, written `docker://<image>`."
+    - "A built-in model, written `builtin:<name>`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/_args.py]
+  status: proposed
+
+- id: eval-dataset-columns
+  question: Which columns does the CSV dataset I give to `chap eval` need?
+  story: newcomer-first-eval
+  facts:
+    - "The columns `time_period`, `location` and `disease_cases`."
+    - One column for each covariate the model uses, such as rainfall and temperature.
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/_args.py, "chap eval --help"]
+  status: proposed
+
+- id: eval-output-file
+  question: What does `chap eval` write when it has finished?
+  story: newcomer-first-eval
+  facts:
+    - "A NetCDF file (`.nc`) with the evaluation results, at the path given as the output file."
+    - "With `--plot`, also an HTML plot next to it: the same file name with `.html`."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/evaluate.py]
+  status: proposed
+
+- id: eval-default-backtest
+  question: How many splits and how long a forecast does `chap eval` use when I give no backtest options?
+  story: newcomer-first-eval
+  facts:
+    - 7 train/test splits.
+    - A forecast of 3 periods at each split.
+    - The splits are 1 period apart.
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [chap_core/cli_endpoints/_args.py, "chap eval --help"]
+  status: proposed
+
+- id: plot-from-evaluation-file
+  question: How do I get a plot of the forecasts against the observed cases from an evaluation file?
+  story: newcomer-first-eval
+  facts:
+    - "`chap plot-backtest` takes the evaluation file (`.nc`) and the file to write the plot to."
+    - "The plot can be written as `.html`, `.png`, `.svg` or `.pdf`."
+    - "The plot type used when none is given, `evaluation_plot`, shows the predictions against the observed values over time."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where:
+        - chap_core/cli_endpoints/utils.py
+        - chap_core/assessment/backtest_plots/evaluation_plot.py
+        - "chap plot-backtest --help"
+  status: proposed
+
+- id: python-version-for-chap-core
+  question: Which Python versions can I install chap-core on?
+  story: newcomer-first-eval
+  facts:
+    - Python 3.13 and 3.14.
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: [pyproject.toml]
+  status: proposed
+
+- id: minimalist-example-train-and-predict
+  question: Which commands train the minimalist Python example model and make predictions with it, outside Chap?
+  story: newcomer-first-eval
+  facts:
+    - "Training: `python train.py` with the training data CSV and the file to save the model to."
+    - "Predicting: `python predict.py` with the model file, the historic data CSV, the future data CSV and the file to write the predictions to."
+    - "The predictions file is a CSV with the predicted values in a `sample_0` column."
+  checked_against:
+    - repo: dhis2-chap/minimalist_example
+      version: ff933bd
+      where: [train.py, predict.py, MLproject]
+  status: proposed

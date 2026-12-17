@@ -20,6 +20,10 @@ It holds the team's principles too, `principles.yaml`: what the team has
 decided and what it holds to be right, such as that a model score means
 nothing without a baseline. See "Principles" below.
 
+And it holds the docs question set, `docs-questions.yaml`: questions a reader
+of our stories would ask, each with the facts a correct answer holds. It is
+used to measure what the docs answer. See "Docs questions" below.
+
 ## Files
 
 One file per domain. Each team owns its file.
@@ -303,7 +307,79 @@ A reader should ignore fields and groups it does not know, so that one can be
 added here without breaking it. Only `check_principles.py` in this repo is
 strict about them.
 
+## Docs questions
+
+`docs-questions.yaml` is the docs question set: questions a reader of our
+stories would ask, each with the facts a correct answer holds. A tool lets an
+AI agent answer every question from the docs alone and compares the answer
+with the facts. Each question ends in one of three outcomes:
+
+- **correct**: the docs gave an answer that holds every fact.
+- **not found**: the docs did not answer the question, or only part of it.
+- **wrong**: the docs gave an answer that contradicts a fact.
+
+Run before and after a round of docs work, the question set shows whether the
+docs got better at what readers ask. The tool is being built as part of the
+`docs-review` plugin in
+[dhis2-chap/claude-plugins](https://github.com/dhis2-chap/claude-plugins).
+
+```yaml
+- id: eval-default-backtest      # unique, kebab-case, never renamed or reused
+  question: How many splits and how long a forecast does `chap eval` use when I give no backtest options?
+  story: newcomer-first-eval     # optional: the id of the story the question belongs to
+  facts:                         # what a correct answer says, one statement each
+    - 7 train/test splits.
+    - A forecast of 3 periods at each split.
+    - The splits are 1 period apart.
+  checked_against:               # where the facts were checked
+    - repo: dhis2-chap/chap-core # a repo on GitHub, as org/name
+      version: v2.9.0            # a release, or a commit when the repo has no releases
+      where: [chap_core/cli_endpoints/_args.py, "chap eval --help"]   # optional: files or commands
+  status: proposed               # proposed or current
+  notes: >-                      # optional: context for the team, free text
+    why the question is here, what is still unsure
+```
+
+- **The facts come from the software, never from the docs**: the code,
+  `--help`, a schema, what is released. A fact copied from a docs page would
+  only test that the docs agree with themselves. For the same reason, write
+  the question from the story (its `goal` and `done_when`), not from a page.
+- `question` is one question, in the words of a reader who has that goal and
+  does not know our pages. It does not name a docs page.
+- `facts` are short statements, each of which an answer either holds or does
+  not. Keep to what a correct answer must say, at most six. An answer may say
+  more. A question that needs more facts is two questions.
+- `story` is the id of the story the question belongs to. A question without
+  a story is allowed, for something readers ask that no story covers.
+- `checked_against` says which repo and which version the facts were checked
+  against, so that it is clear when they need checking again. `version` is a
+  release or a commit, never a branch. `where` lists the files or commands the
+  facts were read from.
+- `status` is `proposed` for a question someone has written, and `current`
+  when a person has checked its facts against the software. **Only `current`
+  questions are run.** An AI agent may write `proposed` questions; a person
+  sets `current`. A `proposed` question may hold a wrong fact.
+- A question the docs cannot answer today is a good question. Do not remove
+  or reword a question because the docs fail it. Remove it when readers no
+  longer ask it, and correct its facts when the software changes.
+- `id` is how results from different runs are compared. Do not rename one, and
+  never reuse the `id` of a deleted question.
+- **The file is public.** No names of people, meetings or partner
+  organisations in it.
+
+### Adding and approving a question
+
+Anyone on the team can add a question: edit the file and push to `main`, or
+open a pull request when you want someone to look. To approve a `proposed`
+question, open the places in `where` at that version, check every fact, and
+set `status: current`. Run `check_questions.py` before you push.
+
 ## Checks
+
+`check_questions.py` checks `docs-questions.yaml` against the rules above:
+required fields, kebab-case unique ids, one question per entry, at most six
+facts, valid statuses, that every `story` names a story, and that every
+`checked_against` entry has a repo and a version that is not a branch.
 
 `check_principles.py` checks `principles.yaml` against the rules above:
 required fields, kebab-case unique ids, valid groups and statuses, that every
@@ -322,13 +398,13 @@ fields, kebab-case unique ids, one-sentence goals, valid values for `status`,
 with `need: observed`, and the shapes of `starts_at`, `done_when` and `jira`.
 It also lists the primary stories, with a note when there are more than twenty.
 
-All three run in CI on every push and pull request (`.github/workflows/check.yml`),
+All four run in CI on every push and pull request (`.github/workflows/check.yml`),
 together with `editor.py --selftest`, which checks that the editor can read
 and rewrite every story file.
 To run them locally:
 
 ```sh
-pip install pyyaml && python3 check_stories.py && python3 check_terminology.py && python3 check_principles.py
+pip install pyyaml && python3 check_stories.py && python3 check_terminology.py && python3 check_principles.py && python3 check_questions.py
 ```
 
 ## Adding and changing stories
