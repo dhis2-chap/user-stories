@@ -200,3 +200,34 @@
         - .github/workflows/pr-description-check.yml
         - .github/PULL_REQUEST_TEMPLATE.md
   status: proposed
+
+# --- researcher-benchmark-model ---
+
+- id: builtin-baselines-names
+  question: Which baseline models come with chap-core, and how do I run one with `chap eval`?
+  story: researcher-benchmark-model
+  facts:
+    - "The built-in baselines are `persistence`, `global_median`, `seasonal_median` and `seasonal_shift_persistence`."
+    - "They are named as `builtin:<name>` where `chap eval` takes the model, for example `builtin:seasonal_median`."
+    - They run inside chap-core, with no Docker, MLproject or chapkit service.
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where:
+        - chap_core/models/builtin/__init__.py
+        - chap_core/models/builtin/registry.py
+        - chap_core/cli_endpoints/_args.py
+  status: proposed
+
+- id: compare-evaluations-metrics-csv
+  question: How do I get the metrics of several evaluations side by side in one table?
+  story: researcher-benchmark-model
+  facts:
+    - "`chap export-metrics` takes several evaluation files (`.nc`) and an `--output-file`."
+    - It writes a CSV file with one row per evaluation and one column per metric.
+    - "`--metric-ids` limits it to some metrics; without it, every metric is computed."
+  checked_against:
+    - repo: dhis2-chap/chap-core
+      version: v2.9.0
+      where: ["chap export-metrics --help"]
+  status: proposed
